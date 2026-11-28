@@ -13,10 +13,10 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; latest change 28 Nov 2026 |
-| **Commits** | 100, on 12 different days |
+| **Commits** | 101, on 12 different days |
 | **Code** | About 11,500 lines: game engine 1,900, experiments 3,850, app 4,450, tests 1,330 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
-| **Tests** | 91 engine tests and 21 app tests, all passing |
+| **Tests** | 91 engine tests and 23 app tests, all passing |
 | **Experiments** | 19 strategy findings from 25 experiment scripts; millions of simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (guided hand, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
@@ -158,6 +158,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 64. **"Play and review"** in Sharpen your game (replacing "coming soon"): a game against the Hard bots, made for reviewing hands as you go.
 65. **The logo on every pop-up** (hand result, game over, practice result, calls, last trick, hand review), top right, as on the About page (Alex's request).
 
+## Phase 15: Your weak spots (28 Nov)
+
+66. **Answers counted by topic:** every answer in the rules quiz, "Would you call?" and "What would you play?" now counts towards a topic: 8 calling topics (by round and seat, plus the Benny), 6 card-play topics (opening lead, later leads, trumping in, letting it go, following suit, loners) and the 7 sections of the rules.
+67. **"Your weak spots"** in Sharpen your game (replacing "coming soon"): the weakest topic first under "Practise next", then every topic you've tried with a bar and a score, rated once you've answered 3. Each links to the guide section or rule.
+68. **Practise one topic:** a round of just that topic's questions, from both levels. Topics with no questions yet (round two, dealer) don't offer it.
+
 ---
 
 ## How we worked: the pattern behind every step
@@ -184,7 +190,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 **Done and live**
 - Solo play against Easy, Medium and Hard bots, games of 5 to 21 points, resumable.
-- Learn & improve: rules, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, now with Benny questions), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), the strategy guide and its one-page card.
+- Learn & improve: rules, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, now with Benny questions), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
 - The strategy guide with 19 findings, as a document and a PDF.
 - Logo, icons, the Benny card, About & feedback.
 
@@ -194,11 +200,10 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ## Next steps
 
-1. **Your weak spots:** your accuracy by topic, so you know what to practise (the puzzles are already tagged by topic).
-2. **More opening-lead puzzles:** they come up less often, so the bank has fewer of them; a targeted run could add more.
-3. **Play with friends:** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
-4. **Name and domain:** once chosen, a one-line change in the app's settings.
-5. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
+1. **More opening-lead puzzles, and round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more.
+2. **Play with friends:** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
+3. **Name and domain:** once chosen, a one-line change in the app's settings.
+4. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
 
 ---
 
@@ -216,6 +221,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 100 commits, 11,500 lines, 112 tests, 19 findings, 12 days
+13. **By the numbers:** 101 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
-15. **What's next:** weak spots, multiplayer, a name
+15. **What's next:** multiplayer, a name

@@ -8,6 +8,7 @@ import { Guide } from './learn/Guide.tsx';
 import { RulesQuiz } from './learn/RulesQuiz.tsx';
 import { BiddingQuiz } from './learn/BiddingQuiz.tsx';
 import { PlayQuiz } from './learn/PlayQuiz.tsx';
+import { WeakSpots } from './learn/WeakSpots.tsx';
 import { FirstHand } from './learn/FirstHand.tsx';
 import { newGame, type TableState } from './game/table.ts';
 import { SEAT_NAMES } from './config.ts';
@@ -75,7 +76,7 @@ export default function App() {
       return;
     }
     // Opened directly from a link: go up a level instead of leaving the app.
-    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'practice' || route === 'review-game' ? 'learn' : '';
+    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : '';
     history.replaceState(null, '', up ? `#${up}` : location.pathname + location.search);
     setRoute(up);
   };
@@ -121,11 +122,14 @@ export default function App() {
       : activeQuiz === 'quiz/bidding' ? <BiddingQuiz key="bidding" level="seasoned" onBack={back} onGuide={(a) => go(`guide/${a}`)} />
       : activeQuiz === 'quiz/play-beginner' ? <PlayQuiz key="play-beginner" level="beginner" onBack={back} onGuide={(a) => go(`guide/${a}`)} />
       : activeQuiz === 'quiz/play' ? <PlayQuiz key="play" level="seasoned" onBack={back} onGuide={(a) => go(`guide/${a}`)} />
+      : activeQuiz?.startsWith('quiz/topic/bid:') ? <BiddingQuiz key={activeQuiz} level="seasoned" topic={activeQuiz.slice(11)} onBack={back} onGuide={(a) => go(`guide/${a}`)} />
+      : activeQuiz?.startsWith('quiz/topic/play:') ? <PlayQuiz key={activeQuiz} level="seasoned" topic={activeQuiz.slice(11)} onBack={back} onGuide={(a) => go(`guide/${a}`)} />
       : null;
     const other =
       page === 'rules' ? <Rules section={arg} onBack={back} />
       : page === 'about' ? <About onBack={back} />
       : page === 'learn' ? <Learn onBack={back} onGo={go} />
+      : page === 'weak-spots' ? <WeakSpots onBack={back} onGo={go} />
       : page === 'guide' ? <Guide section={arg} onBack={back} />
       : page === 'first-hand' ? <FirstHand onBack={back} onGo={go} />
       : page === 'practice' ? (

@@ -10,6 +10,7 @@ import { cardId, parseCard } from '../../engine/src/cards.ts';
 import { legalPlays } from '../../engine/src/play.ts';
 import { contractText, gradePlay, toState, TOPIC_IDS, topicHeading, type PlayQuestion } from '../src/learn/play.ts';
 import { playHint } from '../src/learn/coach.ts';
+import { bidTopic, playTopic, rankTopics, rulesTopic, topicInfo, TOPICS } from '../src/learn/topics.ts';
 
 const guide = guideToHtml(readFileSync(new URL('../../STRATEGY_GUIDE.md', import.meta.url), 'utf8'));
 const headingTexts = new Set(guide.headings.map((h) => h.text.replace(/\s*\(F\d+(?:, F\d+)*\)\s*$/, '').toLowerCase()));
@@ -134,4 +135,26 @@ test('card-play puzzles: legal options, the guide\'s card, a guide section, and 
     assert.ok(contractText(q).length > 0);
   }
   assert.ok(puzzles.some((q) => q.level === 'beginner') && puzzles.some((q) => q.level === 'seasoned'));
+});
+
+test('weak spots: every question and puzzle has a known topic, and topic guide links exist', () => {
+  const bids = [
+    ...(JSON.parse(readFileSync(new URL('../src/learn/data/bidding-bank.json', import.meta.url), 'utf8')) as BankQuestion[]),
+    ...(JSON.parse(readFileSync(new URL('../src/learn/data/benny-bank.json', import.meta.url), 'utf8')) as BankQuestion[]),
+  ];
+  const plays = JSON.parse(readFileSync(new URL('../src/learn/data/play-bank.json', import.meta.url), 'utf8')) as PlayQuestion[];
+  for (const q of bids) assert.ok(topicInfo(bidTopic(q)), `${q.id}: ${bidTopic(q)}`);
+  for (const q of plays) assert.ok(topicInfo(playTopic(q)), `${q.id}: ${playTopic(q)}`);
+  for (const q of RULES_QUESTIONS) assert.ok(topicInfo(rulesTopic(q)), q.id);
+  for (const t of TOPICS) if (t.guide) assert.ok(headingTexts.has(t.guide.toLowerCase()), `missing guide heading "${t.guide}"`);
+});
+
+test('weak spots: weakest topics first, and too few answers left out', () => {
+  const ranked = rankTopics({
+    'bid:r1-left': { right: 9, total: 10 },
+    'play:trump-in': { right: 2, total: 5 },
+    'play:let-it-go': { right: 1, total: 2 },
+    'rules:r-score': { right: 3, total: 4 },
+  });
+  assert.deepEqual(ranked.map((r) => r.topic.key), ['play:trump-in', 'rules:r-score', 'bid:r1-left']);
 });

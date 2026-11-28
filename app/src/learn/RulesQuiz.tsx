@@ -3,7 +3,8 @@ import { useMemo, useState } from 'react';
 import { RULES_QUESTIONS, type RulesQuestion } from './rulesQuiz.ts';
 import { QuizEnd, QuizFrame } from './QuizFrame.tsx';
 import { SuitText } from './SuitText.tsx';
-import { getRecord, recordRound } from './progress.ts';
+import { getRecord, recordRound, recordAnswer } from './progress.ts';
+import { rulesTopic } from './topics.ts';
 
 const ROUND = 10;
 
@@ -37,6 +38,7 @@ export function RulesQuiz({ onBack, onRules }: { onBack: () => void; onRules: (s
   const choose = (o: string) => {
     if (chosen || !asked) return;
     setChosen(o);
+    recordAnswer(rulesTopic(asked.q), o === right);
     if (o === right) setScore((s) => s + 1);
     else setMissed((m) => [...m, asked.q]);
   };

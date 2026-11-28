@@ -18,6 +18,13 @@ interface Stored {
   seen?: string[];
   /** Lessons finished. */
   done?: string[];
+  /** Answers by topic (see topics.ts), for "Your weak spots". */
+  topics?: Record<string, TopicRecord>;
+}
+
+export interface TopicRecord {
+  right: number;
+  total: number;
 }
 
 function load(): Stored {
@@ -64,4 +71,18 @@ export const isDone = (id: string): boolean => (load().done ?? []).includes(id);
 export function markDone(id: string): void {
   const s = load();
   if (!(s.done ?? []).includes(id)) save({ ...s, done: [...(s.done ?? []), id] });
+}
+
+/** Count one answer towards its topic. */
+export function recordAnswer(topic: string, right: boolean): void {
+  const s = load();
+  const old = s.topics?.[topic] ?? { right: 0, total: 0 };
+  save({ ...s, topics: { ...s.topics, [topic]: { right: old.right + (right ? 1 : 0), total: old.total + 1 } } });
+}
+
+export const getTopicRecords = (): Record<string, TopicRecord> => load().topics ?? {};
+
+export function resetTopics(): void {
+  const s = load();
+  save({ ...s, topics: {} });
 }

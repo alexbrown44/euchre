@@ -10,7 +10,8 @@ import {
   type PlayQuestion,
 } from './play.ts';
 import { guideAnchor } from './guideDoc.ts';
-import { getRecord, getSeen, markSeen, recordRound } from './progress.ts';
+import { getRecord, getSeen, markSeen, recordAnswer, recordRound } from './progress.ts';
+import { playTopic, topicInfo } from './topics.ts';
 import { QuizEnd, QuizFrame } from './QuizFrame.tsx';
 import { CardView } from '../ui/CardView.tsx';
 import { SuitText } from './SuitText.tsx';
@@ -18,8 +19,8 @@ import { SuitText } from './SuitText.tsx';
 const BANK = bank as unknown as PlayQuestion[];
 const ROUND = 10;
 
-function pickRound(level: Level): PlayQuestion[] {
-  const pool = BANK.filter((q) => q.level === level);
+function pickRound(level: Level, topic?: string): PlayQuestion[] {
+  const pool = BANK.filter((q) => (topic ? playTopic(q) === topic : q.level === level));
   const seen = getSeen();
   const shuffle = (xs: PlayQuestion[]) => xs.map((q) => [Math.random(), q] as const).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
   return [...shuffle(pool.filter((q) => !seen.has(q.id))), ...shuffle(pool.filter((q) => seen.has(q.id)))].slice(0, ROUND);
@@ -31,9 +32,9 @@ const VERDICT: Record<Grade, string> = {
   wrong: 'Not the best here.',
 };
 
-export function PlayQuiz({ level, onBack, onGuide }: { level: Level; onBack: () => void; onGuide: (anchor: string) => void }) {
+export function PlayQuiz({ level, topic, onBack, onGuide }: { level: Level; topic?: string; onBack: () => void; onGuide: (anchor: string) => void }) {
   const quizId = level === 'beginner' ? 'play-beginner' : 'play';
-  const [round, setRound] = useState(() => pickRound(level));
+  const [round, setRound] = useState(() => pickRound(level, topic));
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [score, setScore] = useState(0);
@@ -45,22 +46,23 @@ export function PlayQuiz({ level, onBack, onGuide }: { level: Level; onBack: () 
     if (chosen || !q) return;
     setChosen(card);
     if (gradePlay(q, card) !== 'wrong') setScore((s) => s + 1);
+    recordAnswer(playTopic(q), gradePlay(q, card) !== 'wrong');
   };
   const next = () => {
     if (q) markSeen([q.id]);
     setChosen(null);
     const n = index + 1;
-    if (n >= round.length) setBest(recordRound(quizId, score, round.length));
+    if (n >= round.length && !topic) setBest(recordRound(quizId, score, round.length));
     setIndex(n);
   };
   const again = () => {
-    setRound(pickRound(level));
+    setRound(pickRound(level, topic));
     setIndex(0);
     setChosen(null);
     setScore(0);
   };
 
-  const title = level === 'beginner' ? 'What would you play? (starter)' : 'What would you play?';
+  const title = topic ? `Practise: ${topicInfo(topic)?.name ?? 'card play'}` : level === 'beginner' ? 'What would you play? (starter)' : 'What would you play?';
   if (round.length === 0) {
     return (
       <QuizFrame title={title} index={0} total={1} score={0} onBack={onBack}>
