@@ -319,7 +319,7 @@ button.card { cursor: default; }
 .rs-black { color: var(--black); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .rs-black { color: var(--ink); }
-  :root:not([data-theme='light']) .rules-bar h1, :root:not([data-theme='light']) .rules-section h2 { color: var(--gold); }
+  :root:not([data-theme='light']) .rules-bar h1, :root:not([data-theme='light']) .rules-section h2, :root:not([data-theme='light']) .why section:not(.learn-hero) > h2, :root:not([data-theme='light']) .why-history summary { color: var(--gold); }
 }
 .rules-done { width: 100%; margin-top: 28px; }
 
@@ -626,3 +626,16 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .btn-danger { background: #c0392b; border-color: #a93226; color: #fff; }
 .btn-danger:hover { background: #a93226; }
 .menu-note { margin-top: 10px; text-align: center; }
+
+/* Why Euchre? */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.why section:not(.learn-hero) > h2 { color: var(--felt); font-size: 20px; margin: 22px 0 8px; }
+.why-list { padding-left: 20px; margin: 0; }
+.why-list li { margin-bottom: 8px; }
+.why-table th[scope="row"] { background: transparent; color: inherit; font-weight: 700; border-top: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+.why-table td { vertical-align: top; }
+.why-history { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 16px; margin: 22px 0 18px; }
+.why-history summary { cursor: pointer; font-weight: 700; color: var(--felt); }
+.why-history p { margin: 10px 0; }
+.why-next { display: block; width: 100%; }
+@media (max-width: 480px) { .why-table { font-size: 14px; } .why-table th, .why-table td { padding: 7px 6px; } .why-table th[scope="row"] { white-space: normal; } }

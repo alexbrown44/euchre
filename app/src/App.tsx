@@ -11,6 +11,7 @@ import { BiddingQuiz } from './learn/BiddingQuiz.tsx';
 import { PlayQuiz } from './learn/PlayQuiz.tsx';
 import { WeakSpots } from './learn/WeakSpots.tsx';
 import { FirstHand } from './learn/FirstHand.tsx';
+import { WhyEuchre } from './learn/WhyEuchre.tsx';
 import { newGame, type TableState } from './game/table.ts';
 import { SEAT_NAMES } from './config.ts';
 import { loadSettings, saveSettings, type Settings } from './settings.ts';
@@ -77,7 +78,7 @@ export default function App() {
       return;
     }
     // Opened directly from a link: go up a level instead of leaving the app.
-    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : '';
+    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'why-euchre' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : '';
     history.replaceState(null, '', up ? `#${up}` : location.pathname + location.search);
     setRoute(up);
   };
@@ -144,6 +145,7 @@ export default function App() {
       : page === 'learn' ? <Learn onBack={back} onGo={go} />
       : page === 'weak-spots' ? <WeakSpots onBack={back} onGo={go} />
       : page === 'guide' ? <Guide section={arg} onBack={back} />
+      : page === 'why-euchre' ? <WhyEuchre onBack={back} onGo={go} />
       : page === 'first-hand' ? <FirstHand onBack={back} onGo={go} />
       : page === 'practice' ? (
         <Game

@@ -21,9 +21,10 @@ const TRACKS: Record<Track, { label: string; pitch: string; suit: string; red: b
     pitch: 'The rules, a guided first hand, quizzes, and a game with a coach.',
     suit: '♦',
     red: true,
-    intro: 'Read the rules, see them in action, check what you know, then play a real game with the coach beside you.',
+    intro: 'Find out what the game is, read the rules, see them in action, check what you know, then play a real game with the coach beside you.',
     items: [
-      { stage: 'Learn the game', title: 'The rules', blurb: 'Start here: how the game works, in plain language, including our house rules.', route: 'rules' },
+      { stage: 'Learn the game', title: 'Why Euchre?', blurb: "Start here: why it's worth learning, and how it differs from Whist.", route: 'why-euchre' },
+      { title: 'The rules', blurb: 'How the game works, in plain language, including our house rules.', route: 'rules' },
       { title: 'Your first hand', blurb: 'See the rules in action: one real deal, with a coach explaining each step.', route: 'first-hand', lesson: 'first-hand' },
       { title: 'Rules quiz', blurb: '10 quick questions a round on the cards, the calling and the scoring.', route: 'quiz/rules', quiz: 'rules' },
       { stage: 'Play with a coach', title: 'Guided practice game', blurb: "A real game to 5 against Easy bots, with the coach's hint on every turn.", route: 'practice' },
