@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; latest change 28 Nov 2026 |
-| **Commits** | 101, on 12 different days |
+| **Commits** | 102, on 12 different days |
 | **Code** | About 11,500 lines: game engine 1,900, experiments 3,850, app 4,450, tests 1,330 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 91 engine tests and 23 app tests, all passing |
@@ -164,6 +164,11 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 67. **"Your weak spots"** in Sharpen your game (replacing "coming soon"): the weakest topic first under "Practise next", then every topic you've tried with a bar and a score, rated once you've answered 3. Each links to the guide section or rule.
 68. **Practise one topic:** a round of just that topic's questions, from both levels. Topics with no questions yet (round two, dealer) don't offer it.
 
+## Phase 16: Polishing what's there (28 Nov)
+
+69. **Alex called a halt on new features** to make what exists "best in class" first.
+70. **"Play with friends" taken off the front page** for now, rather than showing a "coming soon" placeholder.
+
 ---
 
 ## How we worked: the pattern behind every step
@@ -201,7 +206,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 ## Next steps
 
 1. **More opening-lead puzzles, and round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more.
-2. **Play with friends:** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
+2. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
 3. **Name and domain:** once chosen, a one-line change in the app's settings.
 4. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
 
@@ -221,6 +226,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 101 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 102 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

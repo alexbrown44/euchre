@@ -61,10 +61,6 @@ export function Home({ settings, onChange, onStart, onRules, onLearn, onAbout, c
           <span className="mode-title">Learn &amp; improve</span>
           <span className="mode-blurb">New to Euchre or a seasoned player: the rules, quizzes, and the evidence behind every call.</span>
         </button>
-        <div className="mode mode-soon" aria-disabled="true">
-          <span className="mode-title">Play with friends</span>
-          <span className="mode-blurb">Online games with a room code. Coming soon.</span>
-        </div>
       </section>
 
       {mode === 'solo' && (
