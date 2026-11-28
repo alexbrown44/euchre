@@ -81,7 +81,7 @@ h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
 .home-suit-red { color: var(--red); }
 .home-suit-black { color: var(--black); }
 .home-head h1 { margin: 0; font-size: 36px; line-height: 1.05; }
-.home-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding-right: 120px; }
+.home-brand { display: flex; align-items: center; gap: 14px; padding-right: 120px; }
 .home-title { min-width: 0; }
 .home-title h1::after { content: ''; display: block; width: 44px; height: 3px; border-radius: 2px; background: var(--gold); margin: 8px 0 8px; }
 @media (max-width: 420px) { .home-brand { padding-right: 0; margin-top: 28px; } }
@@ -539,8 +539,16 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .coach-toggle { background: none; border: 0; padding: 2px 0; font-size: 12px; font-weight: 700; color: var(--felt-light); cursor: pointer; text-decoration: underline; }
 
 /* ---------- About & feedback ---------- */
-.home-foot { margin-top: 24px; text-align: center; }
-.home-foot-link { background: none; border: none; padding: 6px 10px; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.home-foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
+.home-foot-line { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.home-rules {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font: inherit; font-weight: 600;
+  border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: var(--radius); padding: 10px 14px; cursor: pointer; font-size: 15px; margin-top: 10px;
+}
+.home-rules:hover { border-color: var(--felt-light); }
+.home-rules .learn-go { font-size: 22px; }
+.home-foot-link { background: none; border: none; padding: 4px 10px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.home-foot-link:hover { text-decoration: underline; }
 .home-foot-link:hover { color: var(--ink); }
 .about-card { display: flex; gap: 16px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .about-card p { margin: 0 0 10px; }

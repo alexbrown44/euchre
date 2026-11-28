@@ -26,9 +26,6 @@ export function Home({ onPlay, onRules, onLearn, onAbout, canResume, onResume }:
             <p className="tagline">{APP_TAGLINE}</p>
           </div>
         </div>
-        <button type="button" className="rules-link" onClick={onRules}>
-          How to play: our rules →
-        </button>
       </header>
 
       {canResume && (
@@ -39,25 +36,33 @@ export function Home({ onPlay, onRules, onLearn, onAbout, canResume, onResume }:
 
       <section className="modes" aria-label="Choose how to play">
         <button type="button" className="mode" onClick={onPlay}>
+          <span className="learn-track-suit home-suit-black" aria-hidden="true">♠</span>
           <span className="mode-text">
             <span className="mode-title">Play against bots</span>
-            <span className="mode-blurb">You and a bot partner against two bots. Choose how strong they are and how long the game is.</span>
+            <span className="mode-blurb">You and a bot partner against two bots.</span>
           </span>
           <span className="learn-go" aria-hidden="true">›</span>
         </button>
         <button type="button" className="mode" onClick={onLearn}>
+          <span className="learn-track-suit home-suit-red" aria-hidden="true">♦</span>
           <span className="mode-text">
             <span className="mode-title">Learn &amp; improve</span>
-            <span className="mode-blurb">New to Euchre or a seasoned player: the rules, quizzes, puzzles, and the evidence behind every call.</span>
+            <span className="mode-blurb">Rules, quizzes and puzzles, from beginner to league player.</span>
           </span>
           <span className="learn-go" aria-hidden="true">›</span>
         </button>
       </section>
 
+      <button type="button" className="home-rules" onClick={onRules}>
+        <span>How to play: our rules</span>
+        <span className="learn-go" aria-hidden="true">›</span>
+      </button>
+
       <footer className="home-foot">
         <button type="button" className="home-foot-link" onClick={onAbout}>
           About &amp; feedback
         </button>
+        <p className="home-foot-line">Built for our Cornish pub league</p>
       </footer>
     </main>
   );
