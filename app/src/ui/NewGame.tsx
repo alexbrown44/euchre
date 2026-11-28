@@ -27,9 +27,15 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
           ←
         </button>
         <h1>Play against bots</h1>
-        <img className="bar-logo" src="/logo-mark.svg" alt="" width={26} height={39} />
       </header>
-      <p className="rules-lead">You and a bot partner (sitting opposite) against two bots. Your choices are remembered for next time.</p>
+
+      <section className="learn-hero">
+        <div>
+          <h2>Take a seat at the table</h2>
+          <p>You and a bot partner, sitting opposite, against two bots. Your choices are remembered for next time.</p>
+        </div>
+        <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
+      </section>
       <section className="panel setup" aria-label="Game settings">
         <fieldset>
           <legend>Bot strength</legend>

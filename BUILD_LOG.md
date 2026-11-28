@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; latest change 28 Nov 2026 |
-| **Commits** | 104, on 12 different days |
+| **Commits** | 105, on 12 different days |
 | **Code** | About 11,500 lines: game engine 1,900, experiments 3,850, app 4,450, tests 1,330 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 91 engine tests and 23 app tests, all passing |
@@ -170,6 +170,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 70. **"Play with friends" taken off the front page** for now, rather than showing a "coming soon" placeholder.
 71. **A clearer front page:** Alex noticed that tapping "Play against bots" did nothing (it was already selected, with the game settings always shown below). The front page now offers two clear choices, each leading somewhere; "Play against bots" opens its own page with bot strength, game length, speed and Deal. "Change settings" at the end of a game returns there.
 72. **A game menu** (Alex asked how players stop part-way): ☰ used to jump straight to the front page. It now opens a menu: Continue playing, Restart (a fresh game with the same settings), End game (not kept to resume), and Back to the front page (kept to resume). Restart and End game ask first. The practice and Play and review games offer Continue, Restart and Back to Learn & improve.
+73. **The Play against bots page gets a green banner** ("Take a seat at the table", with the logo), matching Learn & improve (Alex's request).
 
 ---
 
@@ -228,6 +229,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 104 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 105 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
