@@ -19,6 +19,8 @@ interface Props {
   onSave: (s: TableState) => void;
   onHome: () => void;
   onNewGame: () => void;
+  /** "Change settings" at the end of a game (defaults to onHome). */
+  onSettings?: () => void;
   /** Guided practice: show the coach's hint on your turn. */
   coach?: boolean;
   /** Guided practice: go to another page from the end of the game. */
@@ -40,7 +42,7 @@ const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 /** Where each seat sits on screen, seen from seat 0 at the bottom. Seats go clockwise. */
 const POS = ['bottom', 'left', 'top', 'right'] as const;
 
-export function Game({ initial, settings, onSave, onHome, onNewGame, coach, onGo }: Props) {
+export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, coach, onGo }: Props) {
   const [s, setS] = useState<TableState>(initial);
   const [showLog, setShowLog] = useState(false);
   const [showLast, setShowLast] = useState(false);
@@ -170,7 +172,7 @@ export function Game({ initial, settings, onSave, onHome, onNewGame, coach, onGo
         (coach && onGo ? (
           <PracticeOver v={v} tally={tally} onAgain={onNewGame} onLearn={onHome} onGo={onGo} />
         ) : (
-          <GameOver v={v} onAgain={onNewGame} onHome={onHome} />
+          <GameOver v={v} onAgain={onNewGame} onHome={onSettings ?? onHome} />
         ))}
       {showLog && <LogSheet v={v} onClose={() => setShowLog(false)} />}
       {showLast && <LastTrick v={v} onClose={() => setShowLast(false)} />}

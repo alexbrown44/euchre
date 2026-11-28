@@ -90,12 +90,16 @@ h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
 .resume { width: 100%; margin-bottom: 16px; }
 .modes { display: grid; gap: 10px; margin-bottom: 16px; }
 .mode {
-  display: flex; flex-direction: column; gap: 2px; text-align: left; border: 2px solid var(--line); background: var(--panel); color: var(--ink);
+  display: flex; align-items: center; gap: 12px; text-align: left; border: 2px solid var(--line); background: var(--panel); color: var(--ink);
   border-radius: var(--radius); padding: 12px 14px; cursor: pointer;
 }
 .mode-on { border-color: var(--felt-light); box-shadow: 0 0 0 3px color-mix(in srgb, var(--felt-light) 25%, transparent); }
 .mode-soon { opacity: .6; cursor: default; }
-.mode-title { font-weight: 700; }
+.mode-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mode-title { font-weight: 700; font-size: 17px; }
+.mode:hover { border-color: var(--felt-light); }
+.new-game .setup { margin-top: 8px; }
+.new-game-note { text-align: center; margin-top: 10px; }
 .mode-blurb { font-size: 13px; color: var(--muted); }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .setup fieldset { border: 0; padding: 0; margin: 0 0 18px; }

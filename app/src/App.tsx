@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Home } from './ui/Home.tsx';
+import { NewGame } from './ui/NewGame.tsx';
 import { Game } from './ui/Game.tsx';
 import { Rules } from './ui/Rules.tsx';
 import { About } from './ui/About.tsx';
@@ -128,6 +129,18 @@ export default function App() {
     const other =
       page === 'rules' ? <Rules section={arg} onBack={back} />
       : page === 'about' ? <About onBack={back} />
+      : page === 'new-game' ? (
+        <NewGame
+          settings={settings}
+          onChange={changeSettings}
+          onStart={() => {
+            start();
+            back(); // the front page sits under the game, so leaving it lands there
+          }}
+          canResume={!!resumable}
+          onBack={back}
+        />
+      )
       : page === 'learn' ? <Learn onBack={back} onGo={go} />
       : page === 'weak-spots' ? <WeakSpots onBack={back} onGo={go} />
       : page === 'guide' ? <Guide section={arg} onBack={back} />
@@ -176,6 +189,10 @@ export default function App() {
         settings={game.settings}
         onSave={onSave}
         onHome={() => setGame(null)}
+        onSettings={() => {
+          setGame(null);
+          go('new-game');
+        }}
         onNewGame={start}
       />
     );
@@ -183,9 +200,7 @@ export default function App() {
 
   return (
     <Home
-      settings={settings}
-      onChange={changeSettings}
-      onStart={start}
+      onPlay={() => go('new-game')}
       onRules={() => go('rules')}
       onLearn={() => go('learn')}
       onAbout={() => go('about')}
