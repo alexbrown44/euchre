@@ -561,3 +561,23 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 /* Dark mode: a faint light outline so the black chough on the header logo stays visible. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .bar-logo { filter: drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 1px rgba(255,255,255,.5)); } }
 :root[data-theme='dark'] .bar-logo { filter: drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 1px rgba(255,255,255,.5)); }
+
+/* Hand review */
+.sheet.review { max-width: 560px; }
+.review-summary { font-weight: 600; }
+.review-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.review-item { border: 1px solid var(--line); border-left-width: 4px; border-radius: 10px; background: var(--bg); }
+.review-best, .review-close { border-left-color: #2e8b57; }
+.review-costly { border-left-color: #c0392b; }
+.review-item summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 10px; cursor: pointer; list-style: none; }
+.review-item summary::-webkit-details-marker { display: none; }
+.review-item summary::before { content: '▸'; color: var(--muted); }
+.review-item details[open] summary::before { content: '▾'; }
+.review-item details > :not(summary) { margin-left: 12px; margin-right: 12px; }
+.review-when { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.review-did { flex: 1; min-width: 120px; }
+.review-badge { font-size: 13px; font-weight: 700; white-space: nowrap; color: #2e8b57; }
+.review-costly .review-badge { color: #c0392b; }
+.review-guide { font-size: 14px; padding-bottom: 8px; }
+.review-guide p { margin: 0 0 4px; }
+.review-method { font-size: 12px; }

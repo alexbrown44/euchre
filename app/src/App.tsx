@@ -75,7 +75,7 @@ export default function App() {
       return;
     }
     // Opened directly from a link: go up a level instead of leaving the app.
-    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'practice' ? 'learn' : '';
+    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'practice' || route === 'review-game' ? 'learn' : '';
     history.replaceState(null, '', up ? `#${up}` : location.pathname + location.search);
     setRoute(up);
   };
@@ -84,6 +84,9 @@ export default function App() {
   const [practiceSeed, setPracticeSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
   const practice = useMemo(() => newGame({ target: PRACTICE_TARGET, names: SEAT_NAMES, seed: practiceSeed }), [practiceSeed]);
   const noSave = useCallback(() => {}, []);
+  // Play and review: a game against the Hard bots, reviewing hands as you go. Not saved.
+  const [reviewSeed, setReviewSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
+  const reviewGame = useMemo(() => newGame({ target: settings.target, names: SEAT_NAMES, seed: reviewSeed }), [reviewSeed, settings.target]);
 
   const changeSettings = (update: (s: Settings) => Settings) => {
     setSettings((prev) => {
@@ -135,6 +138,16 @@ export default function App() {
           onNewGame={() => setPracticeSeed(Math.floor(Math.random() * 2 ** 31))}
           coach
           onGo={go}
+        />
+      )
+      : page === 'review-game' ? (
+        <Game
+          key={reviewSeed}
+          initial={reviewGame}
+          settings={{ ...settings, difficulty: 'hard' }}
+          onSave={noSave}
+          onHome={back}
+          onNewGame={() => setReviewSeed(Math.floor(Math.random() * 2 ** 31))}
         />
       )
       : null;

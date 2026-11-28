@@ -9,6 +9,7 @@ import { CardView } from './CardView.tsx';
 import { coachHint, hintKey, type Hint } from '../learn/coach.ts';
 import { actionKey } from '../learn/bidding.ts';
 import { SuitText } from '../learn/SuitText.tsx';
+import { HandReview } from './HandReview.tsx';
 
 const ME: Seat = 0;
 
@@ -43,6 +44,7 @@ export function Game({ initial, settings, onSave, onHome, onNewGame, coach, onGo
   const [s, setS] = useState<TableState>(initial);
   const [showLog, setShowLog] = useState(false);
   const [showLast, setShowLast] = useState(false);
+  const [showReview, setShowReview] = useState(false);
   const bots = useMemo(() => [0, 1, 2, 3].map((i) => makeBot(settings.difficulty, initial.seed * 10 + i)), [settings.difficulty, initial.seed]);
   const pace = PACE[settings.speed];
   const v = tableView(s, ME);
@@ -162,7 +164,8 @@ export function Game({ initial, settings, onSave, onHome, onNewGame, coach, onGo
 
       <BidControls v={v} onBid={bid} suggest={hintsOn && hint?.bid ? actionKey(hint.bid) : null} />
 
-      {v.stage === 'handEnd' && v.summary && <HandEnd v={v} onNext={() => setS(nextHand(s))} />}
+      {v.stage === 'handEnd' && v.summary && !showReview && <HandEnd v={v} onNext={() => setS(nextHand(s))} onReview={() => setShowReview(true)} />}
+      {v.stage === 'handEnd' && showReview && <HandReview table={s} me={ME} onClose={() => setShowReview(false)} />}
       {v.stage === 'gameOver' &&
         (coach && onGo ? (
           <PracticeOver v={v} tally={tally} onAgain={onNewGame} onLearn={onHome} onGo={onGo} />
@@ -441,7 +444,7 @@ const OUTCOME_HEADLINE = {
   loneDefenderEuchre: 'Euchred by a lone defender!',
 } as const;
 
-function HandEnd({ v, onNext }: { v: TableView; onNext: () => void }) {
+function HandEnd({ v, onNext, onReview }: { v: TableView; onNext: () => void; onReview: () => void }) {
   const sum = v.summary!;
   let title = 'Thrown in';
   let lines: string[] = ['Everyone passed twice. No score this hand, and the deal passes left.'];
@@ -470,6 +473,9 @@ function HandEnd({ v, onNext }: { v: TableView; onNext: () => void }) {
       </p>
       <button type="button" className="btn btn-primary" onClick={onNext} autoFocus>
         {v.winner !== null ? 'See the result' : 'Next hand'}
+      </button>
+      <button type="button" className="btn sheet-close" onClick={onReview}>
+        Review this hand
       </button>
     </Sheet>
   );

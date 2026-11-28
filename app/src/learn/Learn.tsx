@@ -42,7 +42,7 @@ const TRACKS: Record<Track, { label: string; pitch: string; suit: string; red: b
       { title: 'Would you call?', blurb: 'Real hands, including the close ones. See how much each choice is worth.', route: 'quiz/bidding', quiz: 'bidding' },
       { title: 'Strategy guide', blurb: 'Every rule of thumb, with the evidence behind it.', route: 'guide' },
       { title: 'What would you play?', blurb: 'Card-play puzzles from real hands, including the close ones. See what each card is worth.', route: 'quiz/play', quiz: 'play' },
-      { title: 'Coached play and hand review', blurb: 'Play the Hard bots, then see which decisions cost you points.', soon: true },
+      { title: 'Play and review', blurb: 'A game against the Hard bots. After each hand, tap "Review this hand" to see which of your decisions cost points.', route: 'review-game' },
       { title: 'Your weak spots', blurb: 'Your accuracy by topic, so you know what to practise.', soon: true },
     ],
   },
