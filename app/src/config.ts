@@ -1,5 +1,5 @@
 // App-wide settings. The name lives here so it's a one-line change when the project gets its own.
-export const APP_NAME = 'Euchre';
+export const APP_NAME = 'Proper Euchre';
 export const APP_TAGLINE = 'Pub-league house rules: the Benny, Up and Down, and defending alone';
 
 /** Where feedback goes (shown on the About page). */

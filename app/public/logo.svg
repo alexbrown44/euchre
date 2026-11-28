@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120">
-  <title>Euchre</title>
+  <title>Proper Euchre</title>
   <defs>
     <clipPath id="tile"><rect width="120" height="120" rx="26"/></clipPath>
     <path id="star" d="M0 -10l2.9 6 6.6.6-5 4.4 1.5 6.5L0 4.1l-6 3.4 1.5-6.5-5-4.4 6.6-.6z"/>

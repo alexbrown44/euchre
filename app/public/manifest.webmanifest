@@ -1,6 +1,6 @@
 {
-  "name": "Euchre",
-  "short_name": "Euchre",
+  "name": "Proper Euchre",
+  "short_name": "Proper Euchre",
   "description": "Euchre with pub-league house rules: play against bots, and learn and improve.",
   "start_url": "/",
   "display": "standalone",

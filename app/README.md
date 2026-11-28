@@ -1,4 +1,4 @@
-# Euchre web app
+# Proper Euchre web app
 
 React + TypeScript (Vite). It uses the rules engine and bots in `../engine` directly, so the
 house rules (EUCHRE_RULES.md) are exactly the ones the simulator was built on.
