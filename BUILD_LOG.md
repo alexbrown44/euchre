@@ -175,6 +175,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 75. **The rules page gets the green banner** ("Euchre, the way we play it", with the logo), matching Learn & improve and Play against bots.
 76. **The strategy guide and Your weak spots get the banner too** ("Every rule of thumb, with the evidence"; "Know what to practise"). On Your weak spots, "Practise next" became a gold-edged panel so two green blocks don't stack. Quiz and puzzle pages keep the slim header, so the question and cards stay near the top on a phone.
 77. **A name: Proper Euchre.** Claude brainstormed five names from the features; Alex chose "Proper Euchre". A check with the domain registries found propereuchre.com, .co.uk, .uk and .app all unregistered, and a search found no app by that name. The rename touched the front-page title, browser tab, home-screen icon name, logo title and feedback email subject.
+78. **Link previews** (Alex noticed a shared link showed only the bare address): the page had no description or "Open Graph" tags, the information social sites read to build a preview card. Added a search-engine description, Open Graph and X tags, and a 1200×630 share image (the chough on the Benny, the name and the tagline on green felt), made from an HTML page by a headless browser screenshot.
 
 ---
 
@@ -214,7 +215,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 1. **More opening-lead puzzles, and round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more.
 2. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
-3. **Domain:** register propereuchre.com and point it at Render.
+3. **Domain:** register propereuchre.com and point it at Render, then change the page's link-preview address to it.
 4. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
 
 ---
@@ -233,6 +234,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 109 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 110 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
