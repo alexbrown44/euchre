@@ -37,7 +37,10 @@ export function HandReview({ table, me, onClose }: { table: TableState; me: Seat
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label="Hand review" onClick={onClose}>
       <div className="sheet review" onClick={(e) => e.stopPropagation()}>
-        <h2>Hand review</h2>
+        <div className="sheet-head">
+          <h2>Hand review</h2>
+          <img className="sheet-logo" src="/logo.svg" alt="" width={44} height={44} />
+        </div>
         {turns.length === 0 ? (
           <p>You had no real choices this hand: every turn had only one legal move.</p>
         ) : (

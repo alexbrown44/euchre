@@ -423,7 +423,10 @@ function Sheet({ title, children, onClose }: { title: string; children: ReactNod
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div className="sheet" onClick={(e) => e.stopPropagation()}>
-        <h2>{title}</h2>
+        <div className="sheet-head">
+          <h2>{title}</h2>
+          <img className="sheet-logo" src="/logo.svg" alt="" width={44} height={44} />
+        </div>
         {children}
         {onClose && (
           <button type="button" className="btn sheet-close" onClick={onClose}>

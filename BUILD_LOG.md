@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; latest change 28 Nov 2026 |
-| **Commits** | 99, on 12 different days |
+| **Commits** | 100, on 12 different days |
 | **Code** | About 11,500 lines: game engine 1,900, experiments 3,850, app 4,450, tests 1,330 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 91 engine tests and 21 app tests, all passing |
@@ -156,6 +156,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 62. **"Review this hand"** on every hand result, in any game. It lists each of your calls and cards where you had a real choice, marks each one best, close, or costly (with the points it gave away), and shows what every option was worth and the guide's move with its reason.
 63. **How it measures, in the browser:** for each decision, the cards you couldn't see are dealt about 400 ways (for calls, keeping only deals where the other players would have made their calls), and the hand is played out after each choice by the quick rule-based players. A whole hand is checked in about a second, filling in one decision at a time. The quizzes still use the slower, stronger players, and the review says so.
 64. **"Play and review"** in Sharpen your game (replacing "coming soon"): a game against the Hard bots, made for reviewing hands as you go.
+65. **The logo on every pop-up** (hand result, game over, practice result, calls, last trick, hand review), top right, as on the About page (Alex's request).
 
 ---
 
@@ -215,6 +216,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 99 commits, 11,500 lines, 112 tests, 19 findings, 12 days
+13. **By the numbers:** 100 commits, 11,500 lines, 112 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** weak spots, multiplayer, a name

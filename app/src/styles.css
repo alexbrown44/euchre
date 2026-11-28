@@ -241,6 +241,9 @@ button.card { cursor: default; }
 .sheet h2 { margin: 0 0 10px; color: var(--felt); font-size: 24px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .sheet h2 { color: var(--gold); } }
 .sheet p { margin: 0 0 8px; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sheet-head h2 { margin: 4px 0 0; }
+.sheet-logo { flex: none; width: 44px; height: 44px; border-radius: 10px; }
 .sheet .btn-primary { width: 100%; margin-top: 8px; }
 .sheet-close { width: 100%; margin-top: 10px; }
 .sheet-buttons { display: grid; gap: 8px; }
