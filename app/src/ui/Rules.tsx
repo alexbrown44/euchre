@@ -26,8 +26,15 @@ export function Rules({ section, onBack }: { section?: string | null; onBack: ()
           ←
         </button>
         <h1>How to play: our rules</h1>
-        <img className="bar-logo" src="/logo-mark.svg" alt="" width={26} height={39} />
       </header>
+
+      <section className="learn-hero">
+        <div>
+          <h2>Euchre, the way we play it</h2>
+          <p>The Cornish pub-league rules, in plain language.</p>
+        </div>
+        <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
+      </section>
 
       <p className="rules-lead">
         Euchre is a trick-taking game for <strong>4 players in 2 partnerships</strong>, with partners sitting opposite. This
