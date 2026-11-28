@@ -615,3 +615,8 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--felt); text-decoration: underline; cursor: pointer; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .link-button { color: var(--gold); } }
 :root[data-theme='dark'] .link-button { color: var(--gold); }
+
+/* Game menu */
+.btn-danger { background: #c0392b; border-color: #a93226; color: #fff; }
+.btn-danger:hover { background: #a93226; }
+.menu-note { margin-top: 10px; text-align: center; }

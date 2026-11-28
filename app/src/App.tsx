@@ -153,6 +153,7 @@ export default function App() {
           onSave={noSave}
           onHome={back}
           onNewGame={() => setPracticeSeed(Math.floor(Math.random() * 2 ** 31))}
+          leaveLabel="Back to Learn & improve"
           coach
           onGo={go}
         />
@@ -165,6 +166,7 @@ export default function App() {
           onSave={noSave}
           onHome={back}
           onNewGame={() => setReviewSeed(Math.floor(Math.random() * 2 ** 31))}
+          leaveLabel="Back to Learn & improve"
         />
       )
       : null;
@@ -189,6 +191,16 @@ export default function App() {
         settings={game.settings}
         onSave={onSave}
         onHome={() => setGame(null)}
+        onEnd={() => {
+          storeGame(null);
+          setResumable(null);
+          setGame(null);
+        }}
+        onRestart={() => {
+          const state = newGame({ target: game.settings.target, names: SEAT_NAMES, seed: Math.floor(Math.random() * 2 ** 31) });
+          setGame({ state, settings: game.settings });
+          setGameKey((k) => k + 1);
+        }}
         onSettings={() => {
           setGame(null);
           go('new-game');

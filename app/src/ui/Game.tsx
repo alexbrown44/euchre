@@ -19,6 +19,14 @@ interface Props {
   onSave: (s: TableState) => void;
   onHome: () => void;
   onNewGame: () => void;
+  /** Game menu: end this game without keeping it (only for saved games). */
+  onEnd?: () => void;
+  /** Game menu: start again from 0–0 with the same settings (defaults to onNewGame). */
+  onRestart?: () => void;
+  /** Game menu: read the rules. */
+  onRules?: () => void;
+  /** Game menu: words for leaving ("Leave for now" for a saved game). */
+  leaveLabel?: string;
   /** "Change settings" at the end of a game (defaults to onHome). */
   onSettings?: () => void;
   /** Guided practice: show the coach's hint on your turn. */
@@ -42,11 +50,12 @@ const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 /** Where each seat sits on screen, seen from seat 0 at the bottom. Seats go clockwise. */
 const POS = ['bottom', 'left', 'top', 'right'] as const;
 
-export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, coach, onGo }: Props) {
+export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, onRules, leaveLabel, coach, onGo }: Props) {
   const [s, setS] = useState<TableState>(initial);
   const [showLog, setShowLog] = useState(false);
   const [showLast, setShowLast] = useState(false);
   const [showReview, setShowReview] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
   const bots = useMemo(() => [0, 1, 2, 3].map((i) => makeBot(settings.difficulty, initial.seed * 10 + i)), [settings.difficulty, initial.seed]);
   const pace = PACE[settings.speed];
   const v = tableView(s, ME);
@@ -128,7 +137,7 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
 
   return (
     <div className="game">
-      <TopBar v={v} onHome={onHome} onLog={() => setShowLog(true)} onLast={() => setShowLast(true)} />
+      <TopBar v={v} onMenu={() => setShowMenu(true)} onLog={() => setShowLog(true)} onLast={() => setShowLast(true)} />
 
       <div className="felt">
         {[1, 2, 3].map((seat) => (
@@ -174,6 +183,19 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
         ) : (
           <GameOver v={v} onAgain={onNewGame} onHome={onSettings ?? onHome} />
         ))}
+      {showMenu && (
+        <GameMenu
+          onClose={() => setShowMenu(false)}
+          onRestart={() => {
+            setShowMenu(false);
+            (onRestart ?? onNewGame)();
+          }}
+          onEnd={onEnd}
+          onLeave={onHome}
+          leaveLabel={leaveLabel ?? 'Back to the front page'}
+          onRules={onRules}
+        />
+      )}
       {showLog && <LogSheet v={v} onClose={() => setShowLog(false)} />}
       {showLast && <LastTrick v={v} onClose={() => setShowLast(false)} />}
     </div>
@@ -184,10 +206,10 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
 
 const seatName = (v: TableView, seat: Seat | null) => (seat === null ? '' : v.seats[seat]!.name);
 
-function TopBar({ v, onHome, onLog, onLast }: { v: TableView; onHome: () => void; onLog: () => void; onLast: () => void }) {
+function TopBar({ v, onMenu, onLog, onLast }: { v: TableView; onMenu: () => void; onLog: () => void; onLast: () => void }) {
   return (
     <header className="topbar">
-      <button type="button" className="btn btn-ghost" onClick={onHome} aria-label="Menu">
+      <button type="button" className="btn btn-ghost" onClick={onMenu} aria-label="Game menu">
         ☰
       </button>
       <div className="scores" aria-label="Score">
@@ -611,6 +633,59 @@ function LastTrick({ v, onClose }: { v: TableView; onClose: () => void }) {
       ) : (
         <p>No tricks played yet this hand.</p>
       )}
+    </Sheet>
+  );
+}
+
+/** The ☰ menu: carry on, start again, end the game, or leave it for later. */
+function GameMenu({ onClose, onRestart, onEnd, onLeave, leaveLabel, onRules }: {
+  onClose: () => void;
+  onRestart: () => void;
+  onEnd?: () => void;
+  onLeave: () => void;
+  leaveLabel: string;
+  onRules?: () => void;
+}) {
+  const [confirm, setConfirm] = useState<'restart' | 'end' | null>(null);
+  if (confirm) {
+    return (
+      <Sheet title={confirm === 'restart' ? 'Start again?' : 'End this game?'}>
+        <p>{confirm === 'restart' ? 'A new game from 0–0 with the same settings. This game will be lost.' : "The game stops here and won't be kept to resume."}</p>
+        <div className="sheet-buttons">
+          <button type="button" className="btn btn-danger" onClick={confirm === 'restart' ? onRestart : onEnd} autoFocus>
+            {confirm === 'restart' ? 'Yes, start again' : 'Yes, end the game'}
+          </button>
+          <button type="button" className="btn" onClick={() => setConfirm(null)}>
+            No, go back
+          </button>
+        </div>
+      </Sheet>
+    );
+  }
+  return (
+    <Sheet title="Game menu">
+      <div className="sheet-buttons">
+        <button type="button" className="btn btn-primary" onClick={onClose} autoFocus>
+          Continue playing
+        </button>
+        <button type="button" className="btn" onClick={() => setConfirm('restart')}>
+          Restart
+        </button>
+        {onEnd && (
+          <button type="button" className="btn" onClick={() => setConfirm('end')}>
+            End game
+          </button>
+        )}
+        <button type="button" className="btn" onClick={onLeave}>
+          {leaveLabel}
+        </button>
+        {onRules && (
+          <button type="button" className="btn" onClick={onRules}>
+            How to play: our rules
+          </button>
+        )}
+      </div>
+      {onEnd && <p className="hint menu-note">Back to the front page keeps this game: you can resume it from there.</p>}
     </Sheet>
   );
 }
