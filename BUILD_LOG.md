@@ -174,7 +174,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 74. **Front page layout reviewed** (Alex asked whether it was optimised): the rules button no longer sits in the banner competing with the two main choices; it's a slimmer third row below them. The two main cards get a suit-card icon each and one-line descriptions. About & feedback becomes a proper footer, with "Built for our Cornish pub league" underneath.
 75. **The rules page gets the green banner** ("Euchre, the way we play it", with the logo), matching Learn & improve and Play against bots.
 76. **The strategy guide and Your weak spots get the banner too** ("Every rule of thumb, with the evidence"; "Know what to practise"). On Your weak spots, "Practise next" became a gold-edged panel so two green blocks don't stack. Quiz and puzzle pages keep the slim header, so the question and cards stay near the top on a phone.
-77. **A name: Proper Euchre.** Claude brainstormed five names from the features; Alex chose "Proper Euchre" (proper as in Cornish for "the real thing", and the house rules played properly). A check with the domain registries found propereuchre.com, .co.uk, .uk and .app all unregistered, and a search found no app by that name. The rename touched the front-page title, browser tab, home-screen icon name, logo title and feedback email subject.
+77. **A name: Proper Euchre.** Claude brainstormed five names from the features; Alex chose "Proper Euchre". A check with the domain registries found propereuchre.com, .co.uk, .uk and .app all unregistered, and a search found no app by that name. The rename touched the front-page title, browser tab, home-screen icon name, logo title and feedback email subject.
 
 ---
 
