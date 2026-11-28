@@ -599,14 +599,12 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 
 /* Your weak spots */
 .weak-empty .weak-start { display: grid; gap: 8px; max-width: 360px; }
-.weak-focus { background: var(--felt); color: #fff; border-radius: 16px; padding: 16px 18px; margin: 16px 0;
-  background-image: radial-gradient(circle at 85% 0%, var(--felt-light), transparent 60%); }
-.weak-focus h2 { margin: 2px 0 4px; font-size: 22px; color: #fff; }
-.weak-focus p { margin: 0 0 10px; color: #d6ebe4; }
-.weak-focus-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--gold) !important; margin: 0 !important; }
+.weak-focus { background: var(--panel); border: 2px solid var(--gold); border-radius: var(--radius); padding: 14px 16px; margin: 16px 0; }
+.weak-focus h2 { margin: 2px 0 4px; font-size: 20px; }
+.weak-focus p { margin: 0 0 10px; color: var(--muted); }
+.weak-focus-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--gold-deep) !important; margin: 0 !important; }
 .weak-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .weak-actions .btn { width: auto; padding: 8px 18px; }
-.weak-focus .weak-actions .btn:not(.btn-primary) { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); }
 .weak-area h2 { font-size: 18px; margin: 18px 0 8px; }
 .weak-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .weak-row { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }

@@ -41,8 +41,15 @@ export function WeakSpots({ onBack, onGo }: { onBack: () => void; onGo: (route: 
           ←
         </button>
         <h1>Your weak spots</h1>
-        <img className="bar-logo" src="/logo-mark.svg" alt="" width={26} height={39} />
       </header>
+
+      <section className="learn-hero">
+        <div>
+          <h2>Know what to practise</h2>
+          <p>How often you get each kind of decision right in the quizzes and puzzles.</p>
+        </div>
+        <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
+      </section>
 
       {answered === 0 ? (
         <section className="weak-empty">

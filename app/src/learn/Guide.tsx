@@ -20,8 +20,15 @@ export function Guide({ section, onBack }: { section: string | null; onBack: () 
           ←
         </button>
         <h1>Strategy guide</h1>
-        <img className="bar-logo" src="/logo-mark.svg" alt="" width={26} height={39} />
       </header>
+
+      <section className="learn-hero">
+        <div>
+          <h2>Every rule of thumb, with the evidence</h2>
+          <p>Tested by simulating hundreds of thousands of hands under our house rules.</p>
+        </div>
+        <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
+      </section>
 
       <details className="guide-contents">
         <summary>Contents</summary>
