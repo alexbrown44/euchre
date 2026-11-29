@@ -4,6 +4,12 @@ export const APP_TAGLINE = 'Pub-league house rules: the Benny, Up and Down, and 
 
 /** Where feedback goes (shown on the About page). */
 export const FEEDBACK_EMAIL = 'alexbr4cornwall@gmail.com';
+/**
+ * Web3Forms access key for the feedback form (web3forms.com: it emails each message to the address
+ * it was created with). It's safe to publish: it can only send to that address. While it's empty,
+ * the form opens the player's email app with their message filled in instead.
+ */
+export const FEEDBACK_FORM_KEY = '';
 /** The author's name on the About page links here. */
 export const AUTHOR_URL = 'https://www.linkedin.com/in/alexbrownracing/';
 
