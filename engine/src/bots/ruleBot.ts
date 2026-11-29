@@ -99,6 +99,13 @@ export interface RuleBotParams {
    * 'finding11': make a void with any lone card except an Ace (never throw an off-suit Ace or a trump).
    */
   discardRule?: 'basic' | 'finding11';
+  /**
+   * Later leads exactly as the strategy guide words them (card-play review, 29 Nov 2026).
+   * Defaults to false. Makers without the top trump don't lead a trump that can be beaten
+   * (Finding 14: cash an off-suit winner, else lead low off-suit); makers against a lone defender
+   * cash their last trump when it's the top trump (Finding 13).
+   */
+  guideLeads?: boolean;
 }
 
 export type SeatRole = 'left' | 'dealersPartner' | 'right' | 'dealer';
@@ -251,6 +258,21 @@ export const DEFAULT_PARAMS: RuleBotParams = {
   lonerPlay: true,
   // Finding 18: the maker's partner goes alone with the hands that gained (rare: about 1 hand in 400).
   partnerAloneRule: true,
+  // Card-play review (29 Nov 2026): later leads as the guide words them. Neutral for the bots
+  // (50.1% ±0.2 over 200,000 games), so the Medium bot and the guide now agree.
+  guideLeads: true,
+};
+
+/**
+ * The coach's card play: the Medium bot, with leads exactly as the strategy guide words them,
+ * including the makers' opening lead (draw with the top trump, otherwise go fishing; never an
+ * off-suit Ace). The Medium bot itself keeps cashing the Ace: with its simple play afterwards
+ * that does very slightly better (49.3% of 200,000 games for the guide's lead), and the gap
+ * with strong play is tiny (card-play review, 29 Nov 2026).
+ */
+export const COACH_PARAMS: RuleBotParams = {
+  ...DEFAULT_PARAMS,
+  finding8Rules: { lead: true, takeIt: true, weakLow: false },
 };
 
 export const PARAM_SETS: Record<string, RuleBotParams> = {
@@ -278,6 +300,8 @@ export const PARAM_SETS: Record<string, RuleBotParams> = {
   // Card-play review (29 Nov 2026): the makers' opening lead as the guide gives it.
   'best-lead-fish': { ...DEFAULT_PARAMS, finding8Rules: { lead: true, takeIt: true, weakLow: false } },
   'best-lead-draw': { ...DEFAULT_PARAMS, finding8Rules: { lead: 'draw', takeIt: true, weakLow: false } },
+  'best-without-guide-leads': { ...DEFAULT_PARAMS, guideLeads: false },
+  coach: COACH_PARAMS,
   /** For testing the colour rule on its own: round-two tuned, but ignoring colour. */
   'round2-no-colour': { ...ROUND2_TUNED_PARAMS, colourBonus: 0 },
 };
@@ -486,8 +510,9 @@ function play(v: PlayView, p: RuleBotParams): Card {
   const r8 = { lead: true, takeIt: true, weakLow: true, ...p.finding8Rules };
 
   // Opening lead by the makers (Finding 8): draw with the top trump; otherwise lead a low trump
-  // (gone fishing). Never open with an off-suit Ace.
-  if (f8 && r8.lead && v.current.plays.length === 0 && v.tricks.length === 0 && onMakers && trumps.length > 0 && unseenTrumpCount(k, trump) > 0) {
+  // (gone fishing). Never open with an off-suit Ace. Four-handed hands only, as Finding 8 tested;
+  // loner hands have their own leads (Finding 13).
+  if (f8 && r8.lead && v.current.plays.length === 0 && v.tricks.length === 0 && onMakers && v.makerLoner === null && v.loneDefender === null && trumps.length > 0 && unseenTrumpCount(k, trump) > 0) {
     const top = highest(trumps, trump);
     // 'draw': always lead the highest trump (the guide: drawing and gone fishing are about equal).
     return r8.lead === 'draw' || trumpRank(top, trump) > highestUnseenTrump(k, trump) ? top : lowest(trumps, trump);
@@ -519,13 +544,16 @@ function play(v: PlayView, p: RuleBotParams): Card {
     }
     if ((p.lonerPlay === true || p.lonerPlay === 'vsLoneDefender') && onMakers && v.loneDefender !== null && v.makerLoner === null && nonTrumps.length > 0) {
       // Finding 13: against a lone defender, lead an off-suit Ace, otherwise a low off-suit card. Don't draw.
+      if (p.guideLeads && trumps.length === 1 && trumpRank(trumps[0]!, trump) > highestUnseenTrump(k, trump)) return trumps[0]!;
       const aces = nonTrumps.filter((c) => c.kind === 'suited' && c.rank === 'A');
       return aces.length > 0 ? aces[0]! : lowest(nonTrumps, trump);
     }
     if (onMakers && trumps.length > 0 && unseenTrumpCount(k, trump) > 0) {
       const top = highest(trumps, trump);
-      // Draw trump with the boss, or when holding plenty of trump.
-      if (trumpRank(top, trump) > highestUnseenTrump(k, trump) || trumps.length >= 3) return top;
+      // Draw trump with the boss, or when holding plenty of trump. The guide's later leads
+      // (guideLeads): after the first trick, don't lead a trump that can be beaten.
+      const plenty = trumps.length >= 3 && !(p.guideLeads && v.tricks.length > 0 && nonTrumps.length > 0);
+      if (trumpRank(top, trump) > highestUnseenTrump(k, trump) || plenty) return top;
     }
     const bossOff = nonTrumps.filter((c) => isBoss(c, k, trump));
     if (bossOff.length > 0) return highest(bossOff, trump);

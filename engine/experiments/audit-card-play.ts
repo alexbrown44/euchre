@@ -5,7 +5,7 @@
 // The coach in the practice game and the hand review's "guide's move" use the Medium bot
 // (DEFAULT_PARAMS), so this shows where their advice and the written guide part ways.
 //
-// Usage: node experiments/audit-card-play.ts [hands=20000] [bot=medium|easy|hard] [seed=1]
+// Usage: node experiments/audit-card-play.ts [hands=20000] [bot=medium|coach|easy|hard] [seed=1]
 
 import { cardLabel, effectiveSuit, isTrump, trumpRank, type Card } from '../src/cards.ts';
 import { dealHand, partnerOf, teamOf, type Seat } from '../src/deal.ts';
@@ -13,7 +13,7 @@ import { createRng } from '../src/rng.ts';
 import { applyBidAction, contractOf, startBidding } from '../src/bidding.ts';
 import { bidView, playView, type Agent, type PlayView } from '../src/game.ts';
 import { applyPlay, startPlay } from '../src/play.ts';
-import { DEFAULT_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
+import { COACH_PARAMS, DEFAULT_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
 import { monteCarloBot } from '../src/bots/monteCarlo.ts';
 import { highestUnseenTrump, isBoss, knowledgeOf, partnerIsWinning, playersAfterMe, unseenTrumpCount, wouldWinNow } from '../src/bots/knowledge.ts';
 
@@ -24,6 +24,7 @@ const SCORE = [0, 0] as const;
 
 const make = (): Agent =>
   BOT === 'hard' ? monteCarloBot({ worlds: 40, params: DEFAULT_PARAMS, seed: SEED }, 'Hard')
+  : BOT === 'coach' ? ruleBot(COACH_PARAMS, 'Coach')
   : BOT === 'easy' ? ruleBot({ ...DEFAULT_PARAMS, cardPlay: 'basic', lonerPlay: false }, 'Easy')
   : ruleBot(DEFAULT_PARAMS, 'Medium');
 const agents = [make(), make(), make(), make()];

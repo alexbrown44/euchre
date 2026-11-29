@@ -314,7 +314,7 @@ These situations sound alike at the table but are very different:
   - **Likely why (untested):** the top trump can't be beaten, so leading it wins a trick for certain and forces each opponent to play a trump if they have one. Every trump they lose is one that can't be used to trump your winners later.
 - **Without the top trump:** drawing and **gone fishing** (a low trump) are about equally good.
   - **Likely why (untested):** either way you're pulling trumps; a low trump lets an opponent spend their top trump on a cheap card, leaving your high trumps stronger.
-- **Don't open with your off-suit Ace.** It's never the best lead. Draw first and cash the Ace later.
+- **Don't open with your off-suit Ace.** It was never the best lead on average, though the gap is small: about 0.05–0.3 points, and smallest when you don't hold the top trump. Draw first and cash the Ace later.
   - **Likely why (untested):** early on, an opponent who is void in that suit can trump your Ace. Once the trumps are drawn, the Ace is safe.
 - **The maker's partner, on lead, should lead trump.**
   - **Likely why (untested):** the maker usually holds the most trumps. Leading trump helps them draw.

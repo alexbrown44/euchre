@@ -224,6 +224,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 88. **The first two card-play fixes:**
    - **The hand review no longer tells you off for following the guide.** When your move was the guide's move but this exact position favoured another choice, it's marked "The guide's move" in gold, not "Costly" in red. A note explains that rules of thumb are averages, so now and then one position goes the other way. These aren't counted in "cost you points"; the summary mentions them separately. Before, this happened on about one card in seven.
    - **The coach's advice after the call now follows the guide's written rule**: defending alone, taking over, Up and Down, and dropping a partner who called. It's the same rule as the new dropping questions, and the coach quotes it. Before, the coach used the bot's internal strength score, which picked quite different hands for defending alone.
+89. **The second batch of card-play fixes: the coach, the puzzles and the guide now say the same thing.**
+   - **The makers' opening lead.** The coach now leads as the guide says: draw with the top trump, otherwise a low trump ("going fishing"), and keep the off-suit Ace for later. Its explanation says so, instead of "Cash your Ace while it can still win". The Medium opponents keep cashing the Ace, which suits their simpler play. The puzzles' "guide's rule of thumb" now uses the coach's card; 4 puzzles changed, all at the seasoned level.
+   - **Later leads.** The guide says makers without the top trump shouldn't lead a trump that can be beaten, and makers against a lone defender should cash their last trump if it's the top one. The Medium bot now does both. 200,000 test games showed no change in its strength (50.1%, ±0.2%), so it now matches the guide at no cost.
+   - **The guide's wording** on opening with an off-suit Ace is softened: it was never best on average, but the gap is small (0.05 to 0.3 points). The PDF was rebuilt.
+   - **"Your first hand"** now points to the Going alone page.
+   - **Checked by re-running the audit.** The coach's card play now keeps every card-play rule in the guide, apart from one rare loner case the guide doesn't cover. Fixing this turned up a slip: the coach's opening-lead rule had also been applied in loner hands, where the guide has different rules. It's now limited to four-handed hands, as Finding 8 tested.
 
 ---
 
@@ -283,6 +289,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 124 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 125 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

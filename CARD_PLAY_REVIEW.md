@@ -57,7 +57,7 @@
 
 ### Medium
 
-3. **On the makers' opening lead, the coach and the puzzles contradict the guide.**
+3. **On the makers' opening lead, the coach and the puzzles contradict the guide.** ✅ *Fixed 29 Nov: the coach and the puzzles show the guide's lead, and the guide's wording is softened.*
    - The guide says: draw with your top trump; without it, draw or go fishing; don't open with an off-suit Ace.
    - The Medium bot opens with an off-suit card in 46% of the hands where the makers don't hold the top trump.
    - When it's the maker's partner who leads, it doesn't lead trump 89% of the time.
@@ -89,11 +89,11 @@
 
 ### Low
 
-6. **Makers holding 3+ trumps sometimes lead a trump that can be beaten** (3% of later leads). The guide says cash an off-suit winner instead. The coach copies this.
+6. **Makers holding 3+ trumps sometimes lead a trump that can be beaten** (3% of later leads). ✅ *Fixed 29 Nov, in the Medium bot too (no change in strength: 50.1% ±0.2 over 200,000 games).* The guide says cash an off-suit winner instead. The coach copies this.
 
-7. **Against a lone defender, with one trump left and it's the top trump,** the guide says cash it. The bot leads off-suit instead. This is rare: 39 times in 20,000 hands.
+7. ✅ *Fixed 29 Nov, with finding 6.* **Against a lone defender, with one trump left and it's the top trump,** the guide says cash it. The bot leads off-suit instead. This is rare: 39 times in 20,000 hands.
 
-8. **"Your first hand" ends with "you'll meet that in the rules"** about going alone. It could now point to the Going alone page.
+8. **"Your first hand" ends with "you'll meet that in the rules"** about going alone. ✅ *Fixed 29 Nov.* It could now point to the Going alone page.
 
 9. **The Hard bot often departs from the guide's rules,** by design. Examples:
    - 66% of makers' opening leads;

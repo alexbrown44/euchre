@@ -1,8 +1,8 @@
 // The coach for the guided practice game: on your turn, what the strategy guide would do, and why.
 //
 // Calls come from the guide's written rules (guideChoice, the same rules the bidding quiz shows as
-// "the guide's view"). Card play comes from the Medium bot, which plays by the guide's card-play
-// rules; the reason is worked out from the cards on the table, in plain words.
+// "the guide's view"). Card play comes from the Medium bot with the guide's own opening lead
+// (COACH_PARAMS); the reason is worked out from the cards on the table, in plain words.
 
 import {
   cardId, cardLabel, effectiveSuit, isTrump, sameCard, SUIT_NAME, trickWinnerIndex, trumpRank, type Card,
@@ -13,7 +13,7 @@ import { partnerOf, teamOf } from '../../../engine/src/deal.ts';
 import type { BidAction, BiddingState } from '../../../engine/src/bidding.ts';
 import { legalPlays, type PlayState } from '../../../engine/src/play.ts';
 import { bidView, playView, type Score } from '../../../engine/src/game.ts';
-import { DEFAULT_PARAMS, ruleBot } from '../../../engine/src/bots/ruleBot.ts';
+import { COACH_PARAMS, ruleBot } from '../../../engine/src/bots/ruleBot.ts';
 import type { TableState } from '../game/table.ts';
 import { actionKey, describeHand, guideChoice, guideRule, optionLabel, type AfterCallSituation, type BankQuestion } from './bidding.ts';
 
@@ -27,7 +27,7 @@ export interface Hint {
   why: string[];
 }
 
-const guideBot = ruleBot(DEFAULT_PARAMS, 'Coach');
+const guideBot = ruleBot(COACH_PARAMS, 'Coach');
 
 /** What the guide would do on your turn, or null when it isn't your turn. */
 export function coachHint(s: TableState, me: Seat): Hint | null {
@@ -164,9 +164,14 @@ export function playHint(p: PlayState, me: Seat, score: Score, target: number, u
   }
 
   if (!led) {
+    const firstLead = p.tricks.length === 0;
+    const heldTrumps = legal.filter((c) => isTrump(c, trump));
     if (isTrump(card, trump)) {
-      why.push(makers ? 'Your team made trumps, so lead trumps to draw out the defenders\' trumps.' : 'Leading a trump here takes out the makers\' trumps.');
-      if (topTrumpLeft) why.push(`The ${cardLabel(card)} is the highest trump still out, so it can't be beaten.`);
+      if (!makers || heldTrumps.length === legal.length) why.push(heldTrumps.length === legal.length ? 'You only have trumps left, so you must lead one.' : 'Leading a trump here takes out the makers\' trumps.');
+      else if (topTrumpLeft) why.push(`Your team made trumps, so draw out the defenders' trumps. The ${cardLabel(card)} is the highest trump still out, so it can't be beaten.`);
+      else if (firstLead && heldTrumps.length > 1) why.push('Your team made trumps, so lead a trump to draw out the defenders\' trumps. Without the top trump, a low one ("going fishing") does as well as your highest, and keeps your high trumps for later.');
+      else why.push('Your team made trumps, so lead a trump to draw out the defenders\' trumps.');
+      if (firstLead && makers && legal.some((c) => c.kind === 'suited' && c.rank === 'A' && !isTrump(c, trump))) why.push('Keep your off-suit Ace for later: once the trumps are drawn, nobody can trump it.');
     } else if (card.kind === 'suited' && card.rank === 'A') {
       why.push(`Cash your Ace of ${SUIT_NAME[card.suit].toLowerCase()} while it can still win, before someone runs out of that suit and trumps it.`);
     } else {

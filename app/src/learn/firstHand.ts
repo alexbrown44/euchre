@@ -124,7 +124,7 @@ export const LESSONS: Lesson[] = [
     say: 'Your little 9♥ beats even the A♦, because it\'s a trump. That\'s your third trick.',
   },
   {
-    say: 'Your team made 3 tricks, so you score 1 point. Taking all 5 (a "march") would have scored 2. If the makers take fewer than 3, they\'re "euchred" and the other team scores 2. Players can also go alone, playing without their partner for a bigger prize; you\'ll meet that in the rules. The first team to the agreed total, often 10, wins the game.',
+    say: 'Your team made 3 tricks, so you score 1 point. Taking all 5 (a "march") would have scored 2. If the makers take fewer than 3, they\'re "euchred" and the other team scores 2. Players can also go alone, playing without their partner for a bigger prize; you\'ll meet that on the Going alone page. The first team to the agreed total, often 10, wins the game.',
   },
 ];
 
