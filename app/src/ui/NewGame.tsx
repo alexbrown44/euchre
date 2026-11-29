@@ -3,6 +3,9 @@ import { TARGET_MAX, TARGET_MIN } from '../config.ts';
 import { DIFFICULTIES } from '../game/bots.ts';
 import type { Settings, Speed } from '../settings.ts';
 
+/** Quick choices for the game's length: a short game, and the league's usual lengths. */
+const LENGTHS = [5, 10, 15, 20];
+
 const SPEEDS: { id: Speed; label: string }[] = [
   { id: 'slow', label: 'Slow' },
   { id: 'normal', label: 'Normal' },
@@ -53,26 +56,23 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
           <legend>
             Game to <strong>{settings.target}</strong> points
           </legend>
-          <div className="target-row">
-            <button type="button" className="btn btn-small" aria-label="Fewer points" onClick={() => step(-1)} disabled={settings.target <= TARGET_MIN}>
-              −
-            </button>
-            <input
-              type="range"
-              min={TARGET_MIN}
-              max={TARGET_MAX}
-              step={1}
-              value={settings.target}
-              onChange={(e) => set('target', Number(e.target.value))}
-              aria-label="Points needed to win"
-            />
-            <button type="button" className="btn btn-small" aria-label="More points" onClick={() => step(1)} disabled={settings.target >= TARGET_MAX}>
-              +
-            </button>
+          <div className="seg">
+            {LENGTHS.map((n) => (
+              <button key={n} type="button" className={settings.target === n ? 'on' : ''} aria-pressed={settings.target === n} onClick={() => set('target', n)}>
+                {n}
+              </button>
+            ))}
           </div>
-          <div className="target-ends">
-            <span>{TARGET_MIN}</span>
-            <span>{TARGET_MAX}</span>
+          <div className="target-other">
+            <span className="hint">League games are usually to 10, 15 or 20. Or set any length:</span>
+            <span className="target-step">
+              <button type="button" className="btn btn-small" aria-label="Fewer points" onClick={() => step(-1)} disabled={settings.target <= TARGET_MIN}>
+                −
+              </button>
+              <button type="button" className="btn btn-small" aria-label="More points" onClick={() => step(1)} disabled={settings.target >= TARGET_MAX}>
+                +
+              </button>
+            </span>
           </div>
         </fieldset>
 
@@ -87,11 +87,11 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
           </div>
         </fieldset>
 
+        {canResume && <p className="new-game-note">You have a game saved. Starting a new one replaces it.</p>}
         <button type="button" className="btn btn-primary start" onClick={onStart}>
           {canResume ? 'Start a new game' : 'Deal'}
         </button>
       </section>
-      {canResume && <p className="hint new-game-note">Dealing starts a new game in place of the one you have saved.</p>}
     </main>
   );
 }

@@ -46,12 +46,12 @@
 
 ### Medium
 
-4. **A screen reader hears nothing as the game goes on.**
+4. **A screen reader hears nothing as the game goes on.** ✅ *Fixed 29 Nov.*
    - The bots' plays, "Your turn", and who won each trick change silently, so a blind or partially sighted player can't follow the hand.
    - Fix: make the game's status line announce itself. This is a small change.
    Moved from high to medium at Alex's call: it makes the game unusable for screen-reader users, but very few league players are likely to use one.
 
-5. **Some buttons are smaller than a fingertip.** The usual minimum is 44 × 44 points. These fall short:
+5. **Some buttons are smaller than a fingertip.** ✅ *Fixed 29 Nov.* The usual minimum is 44 × 44 points. These fall short:
 
    | Button | Size |
    |---|---|
@@ -63,29 +63,29 @@
 
    Fix: enlarge the area you can tap. They can look the same.
 
-6. **The game-length slider is fiddly on a phone.**
+6. **The game-length slider is fiddly on a phone.** ✅ *Fixed 29 Nov.*
    - It moves one point at a time from 5 to 21, but league games are usually to 10, 15 or 20.
    - Fix: quick choices (5 · 10 · 15 · 20), keeping the + and − buttons for anything else.
 
-7. **The "this replaces your saved game" warning sits under the Deal button**, where people read it only after tapping.
+7. **The "this replaces your saved game" warning sits under the Deal button** ✅ *Fixed 29 Nov.*, where people read it only after tapping.
    - Fix: put it above the button, or in the button's label.
 
-8. **There's no way to check a rule in the middle of a game.**
+8. **There's no way to check a rule in the middle of a game.** ✅ *Fixed 29 Nov.*
    - Fix: add "How to play" to the game menu, keeping the game to come back to.
 
-9. **The quiz feedback could be friendlier, especially at starter level:**
+9. **The quiz feedback could be friendlier, especially at starter level:** ✅ *Fixed 29 Nov.*
    - The button says "Next hand"; "Next question" is clearer.
    - On a phone, the long explanation pushes that button below the screen.
    - The paragraph about how the answers were measured is jargon for a beginner. It could fold away behind "How we worked this out".
 
-10. **Hand result wording.**
+10. **Hand result wording.** ✅ *Fixed 29 Nov.*
     - "The makers took 2 of 5 tricks. Their team scores 2 points." makes the player work out who's who.
     - Better: "You and Partner took 2 of 5 tricks: euchred, so West and East score 2."
 
-11. **The strategy guide mentions a file name ("STRATEGY_FINDINGS.md") and finding numbers (F7).** Neither means anything to a player.
+11. **The strategy guide mentions a file name ("STRATEGY_FINDINGS.md") and finding numbers (F7).** ✅ *Fixed 29 Nov.* Neither means anything to a player.
     - Fix: link to the evidence online, or drop the file name and keep the numbers as small references.
 
-12. **On a phone, the cards in your hand are small (60 × 85) while the table has plenty of empty space.**
+12. **On a phone, the cards in your hand are small (60 × 85) while the table has plenty of empty space.** ✅ *Fixed 29 Nov.*
     - Fix: make them about 20% larger on phones, so they're easier to read and tap.
 
 ### Low

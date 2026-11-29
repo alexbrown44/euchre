@@ -26,6 +26,8 @@ export const slug = (s: string) =>
 
 const inline = (s: string) =>
   esc(s)
+    // Web links open in a new tab; links to other files in the repository become plain text.
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')

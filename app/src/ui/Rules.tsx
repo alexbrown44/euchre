@@ -13,7 +13,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-export function Rules({ section, onBack }: { section?: string | null; onBack: () => void }) {
+export function Rules({ section, onBack, backLabel = 'Back' }: { section?: string | null; onBack: () => void; backLabel?: string }) {
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   // Opened at a section (e.g. "Read the rule" in the quiz): jump straight there.
   useEffect(() => {
@@ -22,7 +22,7 @@ export function Rules({ section, onBack }: { section?: string | null; onBack: ()
   return (
     <main className="rules">
       <header className="rules-bar">
-        <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label="Back">
+        <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label={backLabel}>
           ←
         </button>
         <h1>How to play: our rules</h1>
@@ -243,7 +243,7 @@ export function Rules({ section, onBack }: { section?: string | null; onBack: ()
       </Section>
 
       <button type="button" className="btn btn-primary rules-done" onClick={onBack}>
-        Back
+        {backLabel}
       </button>
     </main>
   );

@@ -233,11 +233,14 @@ function Puzzle({ q, chosen, onChoose, onNext, onGuide, last }: {
               ))}
             </div>
           )}
-          <p className="hint bid-method">
-            Measured by dealing the cards you can't see {q.samples} different ways (keeping only deals that fit the calls and the cards
-            played so far) and playing the hand out after each card. Cards too close to the best to tell apart (within 0.05 points a
-            hand, or within the measuring error) count as right.
-          </p>
+          <details className="hint bid-method">
+            <summary>How we worked this out</summary>
+            <p>
+              Measured by dealing the cards you can't see {q.samples} different ways (keeping only deals that fit the calls and the cards
+              played so far) and playing the hand out after each card. Cards too close to the best to tell apart (within 0.05 points a
+              hand, or within the measuring error) count as right.
+            </p>
+          </details>
           <div className="quiz-feedback-actions">
             {anchor && (
               <button type="button" className="btn btn-small" onClick={() => onGuide(anchor)}>

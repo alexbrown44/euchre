@@ -2,6 +2,8 @@ import type { Card } from '../../../engine/src/cards.ts';
 import { cardId, SUIT_NAME, SUIT_SYMBOL } from '../../../engine/src/cards.ts';
 
 const RANK_NAME: Record<string, string> = { '9': 'Nine', '10': 'Ten', J: 'Jack', Q: 'Queen', K: 'King', A: 'Ace' };
+/** A card's name as a screen reader should say it: "Jack of Spades", "the Benny". */
+export const spokenCard = (card: Card): string => (card.kind === 'benny' ? 'Benny' : `${RANK_NAME[card.rank]} of ${SUIT_NAME[card.suit]}`);
 
 export type CardSize = 'hand' | 'table' | 'small';
 

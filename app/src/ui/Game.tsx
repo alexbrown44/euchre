@@ -5,11 +5,12 @@ import type { BidAction } from '../../../engine/src/bidding.ts';
 import { applyBid, applyCard, botMove, clearTrick, nextHand, sayBid, tableView, turnOf, type TableState, type TableView } from '../game/table.ts';
 import { makeBot } from '../game/bots.ts';
 import { PACE, type Settings } from '../settings.ts';
-import { CardView } from './CardView.tsx';
+import { CardView, spokenCard } from './CardView.tsx';
 import { coachHint, hintKey, type Hint } from '../learn/coach.ts';
 import { actionKey } from '../learn/bidding.ts';
 import { SuitText } from '../learn/SuitText.tsx';
 import { HandReview } from './HandReview.tsx';
+import { Rules } from './Rules.tsx';
 
 const ME: Seat = 0;
 
@@ -23,8 +24,6 @@ interface Props {
   onEnd?: () => void;
   /** Game menu: start again from 0–0 with the same settings (defaults to onNewGame). */
   onRestart?: () => void;
-  /** Game menu: read the rules. */
-  onRules?: () => void;
   /** Game menu: words for leaving ("Leave for now" for a saved game). */
   leaveLabel?: string;
   /** "Change settings" at the end of a game (defaults to onHome). */
@@ -55,15 +54,16 @@ const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 /** Where each seat sits on screen, seen from seat 0 at the bottom. Seats go clockwise. */
 const POS = ['bottom', 'left', 'top', 'right'] as const;
 
-export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, onRules, leaveLabel, coach, onGo, panels }: Props) {
+export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, leaveLabel, coach, onGo, panels }: Props) {
   const [s, setS] = useState<TableState>(initial);
   const [showLog, setShowLog] = useState(false);
   const [showLast, setShowLast] = useState(false);
   const [showReview, setShowReview] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
+  const [showRules, setShowRules] = useState(false);
   // Back closes an open panel first, unless you're leaving the game from one (the game menu).
   const leaving = useRef(false);
-  const anyPanel = showLog || showLast || showReview || showMenu;
+  const anyPanel = showLog || showLast || showReview || showMenu || showRules;
   useEffect(() => {
     if (!panels) return;
     panels.current = () => {
@@ -72,6 +72,7 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
       setShowLast(false);
       setShowReview(false);
       setShowMenu(false);
+      setShowRules(false);
       return true;
     };
   });
@@ -176,6 +177,7 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
         <SeatBadges v={v} seat={ME} />
         <Status v={v} discarding={discarding} />
       </div>
+      <Announcer v={v} discarding={discarding} />
 
       {coach && (hint || note) && <CoachStrip hint={hint} note={note} on={hintsOn} onToggle={() => setHintsOn((x) => !x)} />}
 
@@ -219,8 +221,16 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
           onEnd={onEnd && leave(onEnd)}
           onLeave={leave(onHome)}
           leaveLabel={leaveLabel ?? 'Back to the front page'}
-          onRules={onRules}
+          onRules={() => {
+            setShowMenu(false);
+            setShowRules(true);
+          }}
         />
+      )}
+      {showRules && (
+        <div className="page-over" role="dialog" aria-modal="true" aria-label="How to play">
+          <Rules onBack={() => setShowRules(false)} backLabel="Back to the game" />
+        </div>
       )}
       {showLog && <LogSheet v={v} onClose={() => setShowLog(false)} />}
       {showLast && <LastTrick v={v} onClose={() => setShowLast(false)} />}
@@ -341,6 +351,35 @@ function Centre({ v, onTap }: { v: TableView; onTap: () => void }) {
 }
 
 function Status({ v, discarding }: { v: TableView; discarding: boolean }) {
+  return <div className="status">{statusText(v, discarding)}</div>;
+}
+
+/**
+ * For screen readers: says what just happened (each call, each card played, who won the trick)
+ * and when it's your turn. Sighted players see all this on the table, so it's hidden from view.
+ */
+function Announcer({ v, discarding }: { v: TableView; discarding: boolean }) {
+  const parts: string[] = [];
+  if (v.stage === 'bidding') {
+    const last = v.log[v.log.length - 1];
+    if (!last) parts.push(`Hand ${v.handNumber}. ${seatName(v, v.dealer)} dealt. The ${spokenCard(v.upcard)} is turned up.`);
+    else parts.push(`${last.replace(': ', ' said: ')}.`);
+  } else if (v.stage === 'playing' || v.stage === 'trickEnd') {
+    const p = v.trick[v.trick.length - 1];
+    if (p) parts.push(`${seatName(v, p.seat)} played the ${spokenCard(p.card)}.`);
+    if (v.stage === 'trickEnd' && v.trickWinner !== null) {
+      parts.push(`${seatName(v, v.trickWinner)} won the trick. Tricks: us ${v.tricksWon[0]}, them ${v.tricksWon[1]}.`);
+    }
+  }
+  if (v.turn === ME && (v.stage === 'bidding' || v.stage === 'playing')) parts.push(statusText(v, discarding));
+  return (
+    <p className="sr-only" aria-live="polite">
+      {parts.join(' ')}
+    </p>
+  );
+}
+
+function statusText(v: TableView, discarding: boolean): string {
   let text = '';
   if (discarding) text = 'Tap a card to discard it face down.';
   else if (v.stage === 'bidding') {
@@ -354,7 +393,7 @@ function Status({ v, discarding }: { v: TableView; discarding: boolean }) {
     if (v.seats[ME]!.sittingOut) text = 'You are sitting out this hand.';
     else text = v.turn === ME ? 'Your turn: tap a card to play it.' : `${seatName(v, v.turn)} is playing…`;
   }
-  return <div className="status">{text}</div>;
+  return text;
 }
 
 function BidControls({ v, onBid, suggest }: { v: TableView; onBid: (a: BidAction) => void; suggest: string | null }) {
@@ -511,11 +550,14 @@ function HandEnd({ v, onNext, onReview }: { v: TableView; onNext: () => void; on
     const r = sum.result;
     title = OUTCOME_HEADLINE[r.outcome];
     const caller = seatName(v, c.maker);
+    // Name the players, not "the makers" or "their team": "You and Partner", "West and East".
+    const team = (t: number) => (t === 0 ? `${seatName(v, 0 as Seat)} and ${seatName(v, 2 as Seat)}` : `${seatName(v, 1 as Seat)} and ${seatName(v, 3 as Seat)}`);
+    const makers = c.makerLoner !== null ? seatName(v, c.makerLoner) : team(c.maker % 2);
     lines = [
       `${v.upcard.kind === 'benny' ? 'The Benny was turned up, so ' : ''}${caller} called ${SUIT_NAME[c.trump]} ${SUIT_SYMBOL[c.trump]}${v.upcard.kind === 'benny' ? ' blind' : ''}${c.makerLoner !== null ? ' and went alone' : ''}.`,
       ...(c.loneDefender !== null ? [`${seatName(v, c.loneDefender)} defended alone.`] : []),
-      `The makers took ${sum.makerTricks} of 5 tricks.`,
-      `${r.team === 0 ? 'Your team scores' : 'Their team scores'} ${r.points} point${r.points === 1 ? '' : 's'}.`,
+      `${makers} took ${sum.makerTricks} of 5 tricks${r.outcome === 'euchre' || r.outcome === 'loneDefenderEuchre' ? ': euchred' : ''}.`,
+      `${team(r.team)} score ${r.points} point${r.points === 1 ? '' : 's'}.`,
     ];
   }
   const good = sum.result ? sum.result.team === 0 : null;
@@ -699,6 +741,11 @@ function GameMenu({ onClose, onRestart, onEnd, onLeave, leaveLabel, onRules }: {
         <button type="button" className="btn btn-primary" onClick={onClose} autoFocus>
           Continue playing
         </button>
+        {onRules && (
+          <button type="button" className="btn" onClick={onRules}>
+            How to play: our rules
+          </button>
+        )}
         <button type="button" className="btn" onClick={() => setConfirm('restart')}>
           Restart
         </button>
@@ -710,11 +757,6 @@ function GameMenu({ onClose, onRestart, onEnd, onLeave, leaveLabel, onRules }: {
         <button type="button" className="btn" onClick={onLeave}>
           {leaveLabel}
         </button>
-        {onRules && (
-          <button type="button" className="btn" onClick={onRules}>
-            How to play: our rules
-          </button>
-        )}
       </div>
       {onEnd && <p className="hint menu-note">Back to the front page keeps this game: you can resume it from there.</p>}
     </Sheet>

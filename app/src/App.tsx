@@ -62,6 +62,11 @@ export default function App() {
     return saved && { state: saved.state, settings: { ...saved.settings, speed: loadSettings().speed } };
   });
   const [gameKey, setGameKey] = useState(0);
+  // Opened (or reloaded) straight onto the game: put the front page underneath it for Back.
+  useEffect(() => {
+    if (location.hash === '#play' && game) openGame();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const panels = useRef<(() => boolean) | null>(null);
   useEffect(() => {
     const onHash = () => {
@@ -98,6 +103,18 @@ export default function App() {
     depth.current++;
     location.hash = to;
     setPage(to);
+    window.scrollTo(0, 0);
+  };
+  /**
+   * Open the game so that Back from it lands on the front page, even when the app was opened
+   * straight onto a page (a shared link, or a reload) with nothing of ours underneath.
+   */
+  const openGame = () => {
+    if (depth.current > 0) return swap('play');
+    history.replaceState(null, '', location.pathname + location.search);
+    history.pushState(null, '', '#play');
+    depth.current = 1;
+    setPage('play');
     window.scrollTo(0, 0);
   };
   /** Swap the current page for another, without adding a step to Back. */
@@ -177,7 +194,7 @@ export default function App() {
           onChange={changeSettings}
           onStart={() => {
             start();
-            swap('play'); // the game takes this page's place, so Back from it lands on the front page
+            openGame(); // the game takes this page's place, so Back from it lands on the front page
           }}
           canResume={!!resumable}
           onBack={back}

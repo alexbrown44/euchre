@@ -7,7 +7,8 @@ const md = readFileSync(src, 'utf8').replace(/\r\n/g, '\n');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = (s) =>
   esc(s)
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // links: keep the text only (relative links don't work in a PDF)
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g, '<a href="$2">$1</a>') // web links work in a PDF too
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // other links: keep the text only (relative links don't work in a PDF)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')

@@ -245,10 +245,13 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
               {guideGrade === 'fine' && actionKey(best.action) !== guideKey ? ', which is about as good here.' : ', which is right here.'}
             </p>
           )}
-          <p className="hint bid-method">
-            Measured by dealing the hidden cards {q.samples} different ways{benny ? '' : ' (keeping only deals that fit the calls so far)'} and playing
-            each choice out. Choices too close to the best to tell apart (within 0.05 points a hand, or within the measuring error) count as right.
-          </p>
+          <details className="hint bid-method">
+            <summary>How we worked this out</summary>
+            <p>
+              Measured by dealing the hidden cards {q.samples} different ways{benny ? '' : ' (keeping only deals that fit the calls so far)'} and playing
+              each choice out. Choices too close to the best to tell apart (within 0.05 points a hand, or within the measuring error) count as right.
+            </p>
+          </details>
           <div className="quiz-feedback-actions">
             {anchor && (
               <button type="button" className="btn btn-small" onClick={() => onGuide(anchor)}>
@@ -256,7 +259,7 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
               </button>
             )}
             <button type="button" className="btn btn-primary" onClick={onNext}>
-              {last ? 'See your score' : 'Next hand'}
+              {last ? 'See your score' : 'Next question'}
             </button>
           </div>
         </div>

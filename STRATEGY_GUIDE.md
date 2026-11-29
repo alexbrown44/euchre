@@ -2,7 +2,7 @@
 
 *For the **Lizard Peninsula Euchre League**, under the house rules in [EUCHRE_RULES.md](EUCHRE_RULES.md).*
 
-This guide turns hundreds of thousands of simulated hands into plain advice for the table. Every rule here was tested by playing the **same hand** out each way (call or pass, alone or with partner, this card or that) and measuring which choice scored more. Alongside each rule is an explanation of **why** it works, so you can apply the thinking to hands the guide doesn't cover. The full evidence is in [STRATEGY_FINDINGS.md](STRATEGY_FINDINGS.md); the finding number is given in brackets, like **(F7)**, if you want to check it.
+This guide turns hundreds of thousands of simulated hands into plain advice for the table. Every rule here was tested by playing the **same hand** out each way (call or pass, alone or with partner, this card or that) and measuring which choice scored more. Alongside each rule is an explanation of **why** it works, so you can apply the thinking to hands the guide doesn't cover. The full evidence is published online in [the simulation findings](https://github.com/alexbrown44/euchre/blob/main/STRATEGY_FINDINGS.md); each rule gives its finding number in brackets, like **(F7)**, if you want to check it.
 
 ---
 
@@ -533,4 +533,4 @@ Average net points per hand. Picking up beats passing in all three.
 - **Small gains need consistency.** Many rules are worth 0.1–0.4 points per hand. That's a lot over an evening, but it won't show in a single hand.
 - **Subtle tactics need good follow-up.** Gone fishing and going low only pay if the rest of the hand is played well.
 
-**Got a theory from the league?** It can be tested the same way: fix the hand, deal the rest at random many times, and play it out each way. See "Testing a new strategy idea" in [STRATEGY_FINDINGS.md](STRATEGY_FINDINGS.md).
+**Got a theory from the league?** It can be tested the same way: fix the hand, deal the rest at random many times, and play it out each way. See "Testing a new strategy idea" in [the simulation findings](https://github.com/alexbrown44/euchre/blob/main/STRATEGY_FINDINGS.md).

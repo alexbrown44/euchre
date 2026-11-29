@@ -183,6 +183,17 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Back works on a phone.** The game now has its own address (#play). Back from a game goes to the front page with the game kept to resume, instead of leaving the app. Back closes an open panel (the game menu, the calls, the last trick, a hand review) rather than leaving the game. Refreshing mid-game carries on with it. All tested in a headless browser, including the practice game.
    - **Up and Down explained.** When you're the dealer's partner in round one, a line above the buttons explains why the only way to order it up is to go alone.
    - **Starter puzzles are ordinary hands.** The 28 loner puzzles moved to the seasoned level, leaving 51 starter puzzles, and the puzzle generator now does the same for future runs.
+83. **Usability fixes 4 to 12:**
+   - **Screen readers follow the game.** A hidden announcer reads out each call, each card played (for example "West played the Jack of Hearts"), who won the trick, and when it's your turn.
+   - **Bigger buttons.** Back, the game menu, Calls, Last trick, the rules page's section buttons and the front page's About link are all at least 44 × 44.
+   - **Bigger cards on phones:** your hand is about 20% larger. Six cards still fit on a small phone.
+   - **Game length:** quick choices of 5, 10, 15 and 20, with + and − for anything else, instead of a slider.
+   - **Saved-game warning** moved above the Start button.
+   - **"How to play" in the game menu.** The rules open over the game; Back or the button at the bottom returns to it.
+   - **Quiz feedback:** "Next hand" became "Next question", the button stays on screen however long the explanation is, and the note on how answers were measured folds away.
+   - **Hand results name the players:** "You and Partner took 2 of 5 tricks: euchred." and "West and East score 2 points."
+   - **The strategy guide** now links to the findings online instead of naming a file.
+   - **Testing.** While testing, Claude found one more Back case: someone arriving by a link straight to the "Play against bots" page could leave the app with Back from the game. The game now always sits on top of the front page.
 
 ---
 
@@ -242,6 +253,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 116 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 117 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
