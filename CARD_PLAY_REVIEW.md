@@ -35,7 +35,7 @@
 
 ### High
 
-1. **The hand review can mark the guide's own move as "Costly" without saying why.**
+1. **The hand review can mark the guide's own move as "Costly" without saying why.** ✅ *Fixed 29 Nov: shown as "The guide's move", explained, and not counted as a cost.*
    - The review measures each card by playing the hand out with quick rule-based players. The coach's card is a rule of thumb.
    - The two often differ. Over 300 hands, the coach's own card was marked costly on:
      - 9% of cards played to a trick;
@@ -45,7 +45,7 @@
    - On screen, the player sees "✗ Costly −0.32" right next to "The guide: Play the same card". A player who did exactly what the guide says is told off, with no explanation.
    - Fix: when your move is the guide's move, say so ("You played the guide's card. In this exact position the K♦ did better: rules of thumb are averages"). Don't count it among "cost you points" in the summary, or count it separately.
 
-2. **The coach's advice on going alone after the call doesn't match the guide.**
+2. **The coach's advice on going alone after the call doesn't match the guide.** ✅ *Fixed 29 Nov: the coach now uses the guide's written rule and quotes it.*
    - For "defend alone?", "take over Up and Down?" and similar, the coach uses the bot's internal strength score, not the guide's written rule (for example, "3 trumps including a top trump").
    - Over 200,000 deals they disagreed on:
      - 5% of "defend alone?" turns. That's most of the hands where either one says to defend alone: they pick quite different hands.

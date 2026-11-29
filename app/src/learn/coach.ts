@@ -10,12 +10,12 @@ import {
 import { newDeck } from '../../../engine/src/deck.ts';
 import type { Seat } from '../../../engine/src/deal.ts';
 import { partnerOf, teamOf } from '../../../engine/src/deal.ts';
-import type { BidAction } from '../../../engine/src/bidding.ts';
+import type { BidAction, BiddingState } from '../../../engine/src/bidding.ts';
 import { legalPlays, type PlayState } from '../../../engine/src/play.ts';
 import { bidView, playView, type Score } from '../../../engine/src/game.ts';
 import { DEFAULT_PARAMS, ruleBot } from '../../../engine/src/bots/ruleBot.ts';
 import type { TableState } from '../game/table.ts';
-import { actionKey, describeHand, guideChoice, guideRule, type BankQuestion } from './bidding.ts';
+import { actionKey, describeHand, guideChoice, guideRule, optionLabel, type AfterCallSituation, type BankQuestion } from './bidding.ts';
 
 export interface Hint {
   /** The suggested call, or the suggested card. */
@@ -113,14 +113,29 @@ function bidHint(s: TableState, me: Seat): Hint {
       ],
     };
   }
-  const ours = teamOf(me) === teamOf(b.maker!);
-  return {
-    bid: choice,
-    what: choice.type === 'pass' ? 'Say no' : 'Go alone',
-    why: choice.type === 'pass'
-      ? [ours ? 'Going alone pays only when you can take all 5 tricks on your own. Keep your partner.' : 'Defending alone needs a hand strong enough to stop the makers without your partner. Keep your partner.']
-      : ['Your hand is strong enough to play without your partner; see "After trump is made" in the guide.'],
+  // Everyone else after the call: the guide's written rule, as in the "Would you call?" questions.
+  const q: BankQuestion = {
+    id: 'live', level: 'beginner', dealer, seat: me, phase: 'afterCall', trump: b.trump!, situation: afterCallSituation(b, me),
+    hand: b.hands[me]!.map(cardId), upcard: cardId(b.deal.upcard),
+    history: b.history.map((e) => ({ seat: e.seat, phase: e.phase, action: e.action })),
+    options: [], guide: { type: 'pass' }, samples: 0,
   };
+  const advice = guideChoice(q);
+  return { bid: advice, what: optionLabel(q, advice), why: [...describeHand(q), `The guide: ${guideRule(q)}`] };
+}
+
+/** Which going-alone decision this is, for a player with an after-call turn. */
+function afterCallSituation(b: BiddingState, me: Seat): AfterCallSituation {
+  const onMakers = teamOf(me) === teamOf(b.maker!);
+  if (onMakers) {
+    if (b.makerLoner === partnerOf(me)) {
+      const upAndDown = me === b.deal.dealer && b.maker === partnerOf(me) && b.dealerPicksUp;
+      return upAndDown ? 'updown' : 'takeover-loner';
+    }
+    return b.loneDefender !== null ? 'answer' : 'partner';
+  }
+  if (b.loneDefender === partnerOf(me)) return 'takeover-defence';
+  return b.makerLoner !== null ? 'defend-loner' : 'defend';
 }
 
 function cardHint(s: TableState, me: Seat): Hint {

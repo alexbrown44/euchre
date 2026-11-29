@@ -221,6 +221,9 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The rules quiz is accurate** (all 39 answers checked against the house rules), and "Your first hand" teaches sound play.
 
    9 findings, ranked, with a suggested order of fixes.
+88. **The first two card-play fixes:**
+   - **The hand review no longer tells you off for following the guide.** When your move was the guide's move but this exact position favoured another choice, it's marked "The guide's move" in gold, not "Costly" in red. A note explains that rules of thumb are averages, so now and then one position goes the other way. These aren't counted in "cost you points"; the summary mentions them separately. Before, this happened on about one card in seven.
+   - **The coach's advice after the call now follows the guide's written rule**: defending alone, taking over, Up and Down, and dropping a partner who called. It's the same rule as the new dropping questions, and the coach quotes it. Before, the coach used the bot's internal strength score, which picked quite different hands for defending alone.
 
 ---
 
@@ -280,6 +283,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 123 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 124 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

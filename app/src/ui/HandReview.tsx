@@ -7,7 +7,7 @@ import { checkTurn, turnsOf, type Decision } from '../learn/review.ts';
 import { pts } from '../learn/bidding.ts';
 import { SuitText } from '../learn/SuitText.tsx';
 
-const BADGE: Record<Decision['verdict'], string> = { best: '✔ Best', close: '≈ Close', costly: '✗ Costly' };
+const BADGE: Record<Decision['verdict'], string> = { best: '✔ Best', close: '≈ Close', costly: '✗ Costly', guide: "The guide's move" };
 
 export function HandReview({ table, me, onClose }: { table: TableState; me: Seat; onClose: () => void }) {
   const turns = useMemo(() => turnsOf(table, me), [table, me]);
@@ -33,6 +33,8 @@ export function HandReview({ table, me, onClose }: { table: TableState; me: Seat
   const finished = done.length === turns.length;
   const costly = done.filter((d) => d.verdict === 'costly');
   const lost = costly.reduce((a, d) => a + d.cost, 0);
+  const beaten = done.filter((d) => d.verdict === 'guide').length;
+  const beatenNote = beaten === 0 ? '' : ` ${beaten === 1 ? 'Once' : `${beaten} times`}, you made the guide's move and this exact position favoured another choice: not counted as a mistake.`;
 
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label="Hand review" onClick={onClose}>
@@ -48,15 +50,15 @@ export function HandReview({ table, me, onClose }: { table: TableState; me: Seat
             {!finished
               ? `Checking your decisions… ${done.length} of ${turns.length}`
               : costly.length === 0
-              ? `${turns.length} decision${turns.length === 1 ? '' : 's'} checked: none cost you points. Well played.`
-              : `${turns.length} decisions checked: ${costly.length} cost you points, about ${lost.toFixed(2)} a hand in all.`}
+              ? `${turns.length} decision${turns.length === 1 ? '' : 's'} checked: none cost you points. Well played.${beatenNote}`
+              : `${turns.length} decisions checked: ${costly.length} cost you points, about ${lost.toFixed(2)} a hand in all.${beatenNote}`}
           </p>
         )}
 
         <ol className="review-list">
           {done.map((d, i) => (
-            <li key={i} className={`review-item review-${d.verdict}`}>
-              <details open={d.verdict === 'costly'}>
+            <li key={i} className={`review-item review-${d.verdict === 'guide' ? 'guidemove' : d.verdict}`}>
+              <details open={d.verdict === 'costly' || d.verdict === 'guide'}>
                 <summary>
                   <span className="review-when">{d.when}</span>
                   <span className="review-did">
@@ -81,7 +83,15 @@ export function HandReview({ table, me, onClose }: { table: TableState; me: Seat
                     ))}
                   </tbody>
                 </table>
-                {d.guide && (
+                {d.verdict === 'guide' ? (
+                  <div className="review-guide">
+                    <p>
+                      <strong>You made the guide&apos;s move.</strong> In this exact position the best choice was{' '}
+                      <strong><SuitText text={d.options[0]!.label} /></strong>, by {d.cost.toFixed(2)} points a hand. The guide&apos;s rules of thumb are averages over many hands, so now and
+                      then one position goes the other way. The rule is still the right habit.
+                    </p>
+                  </div>
+                ) : d.guide && (
                   <div className="review-guide">
                     <p>
                       <strong>The guide:</strong> <SuitText text={d.guide.what} />.

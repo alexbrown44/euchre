@@ -598,6 +598,10 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .review-did { flex: 1; min-width: 120px; }
 .review-badge { font-size: 13px; font-weight: 700; white-space: nowrap; color: #2e8b57; }
 .review-costly .review-badge { color: #c0392b; }
+.review-guidemove { border-left-color: #b8862b; }
+.review-guidemove .review-badge { color: #8a6418; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .review-guidemove .review-badge { color: var(--gold); } }
+:root[data-theme='dark'] .review-guidemove .review-badge { color: var(--gold); }
 .review-guide { font-size: 14px; padding-bottom: 8px; }
 .review-guide p { margin: 0 0 4px; }
 .review-method { font-size: 12px; }

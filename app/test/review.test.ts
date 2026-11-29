@@ -5,6 +5,7 @@ import type { Seat } from '../../engine/src/deal.ts';
 import { botMove, clearTrick, newGame, turnOf, type TableState } from '../src/game/table.ts';
 import { makeBot } from '../src/game/bots.ts';
 import { checkTurn, turnsOf } from '../src/learn/review.ts';
+import { hintKey } from '../src/learn/coach.ts';
 
 function playHand(seed: number): TableState {
   let s = newGame({ target: 10, names: ['You', 'West', 'Partner', 'East'], seed });
@@ -26,7 +27,9 @@ test('hand review: your turns are found and each gets a measured verdict', () =>
       assert.ok(d.samples > 0, `${d.when}: no deals fitted`);
       assert.ok(d.options.length >= 2);
       assert.ok(d.options.some((o) => o.key === d.yourKey), `${d.when}: your choice is among the options`);
-      assert.ok(d.verdict === 'costly' ? d.cost > 0 : d.cost === 0);
+      assert.ok(d.verdict === 'costly' || d.verdict === 'guide' ? d.cost > 0 : d.cost === 0);
+      // Making the guide's move is never marked costly.
+      if (d.guide && d.yourKey === hintKey(d.guide)) assert.notEqual(d.verdict, 'costly');
       checked++;
     }
   }

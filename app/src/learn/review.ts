@@ -19,7 +19,7 @@ import { DEFAULT_PARAMS, LEAGUE_RULE_PARAMS, ruleBot } from '../../../engine/src
 import { sampleWorld } from '../../../engine/src/bots/monteCarlo.ts';
 import { createRng, shuffle, type Rng } from '../../../engine/src/rng.ts';
 import type { TableState } from '../game/table.ts';
-import { coachHint, type Hint } from './coach.ts';
+import { coachHint, hintKey, type Hint } from './coach.ts';
 import { actionKey } from './bidding.ts';
 
 /** One choice you had, and what it was worth. */
@@ -41,7 +41,11 @@ export interface Decision {
   options: ReviewOption[];
   /** Points a hand your choice gave away against the best (0 if it was best or close). */
   cost: number;
-  verdict: 'best' | 'close' | 'costly';
+  /**
+   * 'guide': you made the guide's move, and in this exact position another choice did clearly
+   * better. Rules of thumb are averages, so it isn't counted as a mistake.
+   */
+  verdict: 'best' | 'close' | 'costly' | 'guide';
   /** The guide's move and why (the coach's hint at that point). */
   guide: Hint | null;
   samples: number;
@@ -203,15 +207,17 @@ export function checkTurn(t: Turn, seat: Seat, seed: number): Decision {
   const best = options.reduce((a, o) => (o.mean > a.mean ? o : a));
   const yours = options.find((o) => o.key === yourKey) ?? best;
   const gap = best.mean - yours.mean;
-  const verdict = yours === best ? 'best' : gap <= Math.max(NOTICE, yours.margin) ? 'close' : 'costly';
+  const guide = coachHint(t.table, seat);
+  const followedGuide = guide !== null && hintKey(guide) === yourKey;
+  const verdict = yours === best ? 'best' : gap <= Math.max(NOTICE, yours.margin) ? 'close' : followedGuide ? 'guide' : 'costly';
   return {
     when: t.when,
     did,
     yourKey,
     options: options.sort((a, b) => b.mean - a.mean),
-    cost: verdict === 'costly' ? gap : 0,
+    cost: verdict === 'costly' || verdict === 'guide' ? gap : 0,
     verdict,
-    guide: coachHint(t.table, seat),
+    guide,
     samples: n,
   };
 }
