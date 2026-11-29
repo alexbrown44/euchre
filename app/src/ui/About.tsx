@@ -1,62 +1,146 @@
-// About this app, and a feedback form. The form posts to Web3Forms, which emails each message to the
-// author; until its access key is set in config.ts, sending opens the player's email app instead.
-import { useState, type FormEvent } from 'react';
-import { APP_NAME, AUTHOR_URL, FEEDBACK_EMAIL, FEEDBACK_FORM_KEY } from '../config.ts';
+// About this app, player reviews ("What players say"), and where to email bugs and ideas.
+import { useEffect, useState, type FormEvent } from 'react';
+import { APP_NAME, AUTHOR_URL, FEEDBACK_EMAIL } from '../config.ts';
+import { loadReviews, markPosted, postedRecently, postReview, reviewsEnabled, type Review } from '../reviews.ts';
 
-const KINDS = ['An idea', 'Something broke', 'A rule question', 'Something else'] as const;
+const SHOW = 10;
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+function Stars({ n }: { n: number }) {
+  // Grey stars with gold ones laid over them, cut to the rating, so 4.5 shows four and a half.
+  return (
+    <span className="stars" role="img" aria-label={`${n % 1 ? n.toFixed(1) : n} out of 5 stars`}>
+      <span className="stars-off" aria-hidden="true">★★★★★</span>
+      <span className="stars-on" aria-hidden="true" style={{ width: `${(n / 5) * 100}%` }}>
+        ★★★★★
+      </span>
+    </span>
+  );
+}
 
-export function About({ onBack }: { onBack: () => void }) {
-  const [kind, setKind] = useState<(typeof KINDS)[number]>(KINDS[0]);
-  const [message, setMessage] = useState('');
+const when = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+function Reviews() {
+  const [reviews, setReviews] = useState<Review[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [shown, setShown] = useState(SHOW);
+
+  const [rating, setRating] = useState(0);
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
   const [trap, setTrap] = useState(''); // a hidden field only spam bots fill in
-  const [status, setStatus] = useState<Status>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>(postedRecently() ? 'sent' : 'idle');
 
-  const subject = `${APP_NAME} feedback: ${kind.toLowerCase()}`;
-  const mail = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} app feedback`)}`;
-  const mailWithMessage = () => {
-    const body = `${message}\n\n${name ? `From: ${name}\n` : ''}${email ? `Reply to: ${email}\n` : ''}`;
-    return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
+  useEffect(() => {
+    loadReviews()
+      .then(setReviews)
+      .catch(() => setLoadFailed(true));
+  }, []);
 
   const send = async (e: FormEvent) => {
     e.preventDefault();
-    if (!message.trim()) return;
+    if (!rating || message.trim().length < 3) return;
     if (trap) {
       setStatus('sent');
       return;
     }
-    if (!FEEDBACK_FORM_KEY) {
-      location.href = mailWithMessage();
-      return;
-    }
     setStatus('sending');
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: FEEDBACK_FORM_KEY,
-          subject,
-          from_name: name.trim() || `${APP_NAME} player`,
-          name: name.trim() || '(not given)',
-          email: email.trim() || undefined,
-          kind,
-          message: message.trim(),
-          page: location.href,
-          screen: `${innerWidth}×${innerHeight}`,
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { success?: boolean };
-      setStatus(res.ok && data.success ? 'sent' : 'error');
+      const posted = await postReview({ name, rating, message });
+      markPosted();
+      setReviews((r) => [posted, ...(r ?? [])]);
+      setStatus('sent');
     } catch {
       setStatus('error');
     }
   };
 
+  const avg = reviews && reviews.length ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length : 0;
+
+  return (
+    <section className="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">What players say</h2>
+      {reviews && reviews.length > 0 && (
+        <p className="reviews-avg">
+          <Stars n={Math.round(avg * 10) / 10} /> <strong>{avg.toFixed(1)}</strong> from {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}
+        </p>
+      )}
+
+      {status === 'sent' ? (
+        <div className="review-thanks" role="status">
+          <strong>Thank you!</strong> Your review is up for everyone to see.
+        </div>
+      ) : (
+        <form className="review-form" onSubmit={send}>
+          <h3>Leave a review</h3>
+          <fieldset className="review-rating">
+            <legend>Your rating</legend>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <label key={n} className={`review-star ${n <= rating ? 'review-star-on' : ''}`}>
+                <input type="radio" name="rating" value={n} checked={rating === n} onChange={() => setRating(n)} required />
+                <span aria-hidden="true">★</span>
+                <span className="sr-only">
+                  {n} {n === 1 ? 'star' : 'stars'}
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <label className="feedback-field">
+            <span>Your review</span>
+            <textarea required minLength={3} maxLength={1000} rows={4} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={`What do you like about ${APP_NAME}?`} />
+          </label>
+          <label className="feedback-field">
+            <span>
+              Name or nickname <em>(optional)</em>
+            </span>
+            <input type="text" autoComplete="nickname" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder="A player" />
+          </label>
+          <input className="feedback-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
+          {status === 'error' && (
+            <p className="feedback-error" role="alert">
+              Sorry, that didn&apos;t post. Please try again in a moment.
+            </p>
+          )}
+          <button type="submit" className="btn btn-primary feedback-send" disabled={status === 'sending' || !rating || message.trim().length < 3}>
+            {status === 'sending' ? 'Posting…' : 'Post your review'}
+          </button>
+          <p className="hint review-public">Your review and name appear on this page for everyone to read.</p>
+        </form>
+      )}
+
+      {loadFailed ? (
+        <p className="hint">The reviews couldn&apos;t be loaded just now.</p>
+      ) : reviews === null ? (
+        <p className="hint">Loading reviews…</p>
+      ) : reviews.length === 0 ? (
+        <p className="hint">No reviews yet. Be the first!</p>
+      ) : (
+        <>
+          <ul className="review-list-public">
+            {reviews.slice(0, shown).map((r) => (
+              <li key={r.id} className="review-card">
+                <div className="review-card-head">
+                  <Stars n={r.rating} />
+                  <span className="review-card-who">
+                    {r.name || 'A player'} · {when(r.created_at)}
+                  </span>
+                </div>
+                <p>{r.message}</p>
+              </li>
+            ))}
+          </ul>
+          {reviews.length > shown && (
+            <button type="button" className="btn review-more" onClick={() => setShown((s) => s + SHOW)}>
+              Show more reviews
+            </button>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+export function About({ onBack }: { onBack: () => void }) {
+  const mail = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} app feedback`)}`;
   return (
     <main className="rules about">
       <header className="rules-bar">
@@ -77,85 +161,15 @@ export function About({ onBack }: { onBack: () => void }) {
             , using Claude. It plays Euchre by our Cornish pub-league house rules, and its strategy
             advice comes from simulating hundreds of thousands of hands.
           </p>
+          <p>Found a bug, or have an idea? Please email:</p>
+          <a className="btn btn-primary about-mail" href={mail}>
+            {FEEDBACK_EMAIL}
+          </a>
+          <p className="hint">Ideas, bugs, a rule that doesn&apos;t match your league: all welcome.</p>
         </div>
       </div>
 
-      <section className="feedback" aria-labelledby="feedback-title">
-        <h2 id="feedback-title">Send feedback</h2>
-        {status === 'sent' ? (
-          <div className="feedback-done" role="status">
-            <p>
-              <strong>Thank you!</strong> Your message is on its way to Alex.
-            </p>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                setMessage('');
-                setStatus('idle');
-              }}
-            >
-              Send another
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={send} className="feedback-form">
-            <p className="hint">Ideas, bugs, a rule that doesn&apos;t match your league: all welcome.</p>
-
-            <fieldset className="feedback-kinds">
-              <legend>What&apos;s it about?</legend>
-              {KINDS.map((k) => (
-                <label key={k} className={`feedback-kind ${kind === k ? 'feedback-kind-on' : ''}`}>
-                  <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} />
-                  {k}
-                </label>
-              ))}
-            </fieldset>
-
-            <label className="feedback-field">
-              <span>Your message</span>
-              <textarea
-                required
-                rows={5}
-                maxLength={4000}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder={kind === 'Something broke' ? 'What happened, and what were you doing at the time?' : 'Tell us what you think'}
-              />
-            </label>
-
-            <div className="feedback-row">
-              <label className="feedback-field">
-                <span>
-                  Your name <em>(optional)</em>
-                </span>
-                <input type="text" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} />
-              </label>
-              <label className="feedback-field">
-                <span>
-                  Your email <em>(optional, if you&apos;d like a reply)</em>
-                </span>
-                <input type="email" autoComplete="email" maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)} />
-              </label>
-            </div>
-
-            <input className="feedback-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
-
-            {status === 'error' && (
-              <p className="feedback-error" role="alert">
-                Sorry, that didn&apos;t send. Please try again, or <a href={mailWithMessage()}>send it by email instead</a>.
-              </p>
-            )}
-
-            <button type="submit" className="btn btn-primary feedback-send" disabled={status === 'sending' || !message.trim()}>
-              {status === 'sending' ? 'Sending…' : FEEDBACK_FORM_KEY ? 'Send feedback' : 'Send feedback by email'}
-            </button>
-          </form>
-        )}
-        <p className="hint feedback-alt">
-          Or email Alex directly: <a href={mail}>{FEEDBACK_EMAIL}</a>
-        </p>
-      </section>
+      {reviewsEnabled() && <Reviews />}
     </main>
   );
 }

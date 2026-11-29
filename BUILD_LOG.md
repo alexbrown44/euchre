@@ -177,7 +177,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 77. **A name: Proper Euchre.** Claude brainstormed five names from the features; Alex chose "Proper Euchre". A check with the domain registries found propereuchre.com, .co.uk, .uk and .app all unregistered, and a search found no app by that name. The rename touched the front-page title, browser tab, home-screen icon name, logo title and feedback email subject.
 78. **Link previews** (Alex noticed a shared link showed only the bare address): the page had no description or "Open Graph" tags, the information social sites read to build a preview card. Added a search-engine description, Open Graph and X tags, and a 1200×630 share image (the chough on the Benny, the name and the tagline on green felt), made from an HTML page by a headless browser screenshot.
 79. **"Why Euchre?" for newcomers** (Alex's idea: start by saying why the game is worth learning, and link it to Whist). A new first step in New to Euchre: four reasons to learn it, a Whist-and-Euchre comparison table for the many British players who know Whist, and a folded-away history (both games descend from the Trump family; Euchre from Alsatian Jucker via America; the Joker invented for Euchre as the "best bower"). Claude checked the history against David Parlett's histories and Wikipedia, kept disputed dates loose, and says plainly that nobody knows how Euchre reached Cornwall. Alex approved the wording before it went live.
-80. **A feedback form on the About page** (Alex's request): pick what it's about (an idea, something broke, a rule question, something else), write a message, and optionally leave a name and an email for a reply. The app has no server of its own, so the form posts to Web3Forms, a free service that emails each message to Alex. Until Alex sets up the free access key, the button opens the player's email app with the message filled in. A hidden field catches spam bots, and if sending fails the player is offered email instead. Sending, success and failure were tested with a fake server reply, so nothing real was sent.
+80. **A feedback form, then the right feedback form.** Alex asked for "a feedback form", and Claude built a private message form that emailed Alex. Alex had meant something else: a public place for players to say they liked the app (bugs and ideas already go to the email address on the page). Claude asked three quick questions (approve posts first or show them at once; what to do with the private form; which fields) and rebuilt it: **"What players say"** on the About page, with a 1-to-5 star rating, an optional name, the average rating at the top, and the newest reviews first. Alex chose to have posts appear straight away. Reviews are stored in a free Supabase table whose rules let anyone read and add reviews but not change or delete them; Alex deletes any bad post from the Supabase dashboard. A hidden field catches spam bots, and each browser can post once a day. The section stays hidden until Alex creates the Supabase project. Posting, the average and the error message were tested with a fake server, so nothing real was sent. *Lesson: a one-line request can mean two different things; when the first version lands wrong, ask the few questions that settle it.*
 
 ---
 
@@ -210,7 +210,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Logo, icons, the Benny card, About & feedback.
 
 **Waiting on Alex**
-- A free Web3Forms access key, so the feedback form sends without opening an email app.
+- A free Supabase project for player reviews (run supabase/reviews.sql, then send the project URL and public key).
 - Registering the domain (propereuchre.com, plus propereuchre.co.uk), then pointing it at the site on Render.
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
 
@@ -237,6 +237,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 112 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 113 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

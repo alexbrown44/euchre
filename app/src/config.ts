@@ -5,11 +5,12 @@ export const APP_TAGLINE = 'Pub-league house rules: the Benny, Up and Down, and 
 /** Where feedback goes (shown on the About page). */
 export const FEEDBACK_EMAIL = 'alexbr4cornwall@gmail.com';
 /**
- * Web3Forms access key for the feedback form (web3forms.com: it emails each message to the address
- * it was created with). It's safe to publish: it can only send to that address. While it's empty,
- * the form opens the player's email app with their message filled in instead.
+ * Player reviews on the About page live in a Supabase table (supabase/reviews.sql). The project URL
+ * and its public key (Project Settings → API) are safe to publish: the table's rules only allow
+ * reading reviews and adding new ones. While these are empty, the reviews section is hidden.
  */
-export const FEEDBACK_FORM_KEY = '';
+export const REVIEWS_URL = '';
+export const REVIEWS_KEY = '';
 /** The author's name on the About page links here. */
 export const AUTHOR_URL = 'https://www.linkedin.com/in/alexbrownracing/';
 
