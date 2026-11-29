@@ -77,7 +77,7 @@ export interface RuleBotParams {
    */
   cardPlay?: 'basic' | 'finding8';
   /** With cardPlay 'finding8': which of its three rules to use (all by default). For testing. */
-  finding8Rules?: { lead?: boolean; takeIt?: boolean; weakLow?: boolean };
+  finding8Rules?: { lead?: boolean | 'draw'; takeIt?: boolean; weakLow?: boolean };
   /**
    * Round two for the non-dealing team (Finding 10). Defaults to false. Don't name a suit with
    * only 2 trumps, unless it's next and you hold an off-suit Ace; 3+ trumps as normal.
@@ -275,6 +275,9 @@ export const PARAM_SETS: Record<string, RuleBotParams> = {
   'best-loner-play': { ...DEFAULT_PARAMS, lonerPlay: true },
   'best-loner-draws': { ...DEFAULT_PARAMS, lonerPlay: 'loner' },
   'best-vs-lone-defender': { ...DEFAULT_PARAMS, lonerPlay: 'vsLoneDefender' },
+  // Card-play review (29 Nov 2026): the makers' opening lead as the guide gives it.
+  'best-lead-fish': { ...DEFAULT_PARAMS, finding8Rules: { lead: true, takeIt: true, weakLow: false } },
+  'best-lead-draw': { ...DEFAULT_PARAMS, finding8Rules: { lead: 'draw', takeIt: true, weakLow: false } },
   /** For testing the colour rule on its own: round-two tuned, but ignoring colour. */
   'round2-no-colour': { ...ROUND2_TUNED_PARAMS, colourBonus: 0 },
 };
@@ -486,7 +489,8 @@ function play(v: PlayView, p: RuleBotParams): Card {
   // (gone fishing). Never open with an off-suit Ace.
   if (f8 && r8.lead && v.current.plays.length === 0 && v.tricks.length === 0 && onMakers && trumps.length > 0 && unseenTrumpCount(k, trump) > 0) {
     const top = highest(trumps, trump);
-    return trumpRank(top, trump) > highestUnseenTrump(k, trump) ? top : lowest(trumps, trump);
+    // 'draw': always lead the highest trump (the guide: drawing and gone fishing are about equal).
+    return r8.lead === 'draw' || trumpRank(top, trump) > highestUnseenTrump(k, trump) ? top : lowest(trumps, trump);
   }
 
   if (f8 && v.current.plays.length > 0) {

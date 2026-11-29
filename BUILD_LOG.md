@@ -213,6 +213,14 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Every starter round now includes two of them:** one "defend alone?" (the after-call choice that is often a yes) and one of the others (almost always "let your partner play").
    - They also form a new weak-spots topic, so a player can practise them on their own.
    - The results agreed with the guide almost everywhere. The few exceptions, such as 3 trumps including the Benny that still did better defending with a partner, went to the seasoned level.
+87. **A thorough review of the card play and the learning content** (CARD_PLAY_REVIEW.md), the second of Alex's three priorities. Instead of reading the bots' rules by eye, Claude wrote an audit script that plays thousands of hands and checks every card against each card-play rule in the guide. It found:
+   - **The Medium bot keeps 12 of the 17 card-play rules checked without a single slip over 20,000 hands, and a 13th 99% of the time.** That bot gives the coach's hints and the hand review's "guide's move".
+   - **The exception is the makers' opening lead:** the bot often cashes an off-suit Ace, which the guide says not to do. A new test settled which is right. Across 150 real positions the difference was tiny: 0.04 points a hand in the guide's favour with strong play, none at all with simple play. Switching the bot to the guide's lead made it very slightly weaker (49.3% of 200,000 games). So it's about the app teaching one consistent message, not a costly mistake.
+   - **The app sometimes contradicts itself.** The hand review marks the guide's own card "Costly" on about one card in seven, with "The guide: play that card" shown right beside it and no explanation. The coach's advice on defending alone uses a different rule from the guide and the new dropping questions.
+   - **The starter puzzles have no makers' opening leads**, the first card of half of all hands.
+   - **The rules quiz is accurate** (all 39 answers checked against the house rules), and "Your first hand" teaches sound play.
+
+   9 findings, ranked, with a suggested order of fixes.
 
 ---
 
@@ -272,6 +280,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 122 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 123 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
