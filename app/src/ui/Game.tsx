@@ -33,6 +33,11 @@ interface Props {
   coach?: boolean;
   /** Guided practice: go to another page from the end of the game. */
   onGo?: (route: string) => void;
+  /**
+   * The phone's Back button: the app calls this first, and if a panel (the menu, the calls, the
+   * last trick, a hand review) is open, it closes it and returns true, so Back doesn't leave the game.
+   */
+  panels?: { current: (() => boolean) | null };
 }
 
 /** In guided practice: how often your move matched the guide's, and where it didn't. */
@@ -50,12 +55,33 @@ const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 /** Where each seat sits on screen, seen from seat 0 at the bottom. Seats go clockwise. */
 const POS = ['bottom', 'left', 'top', 'right'] as const;
 
-export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, onRules, leaveLabel, coach, onGo }: Props) {
+export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, onRules, leaveLabel, coach, onGo, panels }: Props) {
   const [s, setS] = useState<TableState>(initial);
   const [showLog, setShowLog] = useState(false);
   const [showLast, setShowLast] = useState(false);
   const [showReview, setShowReview] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
+  // Back closes an open panel first, unless you're leaving the game from one (the game menu).
+  const leaving = useRef(false);
+  const anyPanel = showLog || showLast || showReview || showMenu;
+  useEffect(() => {
+    if (!panels) return;
+    panels.current = () => {
+      if (leaving.current || !anyPanel) return false;
+      setShowLog(false);
+      setShowLast(false);
+      setShowReview(false);
+      setShowMenu(false);
+      return true;
+    };
+  });
+  useEffect(() => () => {
+    if (panels) panels.current = null;
+  }, [panels]);
+  const leave = (go: () => void) => () => {
+    leaving.current = true;
+    go();
+  };
   const bots = useMemo(() => [0, 1, 2, 3].map((i) => makeBot(settings.difficulty, initial.seed * 10 + i)), [settings.difficulty, initial.seed]);
   const pace = PACE[settings.speed];
   const v = tableView(s, ME);
@@ -179,7 +205,7 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
       {v.stage === 'handEnd' && showReview && <HandReview table={s} me={ME} onClose={() => setShowReview(false)} />}
       {v.stage === 'gameOver' &&
         (coach && onGo ? (
-          <PracticeOver v={v} tally={tally} onAgain={onNewGame} onLearn={onHome} onGo={onGo} />
+          <PracticeOver v={v} tally={tally} onAgain={onNewGame} onLearn={leave(onHome)} onGo={onGo} />
         ) : (
           <GameOver v={v} onAgain={onNewGame} onHome={onSettings ?? onHome} />
         ))}
@@ -190,8 +216,8 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
             setShowMenu(false);
             (onRestart ?? onNewGame)();
           }}
-          onEnd={onEnd}
-          onLeave={onHome}
+          onEnd={onEnd && leave(onEnd)}
+          onLeave={leave(onHome)}
           leaveLabel={leaveLabel ?? 'Back to the front page'}
           onRules={onRules}
         />
@@ -347,6 +373,11 @@ function BidControls({ v, onBid, suggest }: { v: TableView; onBid: (a: BidAction
     const upAndDown = !up && !!upAlone; // the dealer's partner: ordering up is always alone
     return (
       <div className="controls">
+        {upAndDown && (
+          <p className="controls-note">
+            As the dealer&apos;s partner, you can only order it up by going alone: that&apos;s &ldquo;Up and Down&rdquo;. The dealer then chooses which of you plays.
+          </p>
+        )}
         {pass && <button type="button" className={`btn${mark(pass)}`} onClick={() => onBid(pass)}>Pass</button>}
         {up && <button type="button" className={`btn btn-primary${mark(up)}`} onClick={() => onBid(up)}>{isDealer ? 'Pick it up' : 'Order it up'}</button>}
         {upAlone && (

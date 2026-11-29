@@ -239,9 +239,11 @@ function combine(outPath: string) {
     // Keep spots with at least one clearly worse card: otherwise every answer is right.
     if (s.options.every(ok)) continue;
     const g = s.options.find((o) => o.card === s.guide)!;
-    // Starter: the guide's card is best (or as good), and the wrong cards cost a lot.
+    // Starter: an ordinary hand (no one alone), the guide's card is best (or as good), and the
+    // wrong cards cost a lot. Loner hands are for seasoned players, however clear the answer.
     const wrongGap = Math.min(...s.options.filter((o) => !ok(o)).map((o) => best - o.mean));
-    const level = ok(g) && wrongGap >= 0.4 ? 'beginner' : 'seasoned';
+    const loner = /loner|lone/.test(s.topic);
+    const level = !loner && ok(g) && wrongGap >= 0.4 ? 'beginner' : 'seasoned';
     // Balance the bank: at most PER_TOPIC puzzles of each kind at each level.
     const k = `${s.topic}|${level}`;
     if ((perTopic.get(k) ?? 0) >= PER_TOPIC) continue;

@@ -28,7 +28,7 @@
 
 ### High: fix these first
 
-1. **The phone's Back button leaves the app in the middle of a game.**
+1. **The phone's Back button leaves the app in the middle of a game.** ✅ *Fixed 29 Nov.*
    - The game has no address of its own, so on Android, pressing Back (or swiping back on an iPhone) jumps straight out of the app, to whatever site the player was on before. I tested this and confirmed it.
    - The same thing happens with the hand result, the game menu and the hand review: Back leaves the app instead of closing them.
    - Fix:
@@ -36,19 +36,20 @@
      - make Back close any open panel first;
      - in a game, Back goes to the front page and keeps the game to resume.
 
-2. **The dealer's partner isn't told why "Order it up" is missing.**
+2. **The dealer's partner isn't told why "Order it up" is missing.** ✅ *Fixed 29 Nov.*
    - In round one, the dealer's partner sees only "Pass" and "Up and Down (alone)". Under our house rules that's right, but a newcomer will think something's broken.
    - Fix: one line above the buttons: "As the dealer's partner, you can only order it up by going alone (Up and Down)."
 
-3. **The starter card puzzles can open with an expert situation.**
+3. **The starter card puzzles can open with an expert situation.** ✅ *Fixed 29 Nov: the 28 loner puzzles moved to the seasoned level.*
    - The first starter puzzle I was given was a dealer's blind loner after the Benny was turned up.
    - Fix: keep loner puzzles out of the starter level, or put the simplest situations first.
+
+### Medium
 
 4. **A screen reader hears nothing as the game goes on.**
    - The bots' plays, "Your turn", and who won each trick change silently, so a blind or partially sighted player can't follow the hand.
    - Fix: make the game's status line announce itself. This is a small change.
-
-### Medium
+   Moved from high to medium at Alex's call: it makes the game unusable for screen-reader users, but very few league players are likely to use one.
 
 5. **Some buttons are smaller than a fingertip.** The usual minimum is 44 × 44 points. These fall short:
 
@@ -101,6 +102,6 @@
 
 ## Suggested order
 
-- **First batch:** findings 1 to 4.
-- **Second batch:** findings 5 to 12. They're mostly small changes, and can go in one or two batches.
+- **First batch:** findings 1 to 3.
+- **Second batch:** findings 4 to 12, including the screen-reader announcements. They're mostly small changes, and can go in one or two batches.
 - **Third batch:** findings 13 to 16, as and when.

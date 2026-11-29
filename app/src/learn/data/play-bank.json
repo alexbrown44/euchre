@@ -1286,7 +1286,7 @@
   ],
   "guide": "JD",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-1-21",
@@ -1406,7 +1406,7 @@
   ],
   "guide": "AC",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-1-25",
@@ -4319,7 +4319,7 @@
   ],
   "guide": "10D",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-10-33",
@@ -5836,7 +5836,7 @@
   ],
   "guide": "JS",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-10-59",
@@ -7077,7 +7077,7 @@
   ],
   "guide": "KD",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-11-25",
@@ -8248,7 +8248,7 @@
   ],
   "guide": "JC",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-12-3",
@@ -9219,7 +9219,7 @@
   ],
   "guide": "JC",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-12-17",
@@ -10799,7 +10799,7 @@
   ],
   "guide": "BENNY",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-2-10",
@@ -11540,7 +11540,7 @@
   ],
   "guide": "JC",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-2-20",
@@ -12108,7 +12108,7 @@
   ],
   "guide": "JH",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-2-42",
@@ -12996,7 +12996,7 @@
   ],
   "guide": "JH",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-3-13",
@@ -13441,7 +13441,7 @@
   ],
   "guide": "JS",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-3-24",
@@ -14705,7 +14705,7 @@
   ],
   "guide": "JS",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-4-14",
@@ -15398,7 +15398,7 @@
   ],
   "guide": "BENNY",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-4-35",
@@ -15758,7 +15758,7 @@
   ],
   "guide": "10D",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-4-53",
@@ -16091,7 +16091,7 @@
   ],
   "guide": "KS",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-5-13",
@@ -16211,7 +16211,7 @@
   ],
   "guide": "AD",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-5-20",
@@ -16556,7 +16556,7 @@
   ],
   "guide": "9C",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-5-33",
@@ -17241,7 +17241,7 @@
   ],
   "guide": "10S",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-6-3",
@@ -17547,7 +17547,7 @@
   ],
   "guide": "9C",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-6-11",
@@ -18086,7 +18086,7 @@
   ],
   "guide": "BENNY",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-6-37",
@@ -18900,7 +18900,7 @@
   ],
   "guide": "BENNY",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-7-51",
@@ -19002,7 +19002,7 @@
   ],
   "guide": "BENNY",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-7-53",
@@ -19336,7 +19336,7 @@
   ],
   "guide": "9D",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-8-11",
@@ -19648,7 +19648,7 @@
   ],
   "guide": "KC",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-8-33",
@@ -20412,7 +20412,7 @@
   ],
   "guide": "10H",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-9-35",
@@ -20510,7 +20510,7 @@
   ],
   "guide": "KS",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "play-9-36",
@@ -20914,6 +20914,6 @@
   ],
   "guide": "9S",
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  }
 ]

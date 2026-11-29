@@ -45,19 +45,47 @@ function storeGame(saved: Saved | null): void {
   }
 }
 
+/** Pages that show a game: Back first closes any panel open in it (see Game's `panels`). */
+const GAME_ROUTES = new Set(['play', 'practice', 'review-game']);
+
 export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
-  const [game, setGame] = useState<Saved | null>(null);
   const [resumable, setResumable] = useState<Saved | null>(loadGame);
-  const [gameKey, setGameKey] = useState(0);
-  // Pages other than the front page and the game have their own address (#rules, #learn,
-  // #guide/<section>, #quiz/<name>), so the browser's back button and shared links work.
+  // Every page has its own address (#play for the game, #rules, #learn, #guide/<section>,
+  // #quiz/<name>), so the phone's Back button, refreshing, and shared links all work.
   const [route, setRoute] = useState(() => location.hash.slice(1));
+  const routeRef = useRef(route);
+  // Reloading on #play carries on with the saved game.
+  const [game, setGame] = useState<Saved | null>(() => {
+    if (location.hash !== '#play') return null;
+    const saved = loadGame();
+    return saved && { state: saved.state, settings: { ...saved.settings, speed: loadSettings().speed } };
+  });
+  const [gameKey, setGameKey] = useState(0);
+  const panels = useRef<(() => boolean) | null>(null);
   useEffect(() => {
-    const onHash = () => setRoute(location.hash.slice(1));
+    const onHash = () => {
+      const next = location.hash.slice(1);
+      const prev = routeRef.current;
+      // Back with a panel open in a game closes the panel and stays in the game.
+      if (next !== prev && GAME_ROUTES.has(prev) && panels.current?.()) {
+        history.pushState(null, '', `#${prev}`);
+        return;
+      }
+      routeRef.current = next;
+      setRoute(next);
+    };
     window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onHash);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('popstate', onHash);
+    };
   }, []);
+  const setPage = (to: string) => {
+    routeRef.current = to;
+    setRoute(to);
+  };
   // The quiz in progress, kept while its "Read the rule" or guide links are open.
   const [quizRoute, setQuizRoute] = useState<string | null>(() => (location.hash.startsWith('#quiz/') ? location.hash.slice(1) : null));
   useEffect(() => {
@@ -69,6 +97,13 @@ export default function App() {
   const go = (to: string) => {
     depth.current++;
     location.hash = to;
+    setPage(to);
+    window.scrollTo(0, 0);
+  };
+  /** Swap the current page for another, without adding a step to Back. */
+  const swap = (to: string) => {
+    history.replaceState(null, '', to ? `#${to}` : location.pathname + location.search);
+    setPage(to);
     window.scrollTo(0, 0);
   };
   const back = () => {
@@ -79,9 +114,15 @@ export default function App() {
     }
     // Opened directly from a link: go up a level instead of leaving the app.
     const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'why-euchre' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : '';
-    history.replaceState(null, '', up ? `#${up}` : location.pathname + location.search);
-    setRoute(up);
+    swap(up);
   };
+
+  // The game shows only on #play: leaving it (Back, or the menu) puts it away, kept to resume.
+  useEffect(() => {
+    if (game && route !== 'play') setGame(null);
+    if (!game && route === 'play') swap('');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game, route]);
 
   // The guided practice game: Easy bots, a short game, the coach on. Not saved.
   const [practiceSeed, setPracticeSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
@@ -115,7 +156,7 @@ export default function App() {
     [game],
   );
 
-  if (!game) {
+  if (!(game && route === 'play')) {
     const [page, arg] = [route.split('/')[0], route.split('/').slice(1).join('/') || null];
     const activeQuiz = route.startsWith('quiz/') ? route : quizRoute;
     const quiz =
@@ -136,7 +177,7 @@ export default function App() {
           onChange={changeSettings}
           onStart={() => {
             start();
-            back(); // the front page sits under the game, so leaving it lands there
+            swap('play'); // the game takes this page's place, so Back from it lands on the front page
           }}
           canResume={!!resumable}
           onBack={back}
@@ -155,6 +196,7 @@ export default function App() {
           onSave={noSave}
           onHome={back}
           onNewGame={() => setPracticeSeed(Math.floor(Math.random() * 2 ** 31))}
+          panels={panels}
           leaveLabel="Back to Learn & improve"
           coach
           onGo={go}
@@ -168,6 +210,7 @@ export default function App() {
           onSave={noSave}
           onHome={back}
           onNewGame={() => setReviewSeed(Math.floor(Math.random() * 2 ** 31))}
+          panels={panels}
           leaveLabel="Back to Learn & improve"
         />
       )
@@ -185,29 +228,27 @@ export default function App() {
     if (other) return other;
   }
 
-  if (game) {
+  if (game && route === 'play') {
     return (
       <Game
         key={gameKey}
         initial={game.state}
         settings={game.settings}
         onSave={onSave}
-        onHome={() => setGame(null)}
+        onHome={back}
         onEnd={() => {
           storeGame(null);
           setResumable(null);
-          setGame(null);
+          back();
         }}
         onRestart={() => {
           const state = newGame({ target: game.settings.target, names: SEAT_NAMES, seed: Math.floor(Math.random() * 2 ** 31) });
           setGame({ state, settings: game.settings });
           setGameKey((k) => k + 1);
         }}
-        onSettings={() => {
-          setGame(null);
-          go('new-game');
-        }}
+        onSettings={() => swap('new-game')}
         onNewGame={start}
+        panels={panels}
       />
     );
   }
@@ -223,6 +264,7 @@ export default function App() {
         if (!resumable) return;
         setGame({ state: resumable.state, settings: { ...resumable.settings, speed: settings.speed } });
         setGameKey((k) => k + 1);
+        go('play');
       }}
     />
   );
