@@ -230,6 +230,15 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The guide's wording** on opening with an off-suit Ace is softened: it was never best on average, but the gap is small (0.05 to 0.3 points). The PDF was rebuilt.
    - **"Your first hand"** now points to the Going alone page.
    - **Checked by re-running the audit.** The coach's card play now keeps every card-play rule in the guide, apart from one rare loner case the guide doesn't cover. Fixing this turned up a slip: the coach's opening-lead rule had also been applied in loner hands, where the guide has different rules. It's now limited to four-handed hands, as Finding 8 tested.
+90. **The third batch: more starter puzzles, and a fairer hand review.**
+   - **29 new starter puzzles** for the leads the starter level was missing. A targeted run of the puzzle generator measured 360 positions; only the clear ones, where the guide's card is right, became starter puzzles. The starter level now has 80 puzzles:
+     - makers' opening lead: 5 (there were none);
+     - defenders' opening lead: 7 (was 3);
+     - defenders' later leads: 12 (was 3);
+     - following suit with your partner winning: 12 (was 1).
+   - Opening leads are often too close to call (the cards score within a few hundredths of a point), which is why there are fewer of those.
+   - **The hand review's card checks now use deals that fit the calls.** Before, it dealt the hidden cards at random, so the player who ordered up was no more likely than anyone else to hold trumps. Now it only uses deals where everyone would have called as they did, as the quizzes and puzzles already do. 98% of checks find enough such deals; the rest fall back to the old way.
+   - **Still quick:** about 0.16 seconds a card on a laptop, the slowest 0.6 seconds, a little faster than before thanks to a small speed-up in how hidden cards are dealt.
 
 ---
 
@@ -267,7 +276,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ## Next steps
 
-1. **More opening-lead puzzles, and round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more.
+1. **Round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more, as was done for the starter lead puzzles.
 2. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
 3. **Domain:** register propereuchre.com and point it at Render, then change the page's link-preview address to it.
 4. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
@@ -289,6 +298,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 125 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 126 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

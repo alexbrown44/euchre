@@ -72,7 +72,7 @@
      - the Medium opponents keep their current lead;
      - the guide's wording softens from "never the best lead" to "slightly behind drawing".
 
-4. **The starter puzzles leave out the commonest leads.**
+4. **The starter puzzles leave out the commonest leads.** ✅ *Fixed 29 Nov: 29 new starter puzzles (80 in all): 5 makers' opening leads, 7 defenders' opening leads, 12 defenders' later leads, 12 following with partner winning. Opening leads are often too close to call, so fewer qualified.*
    - Of the 51 starter puzzles:
      - none is a makers' opening lead, the first card of half of all hands;
      - 3 are defenders' opening leads;
@@ -80,7 +80,7 @@
      - just 1 is "following suit, your partner winning".
    - Fix: a targeted run of the puzzle generator for those situations. The build log's next steps already mention more opening-lead puzzles.
 
-5. **The hand review's card checks ignore what the calls revealed.**
+5. **The hand review's card checks ignore what the calls revealed.** ✅ *Fixed 29 Nov: card checks use deals where everyone would have called as they did (98% of checks; the rest fall back to random deals). About 0.16 s a card, no slower than before.*
    - For calls, the review only uses deals where the other players would have called as they did.
    - For cards, it deals the hidden cards at random, apart from suits players have shown out of. So the player who ordered up is no more likely than anyone else to hold trumps.
    - The quizzes and puzzles do use the calls.

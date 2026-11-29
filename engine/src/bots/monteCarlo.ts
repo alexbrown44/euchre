@@ -70,9 +70,13 @@ function cardsPlayedBy(v: PlayView, seat: Seat): number {
  * Returns hands indexed by seat (own hand as is, sitting-out players empty), or null if no
  * consistent deal was found (very rare).
  */
+/** What a view reveals, worked out once per view: worlds are sampled many times from the same one. */
+const known = new WeakMap<PlayView, { k: ReturnType<typeof knowledgeOf>; voids: Map<Seat, Set<Suit>> }>();
+
 export function sampleWorld(v: PlayView, rng: Rng, tries = 50): Card[][] | null {
-  const k = knowledgeOf(v);
-  const voids = knownVoids(v);
+  let info = known.get(v);
+  if (!info) known.set(v, (info = { k: knowledgeOf(v), voids: knownVoids(v) }));
+  const { k, voids } = info;
   const active = ([0, 1, 2, 3] as Seat[]).filter((s) => !v.sittingOut.includes(s));
   const others = active.filter((s) => s !== v.seat);
   const canHold = (s: Seat, c: Card) => !voids.get(s)?.has(effectiveSuit(c, v.trump)!);

@@ -7,8 +7,10 @@
 // out from the same deal after each card, with Monte Carlo card play for all four players.
 //
 // Usage:
-//   node experiments/quiz-play.ts run <spots> <first> [samples=200] [worlds=12]  -> out/quiz-play/<first>.json
+//   node experiments/quiz-play.ts run <spots> <first> [samples=200] [worlds=12] [topics]  -> out/quiz-play/<first>.json
+//     topics: optional comma-separated list (e.g. maker-opening-lead,defender-later-lead) to look only for those
 //   node experiments/quiz-play.ts combine [out=../app/src/learn/data/play-bank.json]
+//   node experiments/quiz-play.ts append <batch files...>  -> adds their starter puzzles to the bank as it is
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { cardId, effectiveSuit, isTrump, sameCard, trickWinnerIndex, type Card } from '../src/cards.ts';
@@ -19,7 +21,7 @@ import { applyBidAction, contractOf, startBidding, type BidAction, type BiddingS
 import { bidView, playView, type Agent } from '../src/game.ts';
 import { applyPlay, legalPlays, makerTricks, startPlay, type PlayState } from '../src/play.ts';
 import { scoreHand } from '../src/scoring.ts';
-import { DEFAULT_PARAMS, LEAGUE_RULE_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
+import { COACH_PARAMS, DEFAULT_PARAMS, LEAGUE_RULE_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
 import { monteCarloBot, sampleWorld } from '../src/bots/monteCarlo.ts';
 
 const SCORE = [0, 0] as const;
@@ -29,7 +31,8 @@ const CLOSE = 0.05; // as in the app: closer than this counts as "fine"
 const DIR = 'out/quiz-play';
 
 const bidder = ruleBot(LEAGUE_RULE_PARAMS);
-const guideBot = ruleBot(DEFAULT_PARAMS);
+// "The guide's card" is the coach's card, which plays exactly as the guide words it.
+const guideBot = ruleBot(COACH_PARAMS);
 
 const key = (a: BidAction): string =>
   a.type === 'discard' ? `discard-${cardId(a.card)}`
@@ -162,7 +165,7 @@ function measure(spot: PlayState, b: BiddingState, samples: number, worlds: numb
 }
 
 /** Play a dealt hand with Monte Carlo bots, and pick one of your turns with a real choice. */
-function findSpot(rng: Rng, seed: number): { spot: PlayState; b: BiddingState } | null {
+function findSpot(rng: Rng, seed: number, topics: string[] | null): { spot: PlayState; b: BiddingState } | null {
   const dealer = Math.floor(rng() * 4) as Seat;
   const deal = dealHand(dealer, rng);
   let b = startBidding(deal);
@@ -172,22 +175,22 @@ function findSpot(rng: Rng, seed: number): { spot: PlayState; b: BiddingState } 
   if (!p.active.includes(ME)) return null;
   const agents = ([0, 1, 2, 3] as Seat[]).map((s) => monteCarloBot({ worlds: 16, params: LEAGUE_RULE_PARAMS, seed: seed + s }));
   const choices: PlayState[] = [];
-  while (p.turn !== null) {
-    if (p.turn === ME && legalPlays(p).length >= 2 && p.tricks.length <= 3) choices.push(p);
+  while (p.turn !== null && p.tricks.length <= 3) {
+    if (p.turn === ME && legalPlays(p).length >= 2 && (!topics || topics.includes(topic(p)))) choices.push(p);
     p = applyPlay(p, agents[p.turn]!.play(playView(p, p.turn, SCORE, TARGET, deal.upcard)));
   }
   if (choices.length === 0) return null;
   return { spot: choices[Math.floor(rng() * choices.length)]!, b };
 }
 
-function run(spots: number, first: number, samples: number, worlds: number) {
+function run(spots: number, first: number, samples: number, worlds: number, topics: string[] | null) {
   const rng = createRng(77_000_000 + first);
   const out: unknown[] = [];
   const started = performance.now();
   let seed = first * 1_000_000;
-  for (let i = 0; out.length < spots && i < spots * 20; i++) {
+  for (let i = 0; out.length < spots && i < spots * (topics ? 400 : 20); i++) {
     seed += 10_000;
-    const found = findSpot(rng, seed);
+    const found = findSpot(rng, seed, topics);
     if (!found) continue;
     const { spot, b } = found;
     const t = topic(spot);
@@ -228,22 +231,44 @@ function run(spots: number, first: number, samples: number, worlds: number) {
 
 interface Spot { id: string; topic: string; options: Option[]; guide: string; hand: string[] }
 
+/** A puzzle's level, or null if every card is about as good (then every answer would be right). */
+function levelOf(s: Spot): 'beginner' | 'seasoned' | null {
+  const best = Math.max(...s.options.map((o) => o.mean));
+  const ok = (o: Option) => best - o.mean <= Math.max(CLOSE, o.margin);
+  if (s.options.every(ok)) return null;
+  const g = s.options.find((o) => o.card === s.guide)!;
+  // Starter: an ordinary hand (no one alone), the guide's card is best (or as good), and the
+  // wrong cards cost a lot. Loner hands are for seasoned players, however clear the answer.
+  const wrongGap = Math.min(...s.options.filter((o) => !ok(o)).map((o) => best - o.mean));
+  const loner = /loner|lone/.test(s.topic);
+  return !loner && ok(g) && wrongGap >= 0.4 ? 'beginner' : 'seasoned';
+}
+
+const PER_TOPIC = 12;
+
+/** Add the starter puzzles from new batch files to the bank, up to PER_TOPIC of each kind. */
+function append(files: string[], bankPath = '../app/src/learn/data/play-bank.json') {
+  const bank = JSON.parse(readFileSync(bankPath, 'utf8')) as (Spot & { level: string })[];
+  const count = (topic: string) => bank.filter((q) => q.topic === topic && q.level === 'beginner').length;
+  let added = 0;
+  for (const s of files.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')) as Spot[])) {
+    if (levelOf(s) !== 'beginner' || count(s.topic) >= PER_TOPIC || bank.some((q) => q.id === s.id)) continue;
+    bank.push({ ...s, level: 'beginner' });
+    added++;
+  }
+  writeFileSync(bankPath, JSON.stringify(bank, null, 1) + '\n');
+  const starters = bank.filter((q) => q.level === 'beginner');
+  const by = starters.reduce<Record<string, number>>((o, q) => ((o[q.topic] = (o[q.topic] ?? 0) + 1), o), {});
+  console.log(`${added} starter puzzles added; ${starters.length} starter puzzles in all:`, by);
+}
+
 function combine(outPath: string) {
   const spots = readdirSync(DIR).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as Spot[]);
   const kept: unknown[] = [];
   const perTopic = new Map<string, number>();
-  const PER_TOPIC = 12;
   for (const s of spots) {
-    const best = Math.max(...s.options.map((o) => o.mean));
-    const ok = (o: Option) => best - o.mean <= Math.max(CLOSE, o.margin);
-    // Keep spots with at least one clearly worse card: otherwise every answer is right.
-    if (s.options.every(ok)) continue;
-    const g = s.options.find((o) => o.card === s.guide)!;
-    // Starter: an ordinary hand (no one alone), the guide's card is best (or as good), and the
-    // wrong cards cost a lot. Loner hands are for seasoned players, however clear the answer.
-    const wrongGap = Math.min(...s.options.filter((o) => !ok(o)).map((o) => best - o.mean));
-    const loner = /loner|lone/.test(s.topic);
-    const level = !loner && ok(g) && wrongGap >= 0.4 ? 'beginner' : 'seasoned';
+    const level = levelOf(s);
+    if (!level) continue;
     // Balance the bank: at most PER_TOPIC puzzles of each kind at each level.
     const k = `${s.topic}|${level}`;
     if ((perTopic.get(k) ?? 0) >= PER_TOPIC) continue;
@@ -256,6 +281,7 @@ function combine(outPath: string) {
 }
 
 const [cmd, ...args] = process.argv.slice(2);
-if (cmd === 'run') run(Number(args[0] ?? 5), Number(args[1] ?? 1), Number(args[2] ?? 200), Number(args[3] ?? 12));
+if (cmd === 'run') run(Number(args[0] ?? 5), Number(args[1] ?? 1), Number(args[2] ?? 200), Number(args[3] ?? 12), args[4] ? args[4].split(',') : null);
 else if (cmd === 'combine') combine(args[0] ?? '../app/src/learn/data/play-bank.json');
+else if (cmd === 'append') append(args);
 else console.error('usage: run <spots> <first> [samples] [worlds] | combine [out]');

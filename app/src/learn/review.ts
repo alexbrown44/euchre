@@ -2,8 +2,9 @@
 // and which ones cost you points.
 //
 // Each decision is checked from what you knew at the time. The cards you couldn't see are dealt
-// many ways (for calls, keeping only deals where the other players would have made the calls they
-// did), and the hand is played out after each choice by the rule bots, which are quick enough to
+// many ways, keeping only deals where the other players would have made the calls they did (and,
+// for cards, that fit who has run out of which suit), and the hand is played out after each
+// choice by the rule bots, which are quick enough to
 // run in the browser. The quizzes use the slower, stronger Monte Carlo players, so a review is a
 // good guide rather than the last word.
 
@@ -49,6 +50,8 @@ export interface Decision {
   /** The guide's move and why (the coach's hint at that point). */
   guide: Hint | null;
   samples: number;
+  /** Whether the deals tried fitted the calls (false: too few did, so the calls were ignored). */
+  callsFitted: boolean;
 }
 
 /** A decision point: the table as it was when it was your turn, and what you did. */
@@ -150,6 +153,61 @@ function bidWorld(b: BiddingState, seat: Seat, rng: Rng, score: Score, target: n
   return w;
 }
 
+/**
+ * Whether a deal of the hidden cards during play fits the calls: rebuild everyone's original hand
+ * (the cards they hold plus the ones they've played; the dealer who picked up swaps the upcard
+ * for a random discard), deal the rest to anyone sitting out and to the kitty, and replay the
+ * bidding. Card-play review, 29 Nov 2026: before, card checks ignored what the calls revealed.
+ * Returns the check, with everything that's the same for every deal worked out once.
+ */
+function callsFitter(b: BiddingState, p: PlayState, seat: Seat, score: Score, target: number): (hands: Card[][], rng: Rng) => boolean {
+  const deal = b.deal;
+  const plays = [...p.tricks.flatMap((t) => t.plays), ...p.current.plays];
+  const playedBy = ([0, 1, 2, 3] as Seat[]).map((s) => plays.filter((x) => x.seat === s).map((x) => x.card));
+  const deck = newDeck();
+  const ids = new Map(deck.map((c) => [c, cardId(c)]));
+  const upId = cardId(deal.upcard);
+  return (hands, rng) => fits(hands, rng);
+
+  function fits(hands: Card[][], rng: Rng): boolean {
+  const orig: Card[][] = [[], [], [], []];
+  for (const s of [0, 1, 2, 3] as Seat[]) {
+    orig[s] = s === seat ? [...deal.hands[seat]!] : [...(hands[s] ?? []), ...playedBy[s]!];
+  }
+  const taken = new Set([...orig.flat().map(cardId), upId]);
+  let rest = shuffle(deck.filter((c) => !taken.has(ids.get(c)!)), rng);
+  const dealer = deal.dealer;
+  if (dealer !== seat && p.contract.dealerPickedUp) {
+    // The dealer's hand includes the upcard; their original hand had their (unseen) discard instead.
+    const i = orig[dealer]!.findIndex((c) => cardId(c) === upId);
+    if (i < 0 || rest.length === 0) return false;
+    orig[dealer]!.splice(i, 1, rest[0]!);
+    rest = rest.slice(1);
+  }
+  for (const s of [0, 1, 2, 3] as Seat[]) {
+    const need = 5 - orig[s]!.length; // players sitting out: their face-down cards
+    if (need > 0) {
+      orig[s]!.push(...rest.slice(0, need));
+      rest = rest.slice(need);
+    }
+  }
+  let w = startBidding({ dealer, hands: orig, upcard: deal.upcard, kitty: [deal.upcard, ...rest] });
+  for (const ev of b.history) {
+    if (ev.seat === seat) {
+      w = applyBidAction(w, ev.action);
+      continue;
+    }
+    const a = otherBot.bid(bidView(w, ev.seat, score, target));
+    if (a.type === 'discard' ? ev.action.type !== 'discard' : actionKey(a) !== actionKey(ev.action)) return false;
+    w = applyBidAction(w, a);
+  }
+  return true;
+  }
+}
+
+/** Fewer deals than this fitting the calls, and a card check falls back to ignoring the calls. */
+const MIN_FITTING = 100;
+
 function summarise(keys: string[], labels: string[], per: number[][], n: number): ReviewOption[] {
   const means = per.map((xs) => xs.reduce((a, x) => a + x, 0) / Math.max(1, n));
   const best = means.indexOf(Math.max(...means));
@@ -168,6 +226,7 @@ export function checkTurn(t: Turn, seat: Seat, seed: number): Decision {
   const target = t.table.target;
   const agents = agentsFor(seat);
   let keys: string[], labels: string[], yourKey: string, did: string;
+  let callsFitted = true;
   const per: number[][] = [];
   let n = 0;
 
@@ -180,9 +239,20 @@ export function checkTurn(t: Turn, seat: Seat, seed: number): Decision {
     did = `Played the ${cardLabel(t.yourCard!)}`;
     legal.forEach(() => per.push([]));
     const v = playView(p, seat, score, target, t.bidding.deal.upcard);
-    for (let i = 0; i < SAMPLES * 3 && n < SAMPLES; i++) {
+    // Deals that fit the calls first; if too few fit (an unusual set of calls), ignore the calls.
+    const fitsCalls = callsFitter(t.bidding, p, seat, score, target);
+    const fitting: Card[][][] = [];
+    for (let i = 0; i < SAMPLES * 40 && fitting.length < SAMPLES; i++) {
       const hands = sampleWorld(v, rng);
-      if (!hands) continue;
+      if (hands && fitsCalls(hands, rng)) fitting.push(hands);
+    }
+    callsFitted = fitting.length >= MIN_FITTING;
+    const worlds = callsFitted ? fitting : [];
+    for (let i = 0; !callsFitted && i < SAMPLES * 3 && worlds.length < SAMPLES; i++) {
+      const hands = sampleWorld(v, rng);
+      if (hands) worlds.push(hands);
+    }
+    for (const hands of worlds) {
       const w: PlayState = { ...p, hands: p.hands.map((h, s) => (s === seat ? h : hands[s] ?? [])) };
       n++;
       legal.forEach((c, j) => per[j]!.push(playOut(applyPlay(w, c), agents, score, target, t.bidding.deal.upcard, seat)));
@@ -219,5 +289,6 @@ export function checkTurn(t: Turn, seat: Seat, seed: number): Decision {
     verdict,
     guide,
     samples: n,
+    callsFitted,
   };
 }
