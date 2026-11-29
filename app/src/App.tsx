@@ -12,6 +12,7 @@ import { PlayQuiz } from './learn/PlayQuiz.tsx';
 import { WeakSpots } from './learn/WeakSpots.tsx';
 import { FirstHand } from './learn/FirstHand.tsx';
 import { WhyEuchre } from './learn/WhyEuchre.tsx';
+import { GoingAlone } from './learn/GoingAlone.tsx';
 import { newGame, type TableState } from './game/table.ts';
 import { SEAT_NAMES } from './config.ts';
 import { loadSettings, saveSettings, type Settings } from './settings.ts';
@@ -130,7 +131,7 @@ export default function App() {
       return;
     }
     // Opened directly from a link: go up a level instead of leaving the app.
-    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'why-euchre' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : '';
+    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'why-euchre' || route === 'going-alone' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : '';
     swap(up);
   };
 
@@ -204,6 +205,7 @@ export default function App() {
       : page === 'weak-spots' ? <WeakSpots onBack={back} onGo={go} />
       : page === 'guide' ? <Guide section={arg} onBack={back} />
       : page === 'why-euchre' ? <WhyEuchre onBack={back} onGo={go} />
+      : page === 'going-alone' ? <GoingAlone onBack={back} onGo={go} />
       : page === 'first-hand' ? <FirstHand onBack={back} onGo={go} />
       : page === 'practice' ? (
         <Game

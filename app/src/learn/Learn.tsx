@@ -26,6 +26,7 @@ const TRACKS: Record<Track, { label: string; pitch: string; suit: string; red: b
       { stage: 'Learn the game', title: 'Why Euchre?', blurb: "Start here: why it's worth learning, and how it differs from Whist.", route: 'why-euchre' },
       { title: 'The rules', blurb: 'How the game works, in plain language, including our house rules.', route: 'rules' },
       { title: 'Your first hand', blurb: 'See the rules in action: one real deal, with a coach explaining each step.', route: 'first-hand', lesson: 'first-hand' },
+      { title: 'Going alone', blurb: 'Dropping your partner: the four times you can, and why it can be worth 4 points.', route: 'going-alone' },
       { title: 'Rules quiz', blurb: '10 quick questions a round on the cards, the calling and the scoring.', route: 'quiz/rules', quiz: 'rules' },
       { stage: 'Play with a coach', title: 'Guided practice game', blurb: "A real game to 5 against Easy bots, with the coach's hint on every turn.", route: 'practice' },
       { stage: 'Make better calls', title: 'Would you call? (starter)', blurb: 'Real hands with a clear right answer: order it up, name a suit, pass, or go alone?', route: 'quiz/bidding-beginner', quiz: 'bidding-beginner' },

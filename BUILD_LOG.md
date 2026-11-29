@@ -199,6 +199,14 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - The badge beside your seat says "You called" instead of "Called".
    - "Your first hand" has a proper page heading for screen readers.
    - The quiz titles are shorter ("What would you play?"), with a small gold "Starter" label.
+85. **"Going alone" for newcomers** (Alex's idea). Alex pointed out that beginners met dropping in the quizzes and the practice game before anything explained it. The pieces were scattered across the rules page. Claude built one page, now step 4 of New to Euchre:
+   - **What dropping is.**
+   - **Why it's worth it:** the scoring, with a lone march or a lone defender's euchre worth 4 instead of 2.
+   - **The four times you can drop,** each with a small picture of the table: calling alone, Up and Down, taking over from your partner, and defending alone.
+   - **Two reminders:** a dropped dealer doesn't pick up, and only the dealer may go alone when the Benny is turned up.
+   - **The guide's rules of thumb** for when to do it.
+
+   Every rule was checked against EUCHRE_RULES.md, and Alex approved the wording before it went live.
 
 ---
 
@@ -226,7 +234,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 **Done and live**
 - Solo play against Easy, Medium and Hard bots, games of 5 to 21 points, resumable.
-- Learn & improve: Why Euchre?, rules, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, now with Benny questions), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
+- Learn & improve: Why Euchre?, rules, Going alone, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, now with Benny questions), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
 - The strategy guide with 19 findings, as a document and a PDF.
 - Logo, icons, the Benny card, About & feedback.
 
@@ -258,6 +266,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 118 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 119 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

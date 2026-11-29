@@ -703,3 +703,23 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .tut-heading { font: inherit; margin: 0; }
 /* Quiz titles: a small label such as "Starter" */
 .quiz-tag { display: inline-block; vertical-align: middle; margin-left: 8px; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #2a1d05; background: var(--gold); border-radius: 999px; padding: 3px 9px; }
+
+/* Going alone: little table pictures */
+.ga-cases { padding-left: 20px; margin: 0; }
+.ga-cases > li { margin-bottom: 18px; }
+.ga-cases h3 { font-size: 17px; margin: 0 0 4px; }
+.ga-cases p { margin: 0 0 8px; }
+.ga-table { margin: 0; }
+.ga-felt { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto auto; gap: 6px; background: var(--felt); border-radius: 14px; padding: 10px; max-width: 320px; }
+.ga-seat { background: rgba(255,255,255,.12); color: #fff; border-radius: 10px; padding: 6px 4px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; }
+.ga-top { grid-column: 2; grid-row: 1; }
+.ga-left { grid-column: 1; grid-row: 2; }
+.ga-right { grid-column: 3; grid-row: 2; }
+.ga-bottom { grid-column: 2; grid-row: 3; }
+.ga-alone { background: rgba(226,182,90,.25); box-shadow: 0 0 0 2px var(--gold); }
+.ga-out { opacity: .55; background: rgba(0,0,0,.25); }
+.ga-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; background: #fff; color: var(--felt-dark); border-radius: 999px; padding: 1px 7px; }
+.ga-tag-alone { background: var(--gold); color: #2a1d05; }
+.ga-tag-called { background: #ffdca1; color: #6b4a0c; }
+.ga-table figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.ga-next { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
