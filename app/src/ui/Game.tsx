@@ -277,7 +277,7 @@ function SeatBadges({ v, seat }: { v: TableView; seat: Seat }) {
   return (
     <span className="badges">
       {info.isDealer && <span className="chip chip-dealer">Dealer</span>}
-      {info.isMaker && <span className="chip chip-maker">{v.upcard.kind === 'benny' ? 'Blind shout' : 'Called'}</span>}
+      {info.isMaker && <span className="chip chip-maker">{v.upcard.kind === 'benny' ? 'Blind shout' : seat === ME ? 'You called' : 'Called'}</span>}
       {info.alone && <span className="chip chip-alone">Alone</span>}
       {info.sittingOut && <span className="chip chip-out">Sitting out</span>}
     </span>

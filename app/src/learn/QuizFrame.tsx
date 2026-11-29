@@ -1,8 +1,10 @@
 // The frame every quiz shares: a header with progress, the question, and the end-of-round summary.
 import type { ReactNode } from 'react';
 
-export function QuizFrame({ title, index, total, score, onBack, children }: {
+export function QuizFrame({ title, tag, index, total, score, onBack, children }: {
   title: string;
+  /** A small label beside the title, such as "Starter". */
+  tag?: string;
   index: number;
   total: number;
   score: number;
@@ -15,7 +17,10 @@ export function QuizFrame({ title, index, total, score, onBack, children }: {
         <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label="Back">
           ←
         </button>
-        <h1>{title}</h1>
+        <h1>
+          {title}
+          {tag && <span className="quiz-tag">{tag}</span>}
+        </h1>
         <img className="bar-logo" src="/logo-mark.svg" alt="" width={26} height={39} />
       </header>
       <div className="quiz-progress" aria-label={`Question ${Math.min(index + 1, total)} of ${total}, ${score} right so far`}>

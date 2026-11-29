@@ -106,7 +106,7 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
           ←
         </button>
         <div className="tut-title">
-          <span>Your first hand</span>
+          <h1 className="tut-heading">Your first hand</h1>
           <span className="tut-progress">
             Step {step + 1} of {LESSONS.length}
           </span>

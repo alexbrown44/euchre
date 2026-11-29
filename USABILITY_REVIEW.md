@@ -90,17 +90,21 @@
 
 ### Low
 
-13. **On Learn & improve, the two track cards stay full size after you've picked a track**, pushing your list down the screen.
+13. **On Learn & improve, the two track cards stay full size after you've picked a track** ✅ *Fixed 29 Nov.*, pushing your list down the screen.
     - Fix: show them as compact tabs once a track is chosen.
 
-14. **The "CALLED" badge beside the status line is unclear.** "You called" would be clearer.
+14. **The "CALLED" badge beside the status line is unclear.** ✅ *Fixed 29 Nov.* "You called" would be clearer.
 
-15. **Your first hand has no page heading for screen readers.** The other pages do.
+15. **Your first hand has no page heading for screen readers.** ✅ *Fixed 29 Nov.* The other pages do.
 
-16. **The quiz and puzzle page titles wrap onto two lines on a phone**, for example "What would you play? (starter)".
+16. **The quiz and puzzle page titles wrap onto two lines on a phone** ✅ *Fixed 29 Nov.*, for example "What would you play? (starter)".
     - Fix: a shorter title with a small "Starter" label.
 
-## Suggested order
+## Status
+
+All 16 findings were fixed on 29 Nov 2026.
+
+## Suggested order (as planned)
 
 - **First batch:** findings 1 to 3.
 - **Second batch:** findings 4 to 12, including the screen-reader announcements. They're mostly small changes, and can go in one or two batches.

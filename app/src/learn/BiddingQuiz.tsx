@@ -63,16 +63,17 @@ export function BiddingQuiz({ level, topic, onBack, onGuide }: { level: Level; t
     setScore(0);
   };
 
-  const title = topic ? `Practise: ${topicInfo(topic)?.name ?? 'calling'}` : level === 'beginner' ? 'Would you call? (starter)' : 'Would you call?';
+  const tag = !topic && level === 'beginner' ? 'Starter' : undefined;
+  const title = topic ? `Practise: ${topicInfo(topic)?.name ?? 'calling'}` : 'Would you call?';
   if (round.length === 0) {
     return (
-      <QuizFrame title={title} index={0} total={1} score={0} onBack={onBack}>
+      <QuizFrame title={title} tag={tag} index={0} total={1} score={0} onBack={onBack}>
         <p className="rules-lead">No questions yet.</p>
       </QuizFrame>
     );
   }
   return (
-    <QuizFrame title={title} index={index} total={round.length} score={score} onBack={onBack}>
+    <QuizFrame title={title} tag={tag} index={index} total={round.length} score={score} onBack={onBack}>
       {done ? (
         <QuizEnd score={score} total={round.length} best={best} onAgain={again} onBack={onBack} />
       ) : (

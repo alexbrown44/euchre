@@ -194,6 +194,11 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Hand results name the players:** "You and Partner took 2 of 5 tricks: euchred." and "West and East score 2 points."
    - **The strategy guide** now links to the findings online instead of naming a file.
    - **Testing.** While testing, Claude found one more Back case: someone arriving by a link straight to the "Play against bots" page could leave the app with Back from the game. The game now always sits on top of the front page.
+84. **The last four usability items, so all 16 are done:**
+   - On Learn & improve, the two tracks shrink to compact tabs once one is chosen, so the list starts halfway up a phone screen.
+   - The badge beside your seat says "You called" instead of "Called".
+   - "Your first hand" has a proper page heading for screen readers.
+   - The quiz titles are shorter ("What would you play?"), with a small gold "Starter" label.
 
 ---
 
@@ -253,6 +258,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 117 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 118 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

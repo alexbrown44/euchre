@@ -76,7 +76,7 @@ export function Learn({ onBack, onGo }: { onBack: () => void; onGo: (route: stri
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
       </section>
 
-      <div className="learn-tracks" role="tablist" aria-label="Track">
+      <div className={`learn-tracks ${track ? 'learn-tracks-compact' : ''}`} role="tablist" aria-label="Track">
         {(Object.keys(TRACKS) as Track[]).map((t) => (
           <button key={t} type="button" role="tab" aria-selected={track === t} className={`learn-track ${track === t ? 'learn-track-on' : ''}`} onClick={() => choose(t)}>
             <span className={`learn-track-suit ${TRACKS[t].red ? 'home-suit-red' : 'home-suit-black'}`} aria-hidden="true">{TRACKS[t].suit}</span>

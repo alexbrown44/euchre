@@ -692,3 +692,14 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 
 /* The rules, opened over a game from its menu */
 .page-over { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: var(--bg); color: var(--ink); -webkit-overflow-scrolling: touch; }
+
+/* Learn: once a track is chosen, the two tracks shrink to tabs side by side */
+.learn-tracks-compact { grid-template-columns: 1fr 1fr; gap: 8px; }
+.learn-tracks-compact .learn-track { padding: 8px 10px; gap: 8px; align-items: center; }
+.learn-tracks-compact .learn-track-pitch { display: none; }
+.learn-tracks-compact .learn-track-label { font-size: 15px; line-height: 1.2; }
+.learn-tracks-compact .learn-track-suit { transform: scale(.8); margin: -4px; }
+/* Your first hand: the title is the page's heading */
+.tut-heading { font: inherit; margin: 0; }
+/* Quiz titles: a small label such as "Starter" */
+.quiz-tag { display: inline-block; vertical-align: middle; margin-left: 8px; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #2a1d05; background: var(--gold); border-radius: 999px; padding: 3px 9px; }

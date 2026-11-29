@@ -62,16 +62,17 @@ export function PlayQuiz({ level, topic, onBack, onGuide }: { level: Level; topi
     setScore(0);
   };
 
-  const title = topic ? `Practise: ${topicInfo(topic)?.name ?? 'card play'}` : level === 'beginner' ? 'What would you play? (starter)' : 'What would you play?';
+  const tag = !topic && level === 'beginner' ? 'Starter' : undefined;
+  const title = topic ? `Practise: ${topicInfo(topic)?.name ?? 'card play'}` : 'What would you play?';
   if (round.length === 0) {
     return (
-      <QuizFrame title={title} index={0} total={1} score={0} onBack={onBack}>
+      <QuizFrame title={title} tag={tag} index={0} total={1} score={0} onBack={onBack}>
         <p className="rules-lead">No puzzles yet.</p>
       </QuizFrame>
     );
   }
   return (
-    <QuizFrame title={title} index={index} total={round.length} score={score} onBack={onBack}>
+    <QuizFrame title={title} tag={tag} index={index} total={round.length} score={score} onBack={onBack}>
       {done ? (
         <QuizEnd score={score} total={round.length} best={best} onAgain={again} onBack={onBack} />
       ) : (
