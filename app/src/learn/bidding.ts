@@ -7,6 +7,8 @@ import { leftOf, partnerOf, type Seat } from '../../../engine/src/deal.ts';
 import type { BidAction } from '../../../engine/src/bidding.ts';
 
 export type Level = 'beginner' | 'seasoned';
+/** The going-alone decisions after trumps are made (engine/experiments/quiz-after-call.ts). */
+export type AfterCallSituation = 'defend' | 'defend-loner' | 'takeover-loner' | 'takeover-defence' | 'updown' | 'answer' | 'partner';
 export type Role = 'left' | 'dealersPartner' | 'right' | 'dealer';
 
 export interface BankOption {
@@ -22,14 +24,19 @@ export interface BankQuestion {
   level: Level;
   dealer: Seat;
   seat: Seat;
-  /** 'bennyAlone': the Benny was turned up, you (the dealer) named `trump` blind, picked up and discarded. */
-  phase: 'round1' | 'round2' | 'bennyAlone';
-  /** bennyAlone: the suit you named blind, and the card you discarded. */
+  /**
+   * 'bennyAlone': the Benny was turned up, you (the dealer) named `trump` blind, picked up and discarded.
+   * 'afterCall': `trump` has been made and you still have a turn: go alone, or pass (`situation`).
+   */
+  phase: 'round1' | 'round2' | 'bennyAlone' | 'afterCall';
+  /** bennyAlone: the suit you named blind. afterCall: the suit trumps were made in. */
   trump?: Suit;
+  /** afterCall: which kind of going-alone decision this is. */
+  situation?: AfterCallSituation;
   discard?: string;
   hand: string[];
   upcard: string;
-  history: { seat: Seat; action: BidAction }[];
+  history: { seat: Seat; phase?: string; action: BidAction }[];
   options: BankOption[];
   /** What the strategy guide's written rules say to do (guideChoice). */
   guide: BidAction;
@@ -69,6 +76,7 @@ export function turnedDown(q: BankQuestion): Suit | null {
 /** The words on a choice's button. */
 export function optionLabel(q: BankQuestion, a: BidAction): string {
   if (q.phase === 'bennyAlone') return a.type === 'goAlone' ? 'Go alone' : 'Keep your partner';
+  if (q.phase === 'afterCall') return afterCallLabel(q.situation!, a.type === 'goAlone');
   const role = roleOf(q.seat, q.dealer);
   if (a.type === 'pass') return 'Pass';
   if (a.type === 'orderUp') {
@@ -80,8 +88,54 @@ export function optionLabel(q: BankQuestion, a: BidAction): string {
   return a.type;
 }
 
+function afterCallLabel(sit: AfterCallSituation, alone: boolean): string {
+  switch (sit) {
+    case 'defend':
+    case 'defend-loner':
+      return alone ? 'Defend alone' : 'Keep your partner';
+    case 'takeover-loner':
+    case 'takeover-defence':
+    case 'updown':
+      return alone ? 'Take over' : 'Let your partner play';
+    case 'answer':
+    case 'partner':
+      return alone ? 'Drop your partner, go alone' : 'Play together';
+  }
+}
+
+/** The player who made trumps, and the opponent defending alone, if any. */
+export function afterCallPlayers(q: BankQuestion): { maker: Seat; loneDefender: Seat | null } {
+  const call = q.history.find((h) => h.action.type === 'orderUp' || h.action.type === 'name')!;
+  const lone = q.history.find((h) => h.action.type === 'goAlone' && (h.seat - call.seat + 4) % 2 !== 0);
+  return { maker: call.seat, loneDefender: lone ? lone.seat : null };
+}
+
+/** The question, for an after-call decision. */
+export function afterCallQuestion(q: BankQuestion): string {
+  const { maker, loneDefender } = afterCallPlayers(q);
+  const suit = SUIT_NAME[q.trump!].toLowerCase();
+  const who = seatName(q, maker);
+  switch (q.situation!) {
+    case 'defend':
+      return `${who} made ${suit} trumps, playing with their partner. Defend alone, or keep your partner?`;
+    case 'defend-loner':
+      return `${who} is going alone in ${suit}. Defend alone against them, or keep your partner?`;
+    case 'takeover-loner':
+      return `Your partner is going alone in ${suit}. Let them, or take over and play alone yourself?`;
+    case 'takeover-defence':
+      return `Your partner is defending alone against ${suit}. Let them, or take over the defence yourself?`;
+    case 'updown':
+      return 'Your partner called Up and Down. Let them play alone, or take over: pick up the card and play alone yourself?';
+    case 'answer':
+      return `Your partner made ${suit} trumps and ${seatName(q, loneDefender!)} is defending alone. Play together, or drop your partner and go alone?`;
+    case 'partner':
+      return `Your partner made ${suit} trumps, and nobody is alone. Play together, or drop your partner and go alone?`;
+  }
+}
+
 /** What someone said earlier, in table language. */
 export function saidLabel(a: BidAction): string {
+  if (a.type === 'goAlone') return 'Goes alone ("Drop")';
   if (a.type === 'pass') return 'Pass';
   if (a.type === 'orderUp') return a.alone ? 'Order it up, alone' : 'Order it up';
   if (a.type === 'name') return `${SUIT_NAME[a.suit]}${a.alone ? ', alone' : ''}`;
@@ -126,6 +180,12 @@ export function describeHand(q: BankQuestion): string[] {
   const hand = cards(q.hand);
   const up = parseCard(q.upcard);
   if (q.phase === 'bennyAlone' && q.trump) return [`With ${SUIT_NAME[q.trump].toLowerCase()} as trumps you have ${handFor(hand, q.trump)}.`];
+  if (q.phase === 'afterCall' && q.trump) {
+    if (dealerPicksUpIfAlone(q) && up.kind === 'suited') {
+      return [`Going alone, you'd pick up the ${up.rank}${SUIT_SYMBOL[up.suit]}, giving you ${handFor(bestAfterPickup(hand, up, q.trump), q.trump)} after your discard.`];
+    }
+    return [`With ${SUIT_NAME[q.trump].toLowerCase()} as trumps you have ${handFor(hand, q.trump)}.`];
+  }
   if (q.phase === 'round1' && up.kind === 'suited') {
     const role = roleOf(q.seat, q.dealer);
     if (role === 'dealer') {
@@ -146,6 +206,7 @@ export function describeHand(q: BankQuestion): string[] {
 /** The guide section to read for this decision (a heading in STRATEGY_GUIDE.md). */
 export function guideHeading(q: BankQuestion): string {
   if (q.phase === 'bennyAlone') return 'The Benny turned up: the blind call';
+  if (q.phase === 'afterCall') return AFTER_CALL_HEADING;
   const role = roleOf(q.seat, q.dealer);
   const best = bestOption(q).action;
   const alone = (best.type === 'orderUp' || best.type === 'name') && best.alone;
@@ -182,8 +243,26 @@ const RULE_ROUND2: Record<Role, string> = {
 /** The guide's rule of thumb for this seat and round, in a sentence or two. */
 export const BENNY_RULE = 'After a blind call, go alone with 4 or 5 trumps, or 3 trumps with an off-suit Ace (the Benny and both Bowers are also enough). Otherwise keep your partner.';
 
+export const AFTER_CALL_HEADING = '3. After trump is made: defending alone, taking over, answering';
+
+const RULE_AFTER_CALL: Record<AfterCallSituation, string> = {
+  defend: 'Defend alone with 3 trumps including a top trump (the Benny or a Bower). Otherwise keep your partner.',
+  'defend-loner': 'Defend alone against a loner with 3 trumps including a top trump (the Benny or a Bower). Otherwise keep your partner.',
+  'takeover-loner': "Don't take over your partner's loner: let them play. It lost in every hand tested.",
+  'takeover-defence': "Don't take over your partner's lone defence: let them play. It lost in every hand tested.",
+  updown: 'Take over Up and Down only with 4 trumps after picking up. Otherwise let your partner play.',
+  answer: "Don't answer a lone defender by dropping the partner who called: play together. It lost in every hand tested.",
+  partner: 'Go alone only with 5 trumps, 4 trumps (a top trump among them) plus an off-suit Ace, or 3 trumps (two top trumps) plus an off-suit Ace. Otherwise play together.',
+};
+
+/** Whether you, as dealer, would pick up the upcard if you went alone here. */
+function dealerPicksUpIfAlone(q: BankQuestion): boolean {
+  return q.seat === q.dealer && q.history.some((h) => h.action.type === 'orderUp');
+}
+
 export function guideRule(q: BankQuestion): string {
   if (q.phase === 'bennyAlone') return BENNY_RULE;
+  if (q.phase === 'afterCall') return RULE_AFTER_CALL[q.situation!];
   const role = roleOf(q.seat, q.dealer);
   if (q.phase === 'round1') return RULE_ROUND1[role];
   return `${RULE_ROUND2[role]} Go alone in round two only with 4+ trumps.`;
@@ -219,6 +298,17 @@ export function guideChoice(q: BankQuestion): BidAction {
   const pass: BidAction = { type: 'pass' };
   if (q.phase === 'bennyAlone') return q.trump && bennyDealerShouldGoAlone(hand, q.trump) ? { type: 'goAlone' } : pass;
   if (up.kind !== 'suited') return pass;
+  if (q.phase === 'afterCall') {
+    const t = q.trump!;
+    const h = count(dealerPicksUpIfAlone(q) ? bestAfterPickup(hand, up, t) : hand, t);
+    const sit = q.situation!;
+    const alone =
+      sit === 'defend' || sit === 'defend-loner' ? h.n >= 3 && h.top >= 1
+      : sit === 'updown' ? h.n >= 4
+      : sit === 'partner' ? h.n >= 5 || (h.n === 4 && h.top >= 1 && h.aces >= 1) || (h.n === 3 && h.top >= 2 && h.aces >= 1)
+      : false;
+    return alone ? { type: 'goAlone' } : pass;
+  }
   if (q.phase === 'round1') {
     const t = up.suit;
     const h = count(hand, t);
@@ -267,7 +357,7 @@ const boldness = (a: BidAction) => (a.type === 'pass' ? 0 : isAlone(a) ? 2 : 1);
 
 /** The trump suit the disagreement is about. */
 function suitInQuestion(q: BankQuestion): Suit | null {
-  if (q.phase === 'bennyAlone') return q.trump ?? null;
+  if (q.phase === 'bennyAlone' || q.phase === 'afterCall') return q.trump ?? null;
   const up = parseCard(q.upcard);
   if (q.phase === 'round1') return up.kind === 'suited' ? up.suit : null;
   for (const a of [bestOption(q).action, q.guide]) if (a.type === 'name') return a.suit;
@@ -291,7 +381,7 @@ export function whyTheyDiffer(q: BankQuestion): string[] {
   const suit = suitInQuestion(q);
   if (suit) {
     const up = parseCard(q.upcard);
-    const hand = [...cards(q.hand), ...(q.phase === 'round1' && role === 'dealer' ? [up] : [])];
+    const hand = [...cards(q.hand), ...((q.phase === 'round1' && role === 'dealer') || (q.phase === 'afterCall' && dealerPicksUpIfAlone(q)) ? [up] : [])];
     const trumps = hand.filter((c) => isTrump(c, suit));
     const tops = trumps.filter((c) => isTop(c, suit));
     const offAces = hand.filter((c) => c.kind === 'suited' && c.rank === 'A' && !isTrump(c, suit));

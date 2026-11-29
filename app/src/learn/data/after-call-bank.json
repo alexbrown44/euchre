@@ -1,0 +1,8557 @@
+[
+ {
+  "id": "ac-answer-0-8",
+  "situation": "answer",
+  "dealer": 3,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "KS",
+   "9H",
+   "AS",
+   "JD",
+   "10S"
+  ],
+  "upcard": "QD",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.057,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.873,
+    "margin": 0.396
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 158,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-2-0",
+  "situation": "answer",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "KD",
+   "QH",
+   "KS",
+   "JD",
+   "JC"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.9,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.926,
+    "margin": 0.3
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 269,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-2-1",
+  "situation": "answer",
+  "dealer": 2,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "KD",
+   "QH",
+   "10S",
+   "JD",
+   "JS"
+  ],
+  "upcard": "9C",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.522,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.888,
+    "margin": 0.393
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 178,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-2-2",
+  "situation": "answer",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "9D",
+   "JD",
+   "KD",
+   "JS",
+   "10S"
+  ],
+  "upcard": "QC",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.716,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.882,
+    "margin": 0.381
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 169,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-2-3",
+  "situation": "answer",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "JH",
+   "QS",
+   "10C",
+   "9C",
+   "KH"
+  ],
+  "upcard": "9D",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.273,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.909,
+    "margin": 0.39
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 165,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-2-4",
+  "situation": "answer",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "10H",
+   "JC",
+   "10C",
+   "JH",
+   "JS"
+  ],
+  "upcard": "QD",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.888,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.92,
+    "margin": 0.357
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 188,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-2-5",
+  "situation": "answer",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "9H",
+   "KC",
+   "QC",
+   "JC",
+   "QS"
+  ],
+  "upcard": "9C",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.467,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.967,
+    "margin": 0.289
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-3-0",
+  "situation": "answer",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "KH",
+   "AD",
+   "QC",
+   "JH",
+   "10S"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -2.604,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.887,
+    "margin": 0.269
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 265,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-3-1",
+  "situation": "answer",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "9H",
+   "10H",
+   "AH",
+   "JS",
+   "10S"
+  ],
+  "upcard": "9C",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.038,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.906,
+    "margin": 0.333
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 159,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-3-2",
+  "situation": "answer",
+  "dealer": 3,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "AH",
+   "9D",
+   "JS",
+   "KC",
+   "JD"
+  ],
+  "upcard": "KH",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.519,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.778,
+    "margin": 0.401
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 158,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-3-3",
+  "situation": "answer",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "QD",
+   "JS",
+   "QH",
+   "10C",
+   "AD"
+  ],
+  "upcard": "QS",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.583,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.472,
+    "margin": 0.394
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 180,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-3-4",
+  "situation": "answer",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "KD",
+   "JC",
+   "JH",
+   "KH",
+   "KS"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.135,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.844,
+    "margin": 0.368
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 192,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-answer-3-5",
+  "situation": "answer",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "QS",
+   "QD",
+   "KH",
+   "JD",
+   "QC"
+  ],
+  "upcard": "QH",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.051,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.897,
+    "margin": 0.363
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 195,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-0-0",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "9H",
+   "KD",
+   "10D",
+   "BENNY",
+   "10C"
+  ],
+  "upcard": "KC",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 0.267,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.45,
+    "margin": 0.237
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-0-1",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "JS",
+   "9S",
+   "BENNY",
+   "AD",
+   "QC"
+  ],
+  "upcard": "10C",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.88,
+    "margin": 0.16
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 3.617,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-0-3",
+  "situation": "defend",
+  "dealer": 3,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "QD",
+   "10S",
+   "KS",
+   "BENNY",
+   "AD"
+  ],
+  "upcard": "10C",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.26,
+    "margin": 0.282
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.183,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-0-4",
+  "situation": "defend",
+  "dealer": 3,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "JD",
+   "BENNY",
+   "10S",
+   "AS",
+   "JC"
+  ],
+  "upcard": "JH",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.33,
+    "margin": 0.267
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.767,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-0-5",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "JS",
+   "10H",
+   "KS",
+   "BENNY",
+   "QS"
+  ],
+  "upcard": "9C",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.96,
+    "margin": 0.107
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 3.85,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-0-6",
+  "situation": "defend",
+  "dealer": 0,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "9S",
+   "BENNY",
+   "9H",
+   "JH",
+   "KS"
+  ],
+  "upcard": "KC",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 0.77,
+    "margin": 0.276
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.217,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-0-7",
+  "situation": "defend",
+  "dealer": 1,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "AD",
+   "KD",
+   "10H",
+   "9H",
+   "AH"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 0.52,
+    "margin": 0.255
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.993,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-0-9",
+  "situation": "defend",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "JH",
+   "KS",
+   "AC",
+   "QC",
+   "AD"
+  ],
+  "upcard": "AH",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.37,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.76,
+    "margin": 0.184
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-1-0",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "QS",
+   "AC",
+   "10H",
+   "9C",
+   "QC"
+  ],
+  "upcard": "KH",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.447,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.882,
+    "margin": 0.215
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 170,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-1-1",
+  "situation": "defend",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "AS",
+   "9D",
+   "10D",
+   "AH",
+   "JH"
+  ],
+  "upcard": "9S",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 0.83,
+    "margin": 0.281
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.95,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-1-2",
+  "situation": "defend",
+  "dealer": 0,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "BENNY",
+   "KD",
+   "AH",
+   "JD",
+   "9H"
+  ],
+  "upcard": "KC",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.78,
+    "margin": 0.186
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 3.5,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-1-5",
+  "situation": "defend",
+  "dealer": 0,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "9C",
+   "9S",
+   "AD",
+   "BENNY",
+   "JS"
+  ],
+  "upcard": "9H",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.37,
+    "margin": 0.256
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.683,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-1-6",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "9D",
+   "JH",
+   "JC",
+   "BENNY",
+   "10C"
+  ],
+  "upcard": "QS",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.27,
+    "margin": 0.284
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.933,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-2-0",
+  "situation": "defend",
+  "dealer": 0,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "KD",
+   "JD",
+   "JC",
+   "AS",
+   "JH"
+  ],
+  "upcard": "QH",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.59,
+    "margin": 0.238
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.817,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-2-1",
+  "situation": "defend",
+  "dealer": 1,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "10H",
+   "JC",
+   "10S",
+   "BENNY",
+   "AD"
+  ],
+  "upcard": "KS",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.56,
+    "margin": 0.24
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.383,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-2-3",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "JD",
+   "9C",
+   "KC",
+   "JC",
+   "10D"
+  ],
+  "upcard": "JS",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 0.153,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.73,
+    "margin": 0.192
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-2-4",
+  "situation": "defend",
+  "dealer": 0,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "BENNY",
+   "10H",
+   "10D",
+   "QH",
+   "9S"
+  ],
+  "upcard": "AH",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 0.107,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.783,
+    "margin": 0.192
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-2-5",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "9D",
+   "QS",
+   "10C",
+   "JH",
+   "JC"
+  ],
+  "upcard": "QC",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.983,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.203,
+    "margin": 0.097
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-2-6",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "AC",
+   "JD",
+   "9H",
+   "JC",
+   "KS"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.563,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.937,
+    "margin": 0.142
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-2-7",
+  "situation": "defend",
+  "dealer": 1,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "10H",
+   "QD",
+   "KH",
+   "BENNY",
+   "QH"
+  ],
+  "upcard": "9D",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.43,
+    "margin": 0.252
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 3.017,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-2-8",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "10C",
+   "KS",
+   "9D",
+   "JH",
+   "10H"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.503,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.047,
+    "margin": 0.144
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-2-9",
+  "situation": "defend",
+  "dealer": 3,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "JS",
+   "BENNY",
+   "KH",
+   "QS",
+   "QH"
+  ],
+  "upcard": "9D",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.06,
+    "margin": 0.27
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.983,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-3-0",
+  "situation": "defend",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "KD",
+   "QS",
+   "QC",
+   "JS",
+   "BENNY"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.303,
+    "margin": 0.272
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.333,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-3-1",
+  "situation": "defend",
+  "dealer": 0,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "10C",
+   "9S",
+   "AC",
+   "9D",
+   "QC"
+  ],
+  "upcard": "KD",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.491,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.96,
+    "margin": 0.198
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 173,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-3-2",
+  "situation": "defend",
+  "dealer": 3,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "KD",
+   "JC",
+   "10C",
+   "10S",
+   "JD"
+  ],
+  "upcard": "QH",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.267,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.053,
+    "margin": 0.166
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-3-5",
+  "situation": "defend",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "BENNY",
+   "9H",
+   "KC",
+   "9D",
+   "JS"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.34,
+    "margin": 0.313
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.883,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-3-6",
+  "situation": "defend",
+  "dealer": 3,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "10D",
+   "QD",
+   "AC",
+   "BENNY",
+   "JC"
+  ],
+  "upcard": "10S",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.87,
+    "margin": 0.186
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 3.517,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-3-7",
+  "situation": "defend",
+  "dealer": 3,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "BENNY",
+   "JH",
+   "KH",
+   "JC",
+   "KS"
+  ],
+  "upcard": "10C",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.407,
+    "margin": 0.245
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.817,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-3-8",
+  "situation": "defend",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "KD",
+   "KH",
+   "10H",
+   "QS",
+   "9S"
+  ],
+  "upcard": "JD",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": false
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.84,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.977,
+    "margin": 0.104
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 219,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-loner-0-1",
+  "situation": "defend-loner",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "AC",
+   "10H",
+   "10C",
+   "AS",
+   "KH"
+  ],
+  "upcard": "KC",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.083,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.949,
+    "margin": 0.198
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 216,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-loner-0-5",
+  "situation": "defend-loner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "JH",
+   "AH",
+   "9H",
+   "9D",
+   "QS"
+  ],
+  "upcard": "AD",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.62,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -2.525,
+    "margin": 0.239
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 242,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-loner-0-6",
+  "situation": "defend-loner",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "10S",
+   "BENNY",
+   "10D",
+   "KC",
+   "AD"
+  ],
+  "upcard": "KS",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.22,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.767,
+    "margin": 0.172
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-loner-0-7",
+  "situation": "defend-loner",
+  "dealer": 2,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "JC",
+   "QH",
+   "AD",
+   "KH",
+   "QS"
+  ],
+  "upcard": "9H",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.106,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -2.404,
+    "margin": 0.19
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 282,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-loner-0-8",
+  "situation": "defend-loner",
+  "dealer": 3,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "QH",
+   "10H",
+   "10D",
+   "AH",
+   "JH"
+  ],
+  "upcard": "KH",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.66,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -2.34,
+    "margin": 0.193
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-loner-0-9",
+  "situation": "defend-loner",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "9C",
+   "10S",
+   "10D",
+   "KD",
+   "JC"
+  ],
+  "upcard": "QS",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -2.36,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -2.76,
+    "margin": 0.194
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 150,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-loner-1-0",
+  "situation": "defend-loner",
+  "dealer": 0,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "KC",
+   "QH",
+   "AS",
+   "10S",
+   "JH"
+  ],
+  "upcard": "9D",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.47,
+    "margin": 0.175
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.183,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-loner-1-3",
+  "situation": "defend-loner",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "9S",
+   "AC",
+   "10S",
+   "AS",
+   "9D"
+  ],
+  "upcard": "QS",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.941,
+    "margin": 0.197
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.483,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 203,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-loner-1-4",
+  "situation": "defend-loner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "10D",
+   "AH",
+   "KS",
+   "KD",
+   "JH"
+  ],
+  "upcard": "QD",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.521,
+    "margin": 0.381
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.564,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 163,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-loner-1-6",
+  "situation": "defend-loner",
+  "dealer": 3,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "10C",
+   "JC",
+   "QS",
+   "10S",
+   "KH"
+  ],
+  "upcard": "QC",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.34,
+    "margin": 0.252
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.467,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-defend-loner-1-8",
+  "situation": "defend-loner",
+  "dealer": 2,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "9D",
+   "JS",
+   "QD",
+   "AS",
+   "10D"
+  ],
+  "upcard": "9H",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -1.29,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.517,
+    "margin": 0.156
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-defend-loner-1-9",
+  "situation": "defend-loner",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "10H",
+   "9S",
+   "9D",
+   "AD",
+   "9H"
+  ],
+  "upcard": "KD",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": -0.973,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -3.055,
+    "margin": 0.195
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 219,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-0",
+  "situation": "partner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "AH",
+   "10S",
+   "10H",
+   "9D",
+   "JH"
+  ],
+  "upcard": "AD",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.25,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.07,
+    "margin": 0.158
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-1",
+  "situation": "partner",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "JD",
+   "KC",
+   "BENNY",
+   "QC",
+   "10S"
+  ],
+  "upcard": "9S",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.247,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.15,
+    "margin": 0.165
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-2",
+  "situation": "partner",
+  "dealer": 2,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "QC",
+   "9C",
+   "9D",
+   "JS",
+   "9S"
+  ],
+  "upcard": "QH",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 0.873,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.17,
+    "margin": 0.166
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-3",
+  "situation": "partner",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "9H",
+   "10H",
+   "10D",
+   "AS",
+   "JH"
+  ],
+  "upcard": "AC",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.343,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.55,
+    "margin": 0.148
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-4",
+  "situation": "partner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "KS",
+   "9C",
+   "QH",
+   "10C",
+   "BENNY"
+  ],
+  "upcard": "9S",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.26,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.5,
+    "margin": 0.164
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-5",
+  "situation": "partner",
+  "dealer": 0,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "JD",
+   "10H",
+   "KH",
+   "9S",
+   "KD"
+  ],
+  "upcard": "AC",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.047,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.26,
+    "margin": 0.174
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-6",
+  "situation": "partner",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "QH",
+   "KC",
+   "AC",
+   "9H",
+   "JD"
+  ],
+  "upcard": "10C",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.637,
+    "margin": 0.175
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.93,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-partner-0-7",
+  "situation": "partner",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "10C",
+   "KH",
+   "10H",
+   "JH",
+   "QS"
+  ],
+  "upcard": "9S",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.08,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.14,
+    "margin": 0.17
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-8",
+  "situation": "partner",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "QD",
+   "10H",
+   "QH",
+   "9H",
+   "JD"
+  ],
+  "upcard": "KC",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.39,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.84,
+    "margin": 0.138
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-0-9",
+  "situation": "partner",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "9H",
+   "9D",
+   "JD",
+   "JH",
+   "QC"
+  ],
+  "upcard": "QS",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.223,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.25,
+    "margin": 0.147
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-1-0",
+  "situation": "partner",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "KS",
+   "JS",
+   "AS",
+   "10C",
+   "QD"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.218,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.333,
+    "margin": 0.165
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 216,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-1-1",
+  "situation": "partner",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "9H",
+   "JS",
+   "10C",
+   "JC",
+   "KS"
+  ],
+  "upcard": "KD",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.28,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.54,
+    "margin": 0.13
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-1-2",
+  "situation": "partner",
+  "dealer": 0,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "QD",
+   "KS",
+   "10S",
+   "QC",
+   "9S"
+  ],
+  "upcard": "JD",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 0.873,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.22,
+    "margin": 0.17
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-1-3",
+  "situation": "partner",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "JH",
+   "10D",
+   "KC",
+   "KD",
+   "BENNY"
+  ],
+  "upcard": "AH",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.7,
+    "margin": 0.159
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.5,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-partner-1-4",
+  "situation": "partner",
+  "dealer": 0,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "JC",
+   "9S",
+   "10C",
+   "KS",
+   "AD"
+  ],
+  "upcard": "AH",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.29,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.57,
+    "margin": 0.14
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-1-5",
+  "situation": "partner",
+  "dealer": 2,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "JS",
+   "10S",
+   "QS",
+   "AS",
+   "KH"
+  ],
+  "upcard": "9H",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.56,
+    "margin": 0.149
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.06,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-partner-1-6",
+  "situation": "partner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "AC",
+   "QC",
+   "BENNY",
+   "10D",
+   "9D"
+  ],
+  "upcard": "9H",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.597,
+    "margin": 0.154
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 2.11,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "seasoned"
+ },
+ {
+  "id": "ac-partner-1-7",
+  "situation": "partner",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "BENNY",
+   "KH",
+   "QD",
+   "QC",
+   "9D"
+  ],
+  "upcard": "9H",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.253,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.48,
+    "margin": 0.15
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-1-8",
+  "situation": "partner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "9H",
+   "JS",
+   "AC",
+   "9D",
+   "QC"
+  ],
+  "upcard": "KH",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.146,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.522,
+    "margin": 0.199
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 205,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-partner-1-9",
+  "situation": "partner",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "QS",
+   "AH",
+   "JH",
+   "JD",
+   "QD"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.21,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.53,
+    "margin": 0.132
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-2-0",
+  "situation": "takeover-defence",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "JS",
+   "10S",
+   "10D",
+   "JH",
+   "9D"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.152,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.061,
+    "margin": 0.544
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 165,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-2-1",
+  "situation": "takeover-defence",
+  "dealer": 0,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "KD",
+   "JS",
+   "JH",
+   "10S",
+   "10D"
+  ],
+  "upcard": "9C",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.617,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.17,
+    "margin": 0.314
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-2-2",
+  "situation": "takeover-defence",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "BENNY",
+   "KS",
+   "QD",
+   "9C",
+   "10S"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.687,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.158,
+    "margin": 0.356
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 259,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-2-3",
+  "situation": "takeover-defence",
+  "dealer": 2,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "10C",
+   "QD",
+   "JH",
+   "JC",
+   "KC"
+  ],
+  "upcard": "9H",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.55,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.35,
+    "margin": 0.301
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-2-4",
+  "situation": "takeover-defence",
+  "dealer": 2,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "QC",
+   "KS",
+   "9C",
+   "JH",
+   "QH"
+  ],
+  "upcard": "9D",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.694,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.367,
+    "margin": 0.377
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 245,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-2-5",
+  "situation": "takeover-defence",
+  "dealer": 2,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "9S",
+   "JD",
+   "JC",
+   "9D",
+   "JS"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": false
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.65,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.807,
+    "margin": 0.284
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-3-0",
+  "situation": "takeover-defence",
+  "dealer": 0,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "KS",
+   "QC",
+   "9C",
+   "10C",
+   "JH"
+  ],
+  "upcard": "9S",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.287,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.97,
+    "margin": 0.397
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 164,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-3-1",
+  "situation": "takeover-defence",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "KH",
+   "JC",
+   "QD",
+   "9S",
+   "10H"
+  ],
+  "upcard": "9C",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.433,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.233,
+    "margin": 0.314
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-3-2",
+  "situation": "takeover-defence",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "JD",
+   "QC",
+   "JH",
+   "9D",
+   "JC"
+  ],
+  "upcard": "9S",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.619,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.571,
+    "margin": 0.326
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 268,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-3-3",
+  "situation": "takeover-defence",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "10D",
+   "JS",
+   "9C",
+   "KD",
+   "JD"
+  ],
+  "upcard": "9S",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.317,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.11,
+    "margin": 0.315
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-3-4",
+  "situation": "takeover-defence",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "JH",
+   "10S",
+   "JS",
+   "9S",
+   "QH"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": false
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.669,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.514,
+    "margin": 0.298
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 278,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-defence-3-5",
+  "situation": "takeover-defence",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "10S",
+   "JC",
+   "QH",
+   "10H",
+   "JD"
+  ],
+  "upcard": "QC",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": false
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "goAlone"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.217,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.693,
+    "margin": 0.312
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-0-0",
+  "situation": "takeover-loner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "JD",
+   "10H",
+   "QS",
+   "JC",
+   "QC"
+  ],
+  "upcard": "AS",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": true
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.77,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.42,
+    "margin": 0.2
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-0-2",
+  "situation": "takeover-loner",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "9D",
+   "JS",
+   "QH",
+   "JD",
+   "9C"
+  ],
+  "upcard": "AH",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": true
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.89,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.57,
+    "margin": 0.185
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-0-3",
+  "situation": "takeover-loner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "JS",
+   "JD",
+   "9S",
+   "10C",
+   "QC"
+  ],
+  "upcard": "JC",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": true
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.72,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.774,
+    "margin": 0.333
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 164,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-0-5",
+  "situation": "takeover-loner",
+  "dealer": 3,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "JH",
+   "10C",
+   "KD",
+   "QS",
+   "9H"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": true
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.89,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.31,
+    "margin": 0.213
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-0-6",
+  "situation": "takeover-loner",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "JD",
+   "QC",
+   "AD",
+   "AS",
+   "AH"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": true
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.99,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.31,
+    "margin": 0.197
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-0-7",
+  "situation": "takeover-loner",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "AC",
+   "9S",
+   "10D",
+   "JC",
+   "9C"
+  ],
+  "upcard": "JH",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": true
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.13,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.09,
+    "margin": 0.238
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-1-6",
+  "situation": "takeover-loner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "10S",
+   "JH",
+   "9C",
+   "AS",
+   "KS"
+  ],
+  "upcard": "AC",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": true
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.97,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.2,
+    "margin": 0.221
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-1-7",
+  "situation": "takeover-loner",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "9C",
+   "9D",
+   "AS",
+   "AC",
+   "QC"
+  ],
+  "upcard": "QS",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": true
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.73,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.66,
+    "margin": 0.207
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-2-1",
+  "situation": "takeover-loner",
+  "dealer": 0,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "KC",
+   "10H",
+   "10D",
+   "BENNY",
+   "10S"
+  ],
+  "upcard": "QS",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "C",
+     "alone": true
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.05,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.84,
+    "margin": 0.182
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-2-2",
+  "situation": "takeover-loner",
+  "dealer": 3,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "9S",
+   "AH",
+   "JC",
+   "9H",
+   "10C"
+  ],
+  "upcard": "9C",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "S",
+     "alone": true
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.65,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.61,
+    "margin": 0.212
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-2-3",
+  "situation": "takeover-loner",
+  "dealer": 1,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "10D",
+   "9H",
+   "QD",
+   "KH",
+   "QH"
+  ],
+  "upcard": "9D",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "H",
+     "alone": true
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.62,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.28,
+    "margin": 0.242
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-2-4",
+  "situation": "takeover-loner",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "QH",
+   "KD",
+   "9C",
+   "JH",
+   "10C"
+  ],
+  "upcard": "10S",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round2",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": true
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.15,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.607,
+    "margin": 0.239
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 206,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-takeover-loner-2-5",
+  "situation": "takeover-loner",
+  "dealer": 2,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "QH",
+   "10D",
+   "JD",
+   "10H",
+   "10C"
+  ],
+  "upcard": "9H",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round2",
+    "action": {
+     "type": "name",
+     "suit": "D",
+     "alone": true
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.17,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.39,
+    "margin": 0.2
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-0-2",
+  "situation": "updown",
+  "dealer": 0,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "D",
+  "hand": [
+   "AD",
+   "QD",
+   "KH",
+   "9H",
+   "KS"
+  ],
+  "upcard": "10D",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.98,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.75,
+    "margin": 0.234
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-0-9",
+  "situation": "updown",
+  "dealer": 2,
+  "seat": 2,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "JS",
+   "KH",
+   "9C",
+   "9H",
+   "JD"
+  ],
+  "upcard": "QC",
+  "history": [
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.01,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.1,
+    "margin": 0.219
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-1-0",
+  "situation": "updown",
+  "dealer": 0,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "10C",
+   "10H",
+   "10S",
+   "JH",
+   "9S"
+  ],
+  "upcard": "JC",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.14,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.62,
+    "margin": 0.211
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-1-1",
+  "situation": "updown",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "AS",
+   "BENNY",
+   "9D",
+   "AD",
+   "9S"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.148,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 1.746,
+    "margin": 0.264
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 209,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-1-2",
+  "situation": "updown",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "JS",
+   "JH",
+   "9S",
+   "10H",
+   "9H"
+  ],
+  "upcard": "9C",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.99,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -1.54,
+    "margin": 0.214
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-1-4",
+  "situation": "updown",
+  "dealer": 1,
+  "seat": 1,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "KC",
+   "JC",
+   "QD",
+   "JD",
+   "JS"
+  ],
+  "upcard": "KH",
+  "history": [
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 0,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.07,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.49,
+    "margin": 0.228
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-1-5",
+  "situation": "updown",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "C",
+  "hand": [
+   "AD",
+   "AH",
+   "QC",
+   "9C",
+   "10C"
+  ],
+  "upcard": "AC",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 1.976,
+    "margin": 0.238
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 3.054,
+    "margin": 0
+   }
+  ],
+  "guide": {
+   "type": "goAlone"
+  },
+  "samples": 295,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-1-7",
+  "situation": "updown",
+  "dealer": 3,
+  "seat": 3,
+  "phase": "afterCall",
+  "trump": "S",
+  "hand": [
+   "AH",
+   "JD",
+   "JS",
+   "10D",
+   "KC"
+  ],
+  "upcard": "KS",
+  "history": [
+   {
+    "seat": 0,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.272,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": 0.543,
+    "margin": 0.206
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 276,
+  "level": "beginner"
+ },
+ {
+  "id": "ac-updown-1-8",
+  "situation": "updown",
+  "dealer": 0,
+  "seat": 0,
+  "phase": "afterCall",
+  "trump": "H",
+  "hand": [
+   "10D",
+   "KS",
+   "9C",
+   "JD",
+   "KC"
+  ],
+  "upcard": "10H",
+  "history": [
+   {
+    "seat": 1,
+    "phase": "round1",
+    "action": {
+     "type": "pass"
+    }
+   },
+   {
+    "seat": 2,
+    "phase": "round1",
+    "action": {
+     "type": "orderUp",
+     "alone": true
+    }
+   },
+   {
+    "seat": 3,
+    "phase": "afterCall",
+    "action": {
+     "type": "pass"
+    }
+   }
+  ],
+  "options": [
+   {
+    "action": {
+     "type": "pass"
+    },
+    "mean": 2.17,
+    "margin": 0
+   },
+   {
+    "action": {
+     "type": "goAlone"
+    },
+    "mean": -0.4,
+    "margin": 0.222
+   }
+  ],
+  "guide": {
+   "type": "pass"
+  },
+  "samples": 300,
+  "level": "beginner"
+ }
+]

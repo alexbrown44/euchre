@@ -207,6 +207,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The guide's rules of thumb** for when to do it.
 
    Every rule was checked against EUCHRE_RULES.md, and Alex approved the wording before it went live.
+86. **Starter quiz questions on dropping** (Alex asked for them after the Going alone page). "Would you call?" only asked about calling trumps; nothing asked about the decisions after the call. A new generator measures those spots the same way as the other calling questions: bots bid a random deal until someone has an after-call turn, the hidden cards are redealt 300 ways (keeping only deals that fit the calls so far), and both choices are played out. It covers seven situations: defending alone (against two makers, or a loner), taking over a partner's loner or lone defence, the dealer taking over Up and Down, answering a lone defender, and dropping a partner who called.
+   - **108 questions**, 92 of them at starter level, where the measured answer is clear-cut and matches the guide's rule of thumb.
+   - Hands where going alone wouldn't tempt anyone (one low trump, say) were left out, because the answer would be obvious.
+   - **Every starter round now includes two of them:** one "defend alone?" (the after-call choice that is often a yes) and one of the others (almost always "let your partner play").
+   - They also form a new weak-spots topic, so a player can practise them on their own.
+   - The results agreed with the guide almost everywhere. The few exceptions, such as 3 trumps including the Benny that still did better defending with a partner, went to the seasoned level.
 
 ---
 
@@ -234,7 +240,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 **Done and live**
 - Solo play against Easy, Medium and Hard bots, games of 5 to 21 points, resumable.
-- Learn & improve: Why Euchre?, rules, Going alone, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, now with Benny questions), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
+- Learn & improve: Why Euchre?, rules, Going alone, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
 - The strategy guide with 19 findings, as a document and a PDF.
 - Logo, icons, the Benny card, About & feedback.
 
@@ -266,6 +272,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 119 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 122 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

@@ -2,7 +2,7 @@
 // are counted by topic so the weakest ones can be practised on their own.
 
 import type { Seat } from '../../../engine/src/deal.ts';
-import { roleOf, type BankQuestion } from './bidding.ts';
+import { AFTER_CALL_HEADING, roleOf, type BankQuestion } from './bidding.ts';
 import type { PlayQuestion } from './play.ts';
 import type { RulesQuestion } from './rulesQuiz.ts';
 import type { TopicRecord } from './progress.ts';
@@ -31,6 +31,7 @@ export const TOPICS: TopicInfo[] = [
   T('bid:r2-partner', 'Calling', "Round two, dealer's partner", { guide: "Dealing team, dealer's partner: against colour (avoid next)" }),
   T('bid:r2-dealer', 'Calling', 'Round two, the dealer last to speak', { guide: 'The dealer, last to speak' }),
   T('bid:benny', 'Calling', 'Going alone after a blind Benny call', { guide: 'The Benny turned up: the blind call' }),
+  T('bid:after-call', 'Calling', 'After trumps are made: defending alone, taking over', { guide: AFTER_CALL_HEADING }),
   T('play:opening-lead', 'Card play', 'The opening lead', { guide: "The makers' opening lead" }),
   T('play:later-lead', 'Card play', 'Later leads', { guide: 'Later leads' }),
   T('play:trump-in', 'Card play', 'Out of the suit, an opponent winning: trump in or throw off', { guide: 'Trumping in' }),
@@ -50,6 +51,7 @@ export const topicInfo = (key: string): TopicInfo | undefined => TOPICS.find((t)
 
 export function bidTopic(q: BankQuestion): string {
   if (q.phase === 'bennyAlone') return 'bid:benny';
+  if (q.phase === 'afterCall') return 'bid:after-call';
   const role = roleOf(q.seat as Seat, q.dealer as Seat);
   if (q.phase === 'round1') return { left: 'bid:r1-left', dealersPartner: 'bid:r1-partner', right: 'bid:r1-right', dealer: 'bid:r1-dealer' }[role];
   return role === 'dealer' ? 'bid:r2-dealer' : role === 'dealersPartner' ? 'bid:r2-partner' : 'bid:r2-defending';

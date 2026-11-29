@@ -4,8 +4,9 @@ import { cardLabel, parseCard, sortHand, SUIT_NAME, SUIT_SYMBOL } from '../../..
 import type { Seat } from '../../../engine/src/deal.ts';
 import bank from './data/bidding-bank.json';
 import bennyBank from './data/benny-bank.json';
+import afterCallBank from './data/after-call-bank.json';
 import {
-  actionKey, bestOption, cards, describeHand, grade, guideHeading, guideRule, optionLabel, whyTheyDiffer, pts, ROLE_TEXT, roleOf, saidLabel, seatName,
+  actionKey, afterCallPlayers, afterCallQuestion, bestOption, cards, describeHand, grade, guideHeading, guideRule, optionLabel, whyTheyDiffer, pts, ROLE_TEXT, roleOf, saidLabel, seatName,
   type BankQuestion, type Grade, type Level,
 } from './bidding.ts';
 import { guideAnchor } from './guideDoc.ts';
@@ -15,16 +16,28 @@ import { QuizEnd, QuizFrame } from './QuizFrame.tsx';
 import { CardView } from '../ui/CardView.tsx';
 import { SuitText } from './SuitText.tsx';
 
-/** Calling spots, plus going alone after a blind call on a turned-up Benny (Finding 19). */
-const BANK = [...(bank as unknown as BankQuestion[]), ...(bennyBank as unknown as BankQuestion[])];
+/**
+ * Calling spots, plus going alone after a blind call on a turned-up Benny (Finding 19), plus going
+ * alone after trumps are made: defending alone, taking over (engine/experiments/quiz-after-call.ts).
+ */
+const BANK = [...(bank as unknown as BankQuestion[]), ...(bennyBank as unknown as BankQuestion[]), ...(afterCallBank as unknown as BankQuestion[])];
 const ROUND = 10;
+/** A level round always includes a couple of after-call questions, so going alone isn't missed. */
+const AFTER_CALL_PER_ROUND = 2;
 
 function pickRound(level: Level, topic?: string): BankQuestion[] {
   const pool = BANK.filter((q) => (topic ? bidTopic(q) === topic : q.level === level));
   const seen = getSeen();
   const shuffle = (xs: BankQuestion[]) => xs.map((q) => [Math.random(), q] as const).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
   // Questions you haven't answered yet come first.
-  return [...shuffle(pool.filter((q) => !seen.has(q.id))), ...shuffle(pool.filter((q) => seen.has(q.id)))].slice(0, ROUND);
+  const fresh = (xs: BankQuestion[]) => [...shuffle(xs.filter((q) => !seen.has(q.id))), ...shuffle(xs.filter((q) => seen.has(q.id)))];
+  if (topic) return fresh(pool).slice(0, ROUND);
+  // One "defend alone?" (the after-call choice that's often a yes) and one of the others.
+  const isDefend = (q: BankQuestion) => q.situation === 'defend' || q.situation === 'defend-loner';
+  const ac = pool.filter((q) => q.phase === 'afterCall');
+  const after = [...fresh(ac.filter(isDefend)).slice(0, 1), ...fresh(ac.filter((q) => !isDefend(q))).slice(0, AFTER_CALL_PER_ROUND - 1)];
+  const rest = fresh(pool.filter((q) => q.phase !== 'afterCall')).slice(0, ROUND - after.length);
+  return shuffle([...rest, ...after]);
 }
 
 const VERDICT: Record<Grade, string> = {
@@ -96,8 +109,12 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
   const up = cards([q.upcard])[0]!;
   const role = roleOf(q.seat, q.dealer);
   const dealerName = seatName(q, q.dealer);
-  const round1 = q.history.slice(0, q.phase === 'round2' ? 4 : q.history.length);
-  const round2 = q.phase === 'round2' ? q.history.slice(4) : [];
+  const afterCall = q.phase === 'afterCall';
+  // After-call questions record each call's round; the older banks are all one round.
+  const inRound2 = q.phase === 'round2' || (afterCall && q.history.some((h) => h.phase === 'round2'));
+  const round1 = afterCall ? q.history.filter((h) => h.phase === 'round1') : q.history.slice(0, q.phase === 'round2' ? 4 : q.history.length);
+  const round2 = afterCall ? q.history.filter((h) => h.phase === 'round2') : q.phase === 'round2' ? q.history.slice(4) : [];
+  const sinceCall = afterCall ? q.history.filter((h) => h.phase === 'afterCall') : [];
   const best = bestOption(q);
   const sorted = [...q.options].sort((a, b) => b.mean - a.mean);
   const g = chosen ? grade(q, chosen) : null;
@@ -110,7 +127,12 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
   const calls = (hs: { seat: Seat; action: BankQuestion['guide'] }[]) =>
     hs.length === 0 ? <span className="hint">Nobody has spoken yet.</span> : hs.map((h, i) => (
       <span key={i} className="quiz-call">
-        <strong>{seatName(q, h.seat)}:</strong> {saidLabel(h.action)}
+        <strong>{seatName(q, h.seat)}:</strong>{' '}
+        {h.action.type === 'orderUp' && roleOf(h.seat, q.dealer) === 'dealersPartner'
+          ? 'Up and Down'
+          : h.action.type === 'goAlone' && afterCall
+          ? (h.seat - afterCallPlayers(q).maker + 4) % 2 ? 'Defends alone ("Drop")' : 'Takes over, alone ("Drop")'
+          : saidLabel(h.action)}
       </span>
     ));
 
@@ -123,8 +145,8 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
         </p>
         <div className="bid-table">
           <div className="bid-upcard">
-            <CardView card={up} size="table" dimmed={q.phase === 'round2'} />
-            <span>{q.phase === 'round2' ? 'turned down' : 'turned up'}</span>
+            <CardView card={up} size="table" dimmed={inRound2} />
+            <span>{inRound2 ? 'turned down' : 'turned up'}</span>
           </div>
           <div className="bid-calls">
             {benny && q.trump ? (
@@ -139,6 +161,33 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
                 <p className="bid-round">
                   You picked up your hand and the Benny{q.discard && <>, and discarded the <SuitText text={cardLabel(parseCard(q.discard))} /> face down</>}.
                 </p>
+              </>
+            ) : afterCall ? (
+              <>
+                {inRound2 ? (
+                  <>
+                    <p className="bid-round">Round one: everyone passed. Round two:</p>
+                    <div className="quiz-calls">{calls(round2)}</div>
+                  </>
+                ) : (
+                  <>
+                    <p className="bid-round">Round one:</p>
+                    <div className="quiz-calls">{calls(round1)}</div>
+                  </>
+                )}
+                <p className="bid-round">
+                  Trumps:{' '}
+                  <strong>
+                    <SuitText text={`${SUIT_NAME[q.trump!]} ${SUIT_SYMBOL[q.trump!]}`} />
+                  </strong>
+                  . Anyone who hasn't spoken yet may still go alone.
+                </p>
+                {sinceCall.length > 0 && (
+                  <>
+                    <p className="bid-round">Since then:</p>
+                    <div className="quiz-calls">{calls(sinceCall)}</div>
+                  </>
+                )}
               </>
             ) : q.phase === 'round2' ? (
               <>
@@ -157,6 +206,8 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
         <p className="quiz-question">
           {benny
             ? 'Now you can see your cards. Go alone, or keep your partner?'
+            : afterCall
+            ? <SuitText text={afterCallQuestion(q)} />
             : q.phase === 'round1'
             ? role === 'dealer'
               ? 'Everyone has passed to you. Pick it up, or pass?'
@@ -256,7 +307,7 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
           <div className="quiz-feedback-actions">
             {anchor && (
               <button type="button" className="btn btn-small" onClick={() => onGuide(anchor)}>
-                Guide: {heading.replace(/ \(.*\)$/, '')}
+                Guide: {heading.replace(/ \(.*\)$/, '').replace(/^\d+\. /, '')}
               </button>
             )}
             <button type="button" className="btn btn-primary" onClick={onNext}>
