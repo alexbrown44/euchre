@@ -258,7 +258,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - the dealer's own cards land on the table beside the deck, then the dealer picks them up;
    - the rest of the deck moves to the middle and the top card turns over as the upcard.
    The first deal you see takes about 6 seconds; later hands about 4, since by then the moving button is enough. Fast and Slow adjust it, a tap on the table skips it, and it's left out for anyone whose phone is set to reduce motion.
-95. **"Picked it up", not "Pick it up".** Alex noticed that when the dealer took the upcard, their speech bubble said "Pick it up", as if they were telling themselves to. The others' calls read naturally ("Order it up" is said to the dealer), so only the dealer's changed: the bubble and the list of calls now say "Picked it up" (or "Picked it up, alone!"). The dealer's button still says "Pick it up", since that's an action you choose.
+95. **"Picked it up", not "Pick it up".** Alex noticed that when the dealer took the upcard, their speech bubble said "Pick it up", as if they were telling themselves to. The others' calls read naturally ("Order it up" is said to the dealer), so only the dealer's changed: the bubble and the list of calls now say "Picked it up" (or "Picked it up, alone!"). The dealer's button still says "Pick it up", since that's an action you choose. Alex then asked for the hand review to match: when you were the dealer and took the upcard, the review now lists your move as "Picked it up" (the table of choices beneath it keeps "Pick it up", as one of the options you had).
 
 ---
 
@@ -316,6 +316,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 133 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 134 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

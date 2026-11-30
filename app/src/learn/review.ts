@@ -263,7 +263,7 @@ export function checkTurn(t: Turn, seat: Seat, seed: number): Decision {
     keys = options.map(actionKey);
     labels = options.map((a) => bidLabel(a, b, seat));
     yourKey = actionKey(t.yourBid!);
-    did = bidLabel(t.yourBid!, b, seat).replace(/^Pass$/, 'Passed').replace(/^Keep your partner$/, 'Kept your partner');
+    did = bidLabel(t.yourBid!, b, seat).replace(/^Pass$/, 'Passed').replace(/^Keep your partner$/, 'Kept your partner').replace(/^Pick it up/, 'Picked it up');
     options.forEach(() => per.push([]));
     for (let i = 0; i < SAMPLES * 40 && n < SAMPLES; i++) {
       const w = bidWorld(b, seat, rng, score, target);
