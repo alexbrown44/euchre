@@ -173,7 +173,7 @@ export function sayBid(b: BiddingState, seat: Seat, a: BidAction): string {
       return b.phase === 'afterCall' ? 'No' : 'Pass';
     case 'orderUp':
       if (seat === partnerOf(dealer)) return 'Up and Down!';
-      if (seat === dealer) return a.alone ? 'Pick it up, alone!' : 'Pick it up';
+      if (seat === dealer) return a.alone ? 'Picked it up, alone!' : 'Picked it up';
       return a.alone ? 'Order it up, alone!' : 'Order it up';
     case 'name':
       if (b.phase === 'bennyCall') return `Benny turned up! Blind shout: ${SUIT_NAME[a.suit]} ${SUIT_SYMBOL[a.suit]}${a.alone ? ', alone!' : ''}`;
