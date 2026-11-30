@@ -12,9 +12,9 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | | |
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
-| **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; latest change 28 Nov 2026 |
-| **Commits** | 108, on 12 different days |
-| **Code** | About 11,500 lines: game engine 1,900, experiments 3,850, app 4,450, tests 1,330 |
+| **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov 2026 |
+| **Commits** | 135, on 14 different days |
+| **Code** | About 13,100 lines: game engine 1,940, experiments 4,220, app 5,930, tests 1,040 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 91 engine tests and 23 app tests, all passing |
 | **Experiments** | 19 strategy findings from 25 experiment scripts; millions of simulated hands |
@@ -259,6 +259,11 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - the rest of the deck moves to the middle and the top card turns over as the upcard.
    The first deal you see takes about 6 seconds; later hands about 4, since by then the moving button is enough. Fast and Slow adjust it, a tap on the table skips it, and it's left out for anyone whose phone is set to reduce motion.
 95. **"Picked it up", not "Pick it up".** Alex noticed that when the dealer took the upcard, their speech bubble said "Pick it up", as if they were telling themselves to. The others' calls read naturally ("Order it up" is said to the dealer), so only the dealer's changed: the bubble and the list of calls now say "Picked it up" (or "Picked it up, alone!"). The dealer's button still says "Pick it up", since that's an action you choose. Alex then asked for the hand review to match: when you were the dealer and took the upcard, the review now lists your move as "Picked it up" (the table of choices beneath it keeps "Pick it up", as one of the options you had).
+96. **A slide deck of the whole build** (30 Nov). Alex asked to lock in the process so far before starting on the book. Claude turned this log into a 17-slide deck, made with the Slides artifact type on claude.ai and styled in the app's own colours (felt green, gold and cream):
+   - **The story in four parts:** why and how (the problem, the rules-first plan); the foundations (rules, engine and bots, the 19 findings, the strategy guide); the app (going live, the rule gaps play turned up, Learn & improve, the two reviews, the logo, name and address, the small touches); and reflections (how we worked, the numbers, the lessons, what's next, including the book).
+   - **Real screenshots:** the front page, a game during the calling, the deal on its way round, Learn & improve and a card-play puzzle, taken from the live site at phone size with a headless browser.
+   - **Speaker notes** on every slide.
+   - **Up-to-date numbers:** a commit count of 134 when it was made, about 13,100 lines of code, 114 tests, 274 calling questions and 215 card-play puzzles. The "At a glance" table above was refreshed to match.
 
 ---
 
@@ -316,6 +321,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 134 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 135 commits, 13,100 lines, 114 tests, 19 findings, 19 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
