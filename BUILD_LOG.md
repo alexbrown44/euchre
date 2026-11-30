@@ -263,7 +263,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The story in four parts:** why and how (the problem, the rules-first plan); the foundations (rules, engine and bots, the 19 findings, the strategy guide); the app (going live, the rule gaps play turned up, Learn & improve, the two reviews, the logo, name and address, the small touches); and reflections (how we worked, the numbers, the lessons, what's next, including the book).
    - **Real screenshots:** the front page, a game during the calling, the deal on its way round, Learn & improve and a card-play puzzle, taken from the live site at phone size with a headless browser.
    - **Speaker notes** on every slide.
-   - **Up-to-date numbers:** a commit count of 134 when it was made, about 13,100 lines of code, 114 tests, 274 calling questions and 215 card-play puzzles. The "At a glance" table above was refreshed to match.
+   - **Up-to-date numbers:** a commit count of 134 when it was made, about 13,100 lines of code, 114 tests, 274 calling questions, 215 card-play puzzles, and roughly 25 million simulated hands (about 9 million deals in the strategy experiments plus some 2 million whole games testing bot rules, not counting the Monte Carlo bot's look-ahead). The "At a glance" table above was refreshed to match.
 
 ---
 
