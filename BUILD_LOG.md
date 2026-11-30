@@ -252,6 +252,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The lesson:** a domain change can look fine in the registrar's settings and still be broken, so test the real addresses after each change, from outside your own network (your own computer can remember a broken answer for a while).
 92. **The card-play puzzles show the deal.** Alex pointed out that the puzzles only said who dealt in a line of text, which made it hard to get your bearings. Each puzzle now opens with the same green panel as the calling quiz: the turned-up card (and whether it was picked up or turned down), where you sit ("You are on the dealer's right"), and every call in order, round by round, including anyone who went alone or defended alone after the call.
 93. **The game shows the deal.** Alex's point was really about the game against the bots: each hand began with the cards already in everyone's hands, so it was easy to miss who had dealt. Now each hand opens with the deal: starting on the dealer's left, packets of cards fly from the dealer to each player in turn, 3 then 2 the first time round and 2 then 3 the second, as dealt at the table. The table says "East deals", and only then is the upcard turned over and the calling begins. It takes about two seconds at normal speed (quicker on Fast, slower on Slow); a tap on the table skips it, and it's left out for anyone whose phone is set to reduce motion. The page's canonical and link-preview addresses changed to the new domain, so links shared in WhatsApp or Facebook show propereuchre.com.
+94. **A softer deal, after Alex's feedback.** Alex found the first version too fast and abrupt, and suggested showing the dealer first, then dealing at a gentler pace. Claude made three playable mock-ups in the chat (spotlight then deal; a dealer button that passes; card by card) and Alex picked the dealer button. Alex then spotted that the cards seemed to come out of the dealer's own hand, and suggested the fix: the dealer's own cards wait on the table and are picked up at the end, and the upcard is turned in the middle. The deal now goes the way it's done at a real table:
+   - a white "D" button slides from last hand's dealer to this hand's (the deal passes left), and the table says who deals;
+   - the deck is set down on the table in front of the dealer, and every card comes off it, in packets of 3 then 2, starting on the dealer's left;
+   - the dealer's own cards land on the table beside the deck, then the dealer picks them up;
+   - the rest of the deck moves to the middle and the top card turns over as the upcard.
+   The first deal you see takes about 6 seconds; later hands about 4, since by then the moving button is enough. Fast and Slow adjust it, a tap on the table skips it, and it's left out for anyone whose phone is set to reduce motion.
 
 ---
 
@@ -309,6 +315,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 131 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 132 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

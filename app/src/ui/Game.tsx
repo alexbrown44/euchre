@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cardId, cardLabel, sameCard, SUIT_NAME, SUIT_SYMBOL, SUITS, type Card, type Suit } from '../../../engine/src/cards.ts';
 import { leftOf, type Seat } from '../../../engine/src/deal.ts';
 import type { BidAction } from '../../../engine/src/bidding.ts';
@@ -60,12 +60,9 @@ const POS = ['bottom', 'left', 'top', 'right'] as const;
  */
 const PACKETS = [3, 2, 3, 2, 2, 3, 2, 3];
 const packetSeat = (dealer: Seat, i: number) => ((leftOf(dealer) + i) % 4) as Seat;
-/** How many cards each seat has after `n` packets. */
-function dealtCounts(dealer: Seat, n: number): number[] {
-  const out = [0, 0, 0, 0];
-  for (let i = 0; i < n; i++) out[packetSeat(dealer, i)]! += PACKETS[i]!;
-  return out;
-}
+/** The deal is a little slower on Slow and quicker on Fast. */
+const SPEED_FACTOR = { slow: 1.25, normal: 1, fast: 0.65 } as const;
+interface Pt { x: number; y: number }
 
 export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, leaveLabel, coach, onGo, panels }: Props) {
   const [s, setS] = useState<TableState>(initial);
@@ -125,39 +122,127 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
 
   useEffect(() => onSave(s), [s, onSave]);
 
-  // The deal: at the start of each hand, packets of cards fly from the dealer to each player in
-  // turn, then the upcard is turned. Nobody calls until it's done. Tap the table to skip it.
+  // The deal, at the start of each hand. The D button slides from last hand's dealer to this
+  // hand's; the deck is set down on the table in front of the dealer; packets of cards go from the
+  // deck to each player in turn, the dealer's own landing on the table beside the deck; the dealer
+  // picks theirs up; and the rest of the deck moves to the middle, where the top card is turned up.
+  // The first deal you see plays in full; later ones are quicker. Nobody calls until it's done.
+  // Tap the table to skip it. Left out when the device asks for reduced motion.
   const [dealtHand, setDealtHand] = useState(-1);
-  const [packets, setPackets] = useState(0);
-  const [fly, setFly] = useState<{ key: number; x: number; y: number; dx: number; dy: number } | null>(null);
+  const [counts, setCounts] = useState<number[] | null>(null);
+  const shownADeal = useRef(false);
   const feltRef = useRef<HTMLDivElement>(null);
   const reduceMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const dealing = !reduceMotion && s.stage === 'bidding' && s.bidding.history.length === 0 && dealtHand !== s.handNumber;
-  const step = Math.round(pace.bot / 6);
   const skipDeal = () => {
     setDealtHand(s.handNumber);
-    setPackets(0);
-    setFly(null);
+    setCounts(null);
   };
   useEffect(() => {
     if (!dealing) return;
-    if (packets >= PACKETS.length) {
-      const t = setTimeout(skipDeal, step * 2);
-      return () => clearTimeout(t);
-    }
-    // Fly a packet from the dealer to the next player.
-    const centre = (el: Element | null | undefined) => {
-      const r = el?.getBoundingClientRect();
-      return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+    const full = !shownADeal.current;
+    shownADeal.current = true;
+    const k = (full ? 1 : 0.6) * SPEED_FACTOR[settings.speed];
+    const ms = (n: number) => Math.round(n * k);
+    const layer = document.createElement('div');
+    layer.className = 'deal-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+    let live = true;
+    const timers: number[] = [];
+    const wait = (n: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, n)));
+    const make = (cls: string, at: Pt) => {
+      const e = document.createElement('div');
+      e.className = cls;
+      e.style.left = `${at.x}px`;
+      e.style.top = `${at.y}px`;
+      layer.appendChild(e);
+      return e;
     };
-    const spot = (seat: Seat) => (seat === ME ? centre(handRef.current) : centre(feltRef.current?.querySelector(`.seat-${POS[seat]} .seat-name`)));
-    const from = spot(s.dealer), to = spot(packetSeat(s.dealer, packets));
-    if (from && to) setFly({ key: packets, x: from.x, y: from.y, dx: to.x - from.x, dy: to.y - from.y });
-    const t = setTimeout(() => setPackets((n) => n + 1), step);
-    return () => clearTimeout(t);
+    const move = (e: HTMLElement, from: Pt, to: Pt, n: number, extra: [Keyframe, Keyframe] = [{}, {}]) =>
+      e.animate(
+        [
+          { transform: 'translate(-50%, -50%) translate(0, 0)', ...extra[0] },
+          { transform: `translate(-50%, -50%) translate(${to.x - from.x}px, ${to.y - from.y}px)`, ...extra[1] },
+        ],
+        { duration: n, easing: 'cubic-bezier(.25,.8,.35,1)', fill: 'forwards' },
+      ).finished.catch(() => undefined);
+    const fade = (e: HTMLElement, n: number, show: boolean) =>
+      e.animate([{ opacity: show ? 0 : 1 }, { opacity: show ? 1 : 0 }], { duration: n, fill: 'forwards' }).finished.catch(() => undefined);
+
+    const centreOf = (e: Element | null | undefined): Pt => {
+      const r = e?.getBoundingClientRect();
+      return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    };
+    const felt = feltRef.current;
+    const seatAt = (seat: Seat): Pt => (seat === ME ? centreOf(handRef.current) : centreOf(felt?.querySelector(`.seat-${POS[seat]}`)));
+    const lerp = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    const D = s.dealer;
+    const previous = ((D + 3) % 4) as Seat; // the deal passes left, so last hand's dealer sat on the right
+    const mid = centreOf(felt?.querySelector('.centre'));
+    const dealerAt = seatAt(D);
+    const deckAt = lerp(dealerAt, mid, D === ME ? 0.55 : 0.42);
+    const len = Math.hypot(mid.x - dealerAt.x, mid.y - dealerAt.y) || 1;
+    const ownAt = { x: deckAt.x - ((mid.y - dealerAt.y) / len) * 44, y: deckAt.y + ((mid.x - dealerAt.x) / len) * 44 };
+    const buttonAt = (seat: Seat): Pt => {
+      const p = lerp(seatAt(seat), mid, 0.25);
+      return { x: p.x, y: p.y - 26 };
+    };
+
+    setCounts([0, 0, 0, 0]);
+    void (async () => {
+      // The dealer button: slides from last hand's dealer (on the first hand it just appears).
+      const button = make('deal-button', buttonAt(s.handNumber > 1 ? previous : D));
+      button.textContent = 'D';
+      await fade(button, ms(350), true);
+      if (s.handNumber > 1) await move(button, buttonAt(previous), buttonAt(D), ms(900), [{ opacity: 1 }, { opacity: 1 }]);
+      if (!live) return;
+      // The deck, set down in front of the dealer, and who's dealing.
+      const deck = make('card card-table card-back deal-deck', deckAt);
+      const tag = make('deal-tag', { x: mid.x, y: mid.y + 54 });
+      tag.textContent = D === ME ? 'You deal' : `${seatName(v, D)} deals`;
+      const own = make('deal-own', ownAt);
+      void fade(tag, ms(400), true);
+      await fade(deck, ms(400), true);
+      await wait(ms(700));
+      // Packets of 3 then 2, then 2 then 3, starting on the dealer's left.
+      for (let i = 0; i < PACKETS.length && live; i++) {
+        const seat = packetSeat(D, i);
+        const to = seat === D ? ownAt : seatAt(seat);
+        for (let c = 0; c < PACKETS[i]!; c++) {
+          timers.push(window.setTimeout(() => {
+            if (!live) return;
+            const card = make('card card-small card-back deal-card', deckAt);
+            void move(card, deckAt, to, ms(520), [{ rotate: '-5deg' }, { rotate: '3deg' }]).then(() => {
+              card.remove();
+              if (!live) return;
+              if (seat === D) own.appendChild(Object.assign(document.createElement('div'), { className: 'card card-small card-back' }));
+              else setCounts((n) => n && n.map((x, j) => (j === seat ? x + 1 : x)));
+            });
+          }, ms(90) * c));
+        }
+        await wait(ms(560));
+      }
+      await wait(ms(620));
+      if (!live) return;
+      // The dealer picks up their cards; the rest of the deck goes to the middle.
+      await move(own, ownAt, dealerAt, ms(550), [{ opacity: 1 }, { opacity: 0.3 }]);
+      if (!live) return;
+      own.remove();
+      setCounts((n) => n && n.map((x, j) => (j === D ? 5 : x)));
+      void fade(tag, ms(300), false);
+      await move(deck, deckAt, mid, ms(600), [{ opacity: 1 }, { opacity: 1 }]);
+      void fade(button, ms(250), false);
+      await wait(ms(150));
+      if (live) skipDeal();
+    })();
+    return () => {
+      live = false;
+      timers.forEach(clearTimeout);
+      layer.remove();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dealing, packets, s.handNumber]);
-  const counts = dealing ? dealtCounts(s.dealer, packets) : null;
+  }, [dealing, s.handNumber]);
 
   // When your hand changes order (it's re-sorted once trumps are made), slide each card from
   // where it was to its new place, so you can see where everything went.
@@ -224,16 +309,6 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
           onTap={() => (dealing ? skipDeal() : s.stage === 'trickEnd' && setS(clearTrick(s)))}
         />
       </div>
-      {dealing && fly && (
-        <div
-          key={fly.key}
-          className="deal-fly"
-          aria-hidden="true"
-          style={{ left: fly.x, top: fly.y, '--dx': `${fly.dx}px`, '--dy': `${fly.dy}px`, animationDuration: `${step}ms` } as CSSProperties}
-        >
-          <CardView faceDown size="small" />
-        </div>
-      )}
 
       <div className={`me-row ${v.dealer === ME ? 'seat-dealer' : ''}`}>
         <SeatBadges v={v} seat={ME} />
@@ -402,12 +477,6 @@ function Centre({ v, dealing, onTap }: { v: TableView; dealing: boolean; onTap: 
         </div>
       ) : (
         <div className="kitty">
-          {dealing && (
-            <div className="turned-down">
-              <CardView faceDown size="table" />
-              <span>{v.dealer === ME ? 'You deal' : `${seatName(v, v.dealer)} deals`}</span>
-            </div>
-          )}
           {!dealing && v.upcardState === 'up' && <div className="upcard-turn"><CardView card={v.upcard} size="table" /></div>}
           {v.upcardState === 'turnedDown' && (
             <div className="turned-down">
