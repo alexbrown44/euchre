@@ -274,6 +274,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Other ways to play becomes a wider survey:** two- and three-handed games, bid Euchre and other named variants, Euchre's cousins and a comparison table, each checked against reliable sources. The book grows to about 65,000 words.
    - **Subtitle:** *Proper Euchre: The Cornish pub game, played well*.
    - **The cover** will be built around the chough-and-Benny logo. Alex will research the league's own history and write the dedication. Photos of a league night are dropped.
+99. **The sample chapter: Chapter 4, The rules** (30 Nov). Before writing the whole book, Claude made one chapter as finished paperback pages, to settle the look:
+   - **14 pages at 6 x 9 inches**, black and white: a book typeface for the text (EB Garamond), a clean one for headings, tables and diagram labels (Nunito Sans), running heads and page numbers on alternating sides, and a wider inside margin, as Amazon asks.
+   - **Eight diagrams**, drawn by code that uses the game engine itself, so the card rankings and who wins the trick can't be wrong: the pack, the trump ladder, the plain suits, the two Bowers, the deal, a flowchart of how trumps are made, the four ways to drop your partner, and a worked trick. Red suits are drawn in outline and black ones solid, so they read without colour.
+   - **How it's built:** chapters are written as plain text files with a few markers (headings, boxes, `{{diagram ...}}`); a short script turns them into a web page, then Microsoft Edge prints that to a PDF. No outside code libraries, the same as the app.
+   - **Checked page by page:** Claude viewed every page and fixed what it found (a crowded flowchart, a clipped note, four drop diagrams that took a page each and became one 2 x 2 grid, a quotation mark curled the wrong way). Every rule in the chapter was checked against the house rules.
+   - **A private home.** Amazon's KDP Select (Kindle Unlimited) wants the ebook to be available only on Amazon, so the book's text doesn't go in this public repository. It lives in its own private repository, in the book/ folder, which this one ignores. The outline stays public here.
 
 ---
 
@@ -331,6 +337,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 138 commits, 13,100 lines, 114 tests, 19 findings, 19 days
+13. **By the numbers:** 139 commits, 13,100 lines, 114 tests, 19 findings, 19 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
