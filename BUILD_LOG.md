@@ -240,7 +240,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The hand review's card checks now use deals that fit the calls.** Before, it dealt the hidden cards at random, so the player who ordered up was no more likely than anyone else to hold trumps. Now it only uses deals where everyone would have called as they did, as the quizzes and puzzles already do. 98% of checks find enough such deals; the rest fall back to the old way.
    - **Still quick:** about 0.16 seconds a card on a laptop, the slowest 0.6 seconds, a little faster than before thanks to a small speed-up in how hidden cards are dealt.
 91. **Its own address: propereuchre.com (30 Nov).** Alex registered propereuchre.com and propereuchre.co.uk at Porkbun, with Claude talking through each screen. Two DNS records point the .com at Render (an A record for the bare domain, a CNAME for www), and Render issued the https certificate itself. www and plain http redirect to https://propereuchre.com, and propereuchre.co.uk (with or without www, http or https) forwards to it.
-92. **The card-play puzzles show the deal.** Alex pointed out that the puzzles only said who dealt in a line of text, which made it hard to get your bearings. Each puzzle now opens with the same green panel as the calling quiz: the turned-up card (and whether it was picked up or turned down), where you sit ("You are on the dealer's right"), and every call in order, round by round, including anyone who went alone or defended alone after the call. The page's canonical and link-preview addresses changed to the new domain, so links shared in WhatsApp or Facebook show propereuchre.com.
+92. **The card-play puzzles show the deal.** Alex pointed out that the puzzles only said who dealt in a line of text, which made it hard to get your bearings. Each puzzle now opens with the same green panel as the calling quiz: the turned-up card (and whether it was picked up or turned down), where you sit ("You are on the dealer's right"), and every call in order, round by round, including anyone who went alone or defended alone after the call.
+93. **The game shows the deal.** Alex's point was really about the game against the bots: each hand began with the cards already in everyone's hands, so it was easy to miss who had dealt. Now each hand opens with the deal: starting on the dealer's left, packets of cards fly from the dealer to each player in turn, 3 then 2 the first time round and 2 then 3 the second, as dealt at the table. The table says "East deals", and only then is the upcard turned over and the calling begins. It takes about two seconds at normal speed (quicker on Fast, slower on Slow); a tap on the table skips it, and it's left out for anyone whose phone is set to reduce motion. The page's canonical and link-preview addresses changed to the new domain, so links shared in WhatsApp or Facebook show propereuchre.com.
 
 ---
 
@@ -298,6 +299,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 129 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 130 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
