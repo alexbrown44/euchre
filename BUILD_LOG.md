@@ -239,7 +239,17 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - Opening leads are often too close to call (the cards score within a few hundredths of a point), which is why there are fewer of those.
    - **The hand review's card checks now use deals that fit the calls.** Before, it dealt the hidden cards at random, so the player who ordered up was no more likely than anyone else to hold trumps. Now it only uses deals where everyone would have called as they did, as the quizzes and puzzles already do. 98% of checks find enough such deals; the rest fall back to the old way.
    - **Still quick:** about 0.16 seconds a card on a laptop, the slowest 0.6 seconds, a little faster than before thanks to a small speed-up in how hidden cards are dealt.
-91. **Its own address: propereuchre.com (30 Nov).** Alex registered propereuchre.com and propereuchre.co.uk at Porkbun, with Claude talking through each screen. Two DNS records point the .com at Render (an A record for the bare domain, a CNAME for www), and Render issued the https certificate itself. www and plain http redirect to https://propereuchre.com, and propereuchre.co.uk (with or without www, http or https) forwards to it.
+91. **Its own address: propereuchre.com (30 Nov).** Registering a domain is Alex's job, so Claude talked through each screen from Alex's screenshots.
+   - **Buying:** propereuchre.com and propereuchre.co.uk at Porkbun, with WHOIS privacy and auto-renew on and the extras left unticked.
+   - **Pointing the .com at the site:** Render's Custom Domains page asked for two DNS records: an A record for the bare domain (216.24.57.1) and a CNAME for www (euchre-00mw.onrender.com). At Porkbun, Alex deleted the "parking" records a new domain comes with and added Render's two. Claude checked the records list before Alex clicked Verify; Porkbun's own email-forwarding and certificate records were left alone. Render verified it within minutes and issued the https certificate itself.
+   - **Checked from outside:** https://propereuchre.com serves the site; www and plain http redirect to it.
+   - **Link previews:** the page's canonical and link-preview (og:url, og:image) addresses changed to propereuchre.com, so links shared in WhatsApp or Facebook show the new name. The old euchre-00mw.onrender.com address still works.
+   - **Forwarding the .co.uk took four goes**, each one caught by Claude checking the redirect from outside Alex's network:
+     1. The first forward worked, but was "temporary" (302) and dropped the path, so propereuchre.co.uk/learn landed on the home page.
+     2. Editing it to fix that removed the DNS records Porkbun's forwarding relies on, and the .co.uk stopped working altogether.
+     3. Re-adding the forward brought it back, now permanent (301) and keeping the path, but the destination was mistyped (propereu**r**chre.com), a domain that doesn't exist.
+     4. With the spelling fixed, every version of the .co.uk (with or without www, http or https) ends up on https://propereuchre.com.
+   - **The lesson:** a domain change can look fine in the registrar's settings and still be broken, so test the real addresses after each change, from outside your own network (your own computer can remember a broken answer for a while).
 92. **The card-play puzzles show the deal.** Alex pointed out that the puzzles only said who dealt in a line of text, which made it hard to get your bearings. Each puzzle now opens with the same green panel as the calling quiz: the turned-up card (and whether it was picked up or turned down), where you sit ("You are on the dealer's right"), and every call in order, round by round, including anyone who went alone or defended alone after the call.
 93. **The game shows the deal.** Alex's point was really about the game against the bots: each hand began with the cards already in everyone's hands, so it was easy to miss who had dealt. Now each hand opens with the deal: starting on the dealer's left, packets of cards fly from the dealer to each player in turn, 3 then 2 the first time round and 2 then 3 the second, as dealt at the table. The table says "East deals", and only then is the upcard turned over and the calling begins. It takes about two seconds at normal speed (quicker on Fast, slower on Slow); a tap on the table skips it, and it's left out for anyone whose phone is set to reduce motion. The page's canonical and link-preview addresses changed to the new domain, so links shared in WhatsApp or Facebook show propereuchre.com.
 
@@ -265,9 +275,9 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (28 Nov 2026)
+## Where we are now (30 Nov 2026)
 
-**Done and live**
+**Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Easy, Medium and Hard bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, Going alone, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
 - The strategy guide with 19 findings, as a document and a PDF.
@@ -297,8 +307,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 8. **The app goes live:** solo play, deployed in a day; a day of fixes from real play
 9. **Real use finds real gaps:** two rule fixes, two new findings
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
-11. **Brand:** the chough on the Joker, and the name Proper Euchre
+11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 130 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 131 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
