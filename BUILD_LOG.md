@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov 2026 |
-| **Commits** | 137, on 14 different days |
+| **Commits** | 138, on 14 different days |
 | **Code** | About 13,100 lines: game engine 1,940, experiments 4,220, app 5,930, tests 1,040 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 91 engine tests and 23 app tests, all passing |
@@ -269,6 +269,11 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Back matter:** a jargon buster, a quick-reference page to photocopy, a score sheet, sources, and an index.
    - **About 60,000 words**, with 80 to 100 card diagrams drawn from the game engine and designed to work in black and white and on a Kindle.
    - **Questions for Alex,** starting with the league's rulings on misplays (reneges, misdeals, playing out of turn), which the rules document doesn't cover yet.
+98. **Alex's answers on the outline** (draft 2 of BOOK_OUTLINE.md):
+   - **No formal penalties for mistakes:** players spot them and put them right, and a misdeal is redealt. The etiquette chapter says so, and mentions the stricter penalties other groups play.
+   - **Other ways to play becomes a wider survey:** two- and three-handed games, bid Euchre and other named variants, Euchre's cousins and a comparison table, each checked against reliable sources. The book grows to about 65,000 words.
+   - **Subtitle:** *Proper Euchre: The Cornish pub game, played well*.
+   - **The cover** will be built around the chough-and-Benny logo. Alex will research the league's own history and write the dedication. Photos of a league night are dropped.
 
 ---
 
@@ -326,6 +331,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 137 commits, 13,100 lines, 114 tests, 19 findings, 19 days
+13. **By the numbers:** 138 commits, 13,100 lines, 114 tests, 19 findings, 19 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

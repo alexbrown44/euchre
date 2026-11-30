@@ -1,6 +1,6 @@
 # Proper Euchre: the book (draft outline)
 
-*By Alex Brown. Draft 1, 30 Nov 2026, for Alex's review.*
+*By Alex Brown. Draft 2, 30 Nov 2026: Alex's answers to the first draft's questions folded in.*
 
 A paperback (print on demand) and a Kindle ebook, sold on Amazon only. The book teaches the game as the Cornish pub leagues play it, the Benny included. Its strategy comes from millions of simulated hands, not from opinion.
 
@@ -10,15 +10,15 @@ A paperback (print on demand) and a Kindle ebook, sold on Amazon only. The book 
 
 Strategy chapters open with the **essentials** every player needs, then go **further** for seasoned players. A small marker in the margin shows which is which, so a beginner can skip the deeper sections on a first read.
 
-**Rough size:** about 60,000 words. At 6×9 inches, with the diagrams and puzzles, that's roughly 250 to 280 pages. The chapter estimates below can be trimmed if it should be shorter.
+**Rough size:** about 65,000 words. At 6×9 inches, with the diagrams and puzzles, that's roughly 260 to 290 pages. The chapter estimates below can be trimmed if it should be shorter.
 
 ---
 
 ## Front matter
 
-- **Title page:** *Proper Euchre*, by Alex Brown. A possible subtitle: *The Cornish pub game, played well* (to decide).
+- **Title page:** *Proper Euchre: The Cornish pub game, played well*, by Alex Brown.
 - **Copyright page:** with the ISBN, and a one-line note on how the book was made.
-- **Dedication:** perhaps to the Lizard Peninsula league (Alex to decide).
+- **Dedication:** Alex to write.
 - **Contents.**
 - **How to use this book** (1 page):
   - the two ways through it, for new players and for league players;
@@ -34,9 +34,9 @@ Strategy chapters open with the **essentials** every player needs, then go **fur
 - **A quick game with a lot in it:** five cards each, a partner across the table, and a hand over in minutes. Easy to learn, hard to master.
 - **The four reasons to learn it** (from the app's Why Euchre? page, expanded).
 - **For Whist players:** what carries over and what's new. Euchre and Whist are cousins, not parent and child. Includes a comparison table.
-- **The pub league:** a league night, the people, the noise of the table. Alex's own voice.
+- **The pub league:** a league night, the people, the noise of the table, in Alex's own voice.
 - **What makes this book different:** most Euchre books are American. This one plays the Cornish rules, and every strategy claim was tested on the same hands, played out every way.
-- *Illustrations:* a photo of a league night (Alex's), a Whist-and-Euchre comparison table.
+- *Illustrations:* a Whist-and-Euchre comparison table, and a drawn scene of a pub table.
 
 ### 2. A short history (about 3,500 words)
 - **The Trump family of games**, and where Euchre and Whist split.
@@ -46,8 +46,8 @@ Strategy chapters open with the **essentials** every player needs, then go **fur
 - **South West England:** Cornwall and Devon. Why the Joker is the "Benny" here.
 - **The miners' story:** Cornish miners carrying the game back and forth to North America. Told as a story that is *said*, clearly marked where it isn't proven.
 - **What nobody knows:** exactly how and when Euchre reached Cornwall. The book says so plainly.
-- **Euchre in the pubs today:** the leagues, and how long the Lizard Peninsula league has run.
-- *Research needed:* every fact sourced (Parlett's histories, newspaper archives, local history societies, league records), plus interviews with long-standing league players. Dates kept loose where they're disputed.
+- **Euchre in the pubs today:** the leagues, and how long the Lizard Peninsula league has run (Alex is researching the league's own history).
+- *Research needed:* every fact sourced (Parlett's histories, newspaper archives, local history societies). Alex researches the league's own history. Dates kept loose where they're disputed.
 - *Illustrations:* old Euchre packs and Jokers (licensed or public-domain images), a map from Alsace to America to Cornwall, archive pictures if any can be found.
 
 ---
@@ -93,19 +93,23 @@ The league rules in full, from EUCHRE_RULES.md, rewritten as readable prose with
 - Calling in one breath ("Pick it up, alone").
 - What you can and can't say, and no signals to your partner.
 - The discard stays face down and unseen; tricks aren't looked back at.
-- **Misplays:** playing out of turn, failing to follow suit (a renege), misdeals, exposed cards. *These need Alex's league rulings: the rules document doesn't cover them yet.*
+- **Mistakes at the table:** the league has no formal penalties. Players spot a mistake (a card played out of turn, a failure to follow suit) and it's put right at the table; a misdeal is simply redealt. The chapter says so, and notes that other groups play stricter penalties, such as the renege penalty in American rules.
 - Pub-league customs: who shuffles, who cuts, settling disputes.
 
-### 6. Other ways to play (about 3,500 words)
+### 6. Other ways to play: a wider survey (about 6,000 words)
+A tour of the Euchre family, so a league player knows what they'll meet elsewhere and a newcomer from another group can see how our game differs. Every variant is checked against reliable sources (Pagat, Parlett and others) before it goes in.
 - **Close relatives of the league game:**
   - stick the dealer;
   - the 24-card American game with no Joker;
   - 28- and 32-card packs;
   - other ways to handle a turned-up Joker;
-  - the farmer's hand (a redeal for a very weak hand).
-- **Different numbers of players:** two- and three-handed Euchre.
-- **Wider family:** bid Euchre and other named variants. *Scope to decide; each needs checking against reliable sources.*
-- **A comparison table** of the variants.
+  - the farmer's hand (a redeal for a very weak hand);
+  - stricter rules on misplays, such as the renege penalty.
+- **Different numbers of players:** two-handed, three-handed (cut-throat) and larger-table versions.
+- **Bidding games:** bid Euchre and its relatives, where players bid for tricks.
+- **Other named variants** found in reliable sources (for example call-ace Euchre and railroad Euchre). The final list is set by what the sources support.
+- **Euchre's cousins:** a short note on related games in the wider family, linking back to the history chapter.
+- **A comparison table** of the main variants: pack, players, how trumps are made, scoring.
 - **How the strategy changes** under each one: a short note per variant, marked as untested where it is.
 
 ---
@@ -228,8 +232,8 @@ What the tests overturned or sharpened. Pub wisdom that held up, and some that d
 | Rankings, the Left Bower pairs, the deal | Drawn | 6–8 |
 | Flowcharts (the calls, the four ways to drop) | Drawn | 3–4 |
 | Charts (how loners end, win chance by score) | Drawn from the findings data | 6–8 |
-| Photos (a league night, old packs, archive pictures) | Alex's own, licensed, or public domain | 5–10 |
-| Cover | Alex, an illustrator, or both; possibly built around the chough-and-Joker logo | 1 |
+| Pictures for the history chapter (old packs, early Jokers, archive images) | Licensed or public domain, if good ones can be found | 3–6 |
+| Cover | Built around the chough-and-Benny logo | 1 |
 
 All diagrams are designed to work in **black and white** and on a small Kindle screen:
 - red suits show their symbol, not just a colour;
@@ -260,12 +264,12 @@ Alex reviews the wording of each chapter before it's marked done.
 
 ---
 
-## Questions for Alex
+## Decided (30 Nov 2026)
 
-1. **Misplays at the table:** what does the league do about a renege (not following suit when you could), a misdeal, playing out of turn, or an exposed card? Chapter 5 needs these, and the rules document doesn't cover them.
-2. **Variants:** just the close relatives, or a wider survey including bid Euchre and others?
-3. **The league itself:** when it started, how many pubs and teams, and anyone who'd talk about its history.
-4. **Photos:** can you take some at a league night, with players' agreement?
-5. **A subtitle:** *The Cornish pub game, played well*, or something else?
-6. **Dedication.**
-7. **Cover:** your own design, an illustrator, or something built from the logo?
+1. **Mistakes at the table:** no formal penalties. Players spot mistakes and put them right; a misdeal is redealt.
+2. **Variants:** a wider survey (Chapter 6).
+3. **The league's history:** Alex is researching it.
+4. **Photos of a league night:** skipped.
+5. **Subtitle:** *The Cornish pub game, played well*.
+6. **Dedication:** Alex will write one.
+7. **Cover:** built around the chough-and-Benny logo.
