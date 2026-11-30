@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov 2026 |
-| **Commits** | 135, on 14 different days |
+| **Commits** | 137, on 14 different days |
 | **Code** | About 13,100 lines: game engine 1,940, experiments 4,220, app 5,930, tests 1,040 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 91 engine tests and 23 app tests, all passing |
@@ -264,6 +264,11 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Real screenshots:** the front page, a game during the calling, the deal on its way round, Learn & improve and a card-play puzzle, taken from the live site at phone size with a headless browser.
    - **Speaker notes** on every slide.
    - **Up-to-date numbers:** a commit count of 134 when it was made, about 13,100 lines of code, 114 tests, 274 calling questions, 215 card-play puzzles, and roughly 25 million simulated hands (about 9 million deals in the strategy experiments plus some 2 million whole games testing bot rules, not counting the Monte Carlo bot's look-ahead). The "At a glance" table above was refreshed to match.
+97. **The next project: a book.** Alex decided to write *Proper Euchre*, a book sold on Amazon only, as a print-on-demand paperback and a Kindle ebook, by Alex Brown. Claude advised thanking Claude in a "How this book was made" note rather than listing it as co-author, and declaring the AI-generated content to Amazon when publishing. Claude then drafted a detailed outline (BOOK_OUTLINE.md):
+   - **Four parts:** Welcome to the table (why Euchre, a sourced history); How to play (your first hand, the league rules, etiquette, other ways to play); Playing well (ten strategy chapters built on Findings 1 to 19, each with essentials for beginners and more for seasoned players); and Practise (about 60 puzzles, answers at the back).
+   - **Back matter:** a jargon buster, a quick-reference page to photocopy, a score sheet, sources, and an index.
+   - **About 60,000 words**, with 80 to 100 card diagrams drawn from the game engine and designed to work in black and white and on a Kindle.
+   - **Questions for Alex,** starting with the league's rulings on misplays (reneges, misdeals, playing out of turn), which the rules document doesn't cover yet.
 
 ---
 
@@ -321,6 +326,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 135 commits, 13,100 lines, 114 tests, 19 findings, 19 days
+13. **By the numbers:** 137 commits, 13,100 lines, 114 tests, 19 findings, 19 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
