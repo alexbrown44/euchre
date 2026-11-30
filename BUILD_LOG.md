@@ -2,7 +2,7 @@
 
 From a pub-league card game to a live web app, in 12 working days (12 to 28 November 2026).
 
-**Live app:** https://euchre-00mw.onrender.com/
+**Live app:** https://propereuchre.com/ (first at euchre-00mw.onrender.com, which still works)
 **Code:** https://github.com/alexbrown44/euchre (public)
 
 ---
@@ -239,6 +239,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - Opening leads are often too close to call (the cards score within a few hundredths of a point), which is why there are fewer of those.
    - **The hand review's card checks now use deals that fit the calls.** Before, it dealt the hidden cards at random, so the player who ordered up was no more likely than anyone else to hold trumps. Now it only uses deals where everyone would have called as they did, as the quizzes and puzzles already do. 98% of checks find enough such deals; the rest fall back to the old way.
    - **Still quick:** about 0.16 seconds a card on a laptop, the slowest 0.6 seconds, a little faster than before thanks to a small speed-up in how hidden cards are dealt.
+91. **Its own address: propereuchre.com (30 Nov).** Alex registered propereuchre.com and propereuchre.co.uk at Porkbun, with Claude talking through each screen. Two DNS records point the .com at Render (an A record for the bare domain, a CNAME for www), and Render issued the https certificate itself. www and plain http redirect to https://propereuchre.com; the .co.uk is to forward to the .com. The page's canonical and link-preview addresses changed to the new domain, so links shared in WhatsApp or Facebook show propereuchre.com.
 
 ---
 
@@ -271,16 +272,14 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Logo, icons, the Benny card, About & feedback.
 
 **Waiting on Alex**
-- Registering the domain (propereuchre.com, plus propereuchre.co.uk), then pointing it at the site on Render.
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
 
 ## Next steps
 
 1. **Round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more, as was done for the starter lead puzzles.
 2. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
-3. **Domain:** register propereuchre.com and point it at Render, then change the page's link-preview address to it.
-4. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
-5. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
+3. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
+4. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
 
 ---
 
@@ -298,6 +297,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, and the name Proper Euchre
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 126 commits, 11,500 lines, 114 tests, 19 findings, 12 days
+13. **By the numbers:** 127 commits, 11,500 lines, 114 tests, 19 findings, 12 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name
