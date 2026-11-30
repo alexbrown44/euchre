@@ -6,10 +6,10 @@
 
 import { cardLabel, parseCard, SUIT_NAME, SUIT_SYMBOL, type Card, type Suit } from '../../../engine/src/cards.ts';
 import type { Seat } from '../../../engine/src/deal.ts';
-import { teamOf } from '../../../engine/src/deal.ts';
+import { partnerOf, teamOf } from '../../../engine/src/deal.ts';
 import type { BidAction, Contract } from '../../../engine/src/bidding.ts';
 import type { PlayState, Trick } from '../../../engine/src/play.ts';
-import { CLOSE, type Grade, type Level } from './bidding.ts';
+import { CLOSE, ROLE_TEXT, roleOf, saidLabel, type Grade, type Level } from './bidding.ts';
 
 export interface PlayOption {
   card: string;
@@ -105,6 +105,44 @@ export function contractText(q: PlayQuestion): string {
   if (q.makerLoner !== null) text += q.makerLoner === q.seat ? ', and you are playing alone' : `, and ${seatName(q.makerLoner)} is playing alone`;
   if (q.loneDefender !== null) text += q.loneDefender === q.seat ? '. You are defending alone' : `. ${seatName(q.loneDefender)} is defending alone`;
   return `${text}.`;
+}
+
+/** "West is the dealer. You are on the dealer's right." */
+export function dealerText(q: PlayQuestion): string {
+  if (q.dealer === q.seat) return 'You are the dealer.';
+  return `${seatName(q.dealer)} is the dealer. You are ${ROLE_TEXT[roleOf(q.seat, q.dealer)]}.`;
+}
+
+export interface Call { seat: Seat; said: string }
+
+/** The calls, split into round one, round two, and anything said after trumps were made. */
+export function callRounds(q: PlayQuestion): { round1: Call[]; round2: Call[]; since: Call[]; reachedRound2: boolean } {
+  const out = { round1: [] as Call[], round2: [] as Call[], since: [] as Call[], reachedRound2: false };
+  let passes = 0, made = false;
+  for (const { seat, action } of q.history) {
+    if (action.type === 'discard') continue;
+    let said = saidLabel(action);
+    if (action.type === 'orderUp' && seat === partnerOf(q.dealer)) said = 'Up and Down';
+    if (action.type === 'orderUp' && seat === q.dealer) said = action.alone ? 'Picks it up, alone' : 'Picks it up';
+    if (action.type === 'name' && q.upcard === 'BENNY') said = `${said}, blind`;
+    if (action.type === 'goAlone') said = seat === q.maker ? 'Goes alone' : teamOf(seat) === teamOf(q.maker) ? 'Takes over, alone ("Drop")' : 'Defends alone ("Drop")';
+    if (made) {
+      if (action.type !== 'pass') out.since.push({ seat, said });
+      continue;
+    }
+    (out.reachedRound2 ? out.round2 : out.round1).push({ seat, said });
+    if (action.type === 'pass' && ++passes === 4 && !out.reachedRound2) out.reachedRound2 = true;
+    if (action.type === 'orderUp' || action.type === 'name') made = true;
+  }
+  return out;
+}
+
+/** What happened to the turned-up card. */
+export function upcardFate(q: PlayQuestion, reachedRound2: boolean): string {
+  if (q.upcard === 'BENNY') return 'turned up';
+  if (reachedRound2) return 'turned down';
+  if (q.dealerPickedUp) return q.dealer === q.seat ? 'you picked it up' : `${seatName(q.dealer)} picked it up`;
+  return 'not picked up';
 }
 
 /** The guide section and a short name for each kind of decision. */

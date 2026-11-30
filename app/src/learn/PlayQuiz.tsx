@@ -1,13 +1,13 @@
 // "What would you play?": card-play puzzles, marked against the simulator's measured best card.
 import { useMemo, useState } from 'react';
-import { cardId, parseCard, sameCard, sortHand, SUIT_NAME, SUIT_SYMBOL } from '../../../engine/src/cards.ts';
+import { cardId, cardLabel, parseCard, sameCard, sortHand, SUIT_NAME, SUIT_SYMBOL } from '../../../engine/src/cards.ts';
 import { legalPlays } from '../../../engine/src/play.ts';
 import bank from './data/play-bank.json';
 import { pts, type Grade, type Level } from './bidding.ts';
 import { playHint } from './coach.ts';
 import {
-  bestPlay, contractText, gradePlay, isMakers, label, seatName, toState, topicHeading, topicName, whyPlaysDiffer,
-  type PlayQuestion,
+  bestPlay, callRounds, contractText, dealerText, gradePlay, upcardFate, isMakers, label, seatName, toState, topicHeading, topicName, whyPlaysDiffer,
+  type Call, type PlayQuestion,
 } from './play.ts';
 import { guideAnchor } from './guideDoc.ts';
 import { getRecord, getSeen, markSeen, recordAnswer, recordRound } from './progress.ts';
@@ -105,15 +105,49 @@ function Puzzle({ q, chosen, onChoose, onNext, onGuide, last }: {
   const us = won[q.seat % 2]!, them = won[(q.seat + 1) % 2]!;
   const trickNo = q.tricks.length + 1;
   const leading = q.current.plays.length === 0;
+  const rounds = callRounds(q);
+  const calls = (cs: Call[]) => (
+    <div className="quiz-calls">
+      {cs.map((c, i) => (
+        <span key={i} className="quiz-call"><strong>{seatName(c.seat)}:</strong> <SuitText text={c.said} /></span>
+      ))}
+    </div>
+  );
 
   return (
     <section className="quiz-q bid-q play-q">
       <p className="play-topic">{topicName(q)}</p>
       <div className="bid-situation">
-        <p>
-          <strong>{q.dealer === q.seat ? 'You are the dealer.' : `${seatName(q.dealer)} is the dealer.`}</strong>{' '}
-          <SuitText text={contractText(q)} />
-        </p>
+        <p><strong>{dealerText(q)}</strong></p>
+        <div className="bid-table">
+          <div className="bid-upcard">
+            <CardView card={parseCard(q.upcard)} size="table" dimmed={rounds.reachedRound2} />
+            <span>{upcardFate(q, rounds.reachedRound2)}</span>
+          </div>
+          <div className="bid-calls">
+            {rounds.reachedRound2 ? (
+              <>
+                <p className="bid-round">Round one: everyone passed. Round two:</p>
+                {calls(rounds.round2)}
+              </>
+            ) : (
+              <>
+                <p className="bid-round">{q.upcard === 'BENNY' ? 'The Benny was turned up, so the dealer named trumps blind:' : 'Round one:'}</p>
+                {calls(rounds.round1)}
+              </>
+            )}
+            {rounds.since.length > 0 && (
+              <>
+                <p className="bid-round">Then:</p>
+                {calls(rounds.since)}
+              </>
+            )}
+            {q.dealer === q.seat && q.myDiscard && (
+              <p className="bid-round">You discarded the <SuitText text={cardLabel(parseCard(q.myDiscard))} /> face down.</p>
+            )}
+          </div>
+        </div>
+        <p><SuitText text={contractText(q)} /></p>
         <p>
           Trumps: <strong><SuitText text={`${SUIT_NAME[q.trump]} ${SUIT_SYMBOL[q.trump]}`} /></strong>
           {' · '}
