@@ -292,6 +292,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
      - The hand review marked every discard as "your choice" and couldn't say which was best: it labelled all discards the same. Each discard now has its own label, so the review (and the practice game's coach) can tell them apart.
    - **Still to test:** more imagined deals per card, and playing out the imagined hands with the guide's own leads.
 
+101. **New names for the bot levels:** Easy, Medium and Hard became **Beginner, Regular and League**. Alex suggested names that say who the bots play like; Claude suggested dropping "Fun" for the middle level (it doesn't say how strong the bots are, and undersells a bot that plays by the guide) and "play" from each label. The names changed everywhere they appear (the settings, the practice game, Play and review, the end of the guided hand), and League's description now says it reads the calls. Saved settings and games still load, as the app's internal names are unchanged.
+
 ---
 
 ## How we worked: the pattern behind every step
@@ -317,7 +319,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 ## Where we are now (30 Nov 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
-- Solo play against Easy, Medium and Hard bots, games of 5 to 21 points, resumable.
+- Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, Going alone, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
 - The strategy guide with 19 findings, as a document and a PDF.
 - Logo, icons, the Benny card, About & feedback.
@@ -350,6 +352,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 141 commits, 13,100 lines, 117 tests, 19 findings, 19 days
+13. **By the numbers:** 142 commits, 13,100 lines, 117 tests, 19 findings, 19 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

@@ -743,7 +743,7 @@ function GameOver({ v, onAgain, onHome }: { v: TableView; onAgain: () => void; o
 }
 
 const PRACTICE_NEXT = [
-  { title: 'Play against the bots', blurb: 'A full game from the front page: pick Easy, Medium or Hard, and the length.', route: '' },
+  { title: 'Play against the bots', blurb: 'A full game from the front page: pick Beginner, Regular or League bots, and the length.', route: '' },
   { title: 'Would you call?', blurb: 'Real hands: order it up, name a suit, or pass?', route: 'quiz/bidding-beginner' },
   { title: 'The strategy guide', blurb: 'The rules of thumb behind every hint, with the evidence.', route: 'guide' },
 ];
@@ -755,7 +755,7 @@ function PracticeOver({ v, tally, onAgain, onLearn, onGo }: { v: TableView; tall
   const matched = tally.callsMatched + tally.cardsMatched;
   const share = total ? matched / total : 0;
   const verdict =
-    share >= 0.85 ? "You're playing the way the guide does. Try a full game against Medium bots next."
+    share >= 0.85 ? "You're playing the way the guide does. Try a full game against Regular bots next."
     : share >= 0.6 ? 'A good game. Have a look at the moves where you went another way.'
     : 'Have a look at the moves where you went another way: each hint explains the rule behind it.';
   return (
@@ -792,7 +792,7 @@ function PracticeOver({ v, tally, onAgain, onLearn, onGo }: { v: TableView; tall
       <div className="next-list next-list-one">
         <button type="button" className="next-item next-item-main" onClick={onAgain} autoFocus>
           <span className="next-item-title">Play another practice game</span>
-          <span className="next-item-blurb">New cards, the same Easy bots, and the coach&apos;s hint on every turn.</span>
+          <span className="next-item-blurb">New cards, the same Beginner bots, and the coach&apos;s hint on every turn.</span>
         </button>
         {PRACTICE_NEXT.map((n) => (
           <button key={n.title} type="button" className="next-item" onClick={() => onGo(n.route)}>
