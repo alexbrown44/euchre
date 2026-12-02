@@ -86,9 +86,15 @@ test("the guide's choice follows the guide's written rules", () => {
   assert.equal(k(spot(1, 'round1', ['JS', 'JC', 'KS', 'QS', '9D'], '9S')), 'orderUp-alone');
   // Right of dealer: Benny + Right + Left alone.
   assert.equal(k(spot(3, 'round1', ['BENNY', 'JS', 'JC', '9H', '9D'], '9S')), 'orderUp-alone');
-  // Dealer's partner: Up and Down with 4 trumps, pass with 3.
+  // Dealer's partner (Finding 20): Up and Down with 4 trumps, or 3 and an off-suit Ace; pass with 3 and no Ace.
   assert.equal(k(spot(2, 'round1', ['JS', 'AS', 'KS', 'QS', '9D'], '9S')), 'orderUp-alone');
-  assert.equal(k(spot(2, 'round1', ['JS', 'AS', 'KS', 'AH', '9D'], '9S')), 'pass');
+  assert.equal(k(spot(2, 'round1', ['JS', 'AS', 'KS', 'AH', '9D'], '9S')), 'orderUp-alone');
+  assert.equal(k(spot(2, 'round1', ['JS', 'AS', 'KS', 'KH', '9D'], '9S')), 'pass');
+  // Round two alone (Finding 20): 3 trumps with two top trumps and an off-suit Ace; 4 with a top trump; not 4 with none.
+  assert.equal(k(spot(1, 'round2', ['JC', 'JS', '9C', 'AH', '9D'], '9H')), 'name-C-alone');
+  assert.equal(k(spot(1, 'round2', ['JC', 'JS', '9C', 'KH', '9D'], '9H')), 'name-C');
+  assert.equal(k(spot(1, 'round2', ['JC', 'AC', 'QC', '9C', '9D'], '9H')), 'name-C-alone');
+  assert.equal(k(spot(1, 'round2', ['AC', 'KC', 'QC', '9C', '9D'], '9H')), 'name-C');
   // Dealer: 3 trumps pick up; Right + 1 picks up unless three outside suits; 3 trumps (2 big) + outside Ace alone.
   assert.equal(k(spot(0, 'round1', ['QS', '10S', '9H', 'KH', 'QD'], '9S')), 'orderUp');
   assert.equal(k(spot(0, 'round1', ['JS', '9H', 'KH', 'QD', 'KD'], '9S')), 'orderUp');

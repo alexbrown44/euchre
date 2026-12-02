@@ -45,7 +45,7 @@ Every number in this guide is an **average** over many hands that share the feat
 | Seat | Order up / pick up with… | Go alone with… |
 |---|---|---|
 | **Left of dealer** | Almost never. Pass with 3 trumps. | 4+ trumps including **two** top trumps, or any 5 trumps. **Benny + Right + Left: pass** (you name next in round two). |
-| **Dealer's partner** | Up and Down with **4+ trumps** (always alone) | Same |
+| **Dealer's partner** | Up and Down with **4+ trumps**, or **3 trumps and an off-suit Ace** (always alone) | Same |
 | **Right of dealer** | Almost never. Pass with 3, and with 4 if only one top trump. | 4+ trumps including **two** top trumps, or any 5 trumps. **Benny + Right + Left: go alone.** |
 | **Dealer** | **3 trumps.** Also the **Right Bower + 1**, unless your outside cards are in three different suits. | See *The dealer's loner* below |
 
@@ -55,6 +55,8 @@ Every number in this guide is an **average** over many hands that share the feat
 | **Non-dealing team** | **3 trumps in next**, or **2 in next plus an off-suit Ace**. The opposite colour needs 3 including a top trump. |
 | **Dealer's partner** | **3 trumps, preferably the opposite colour.** Next only with 3 including a top trump. Pass with 2. |
 | **Dealer, last to speak** | 3 trumps: next with an off-suit Ace; the opposite colour with a top trump, or with one outside suit and its Ace. **Pass with 2** and let it be thrown in. |
+
+**Go alone in round two** with **4+ trumps including a top trump**, or **3 trumps including two top trumps plus an off-suit Ace**. Otherwise keep your partner. **(F20)**
 
 ### The dealer's loner
 Go alone with **3 big trumps and one outside suit holding its Ace**, the league rule. The data supports a little more: **3 trumps (2 big) with an outside Ace**, **3 trumps including a top trump with two outside Aces**, **4 trumps including a top trump**, and **any 5 trumps**. Without an outside Ace, 3 trumps should **pick up, not go alone** (with 3 big trumps it's a toss-up).
@@ -110,10 +112,11 @@ When you order up from the dealer's left or right, the upcard goes into the **de
   - **Likely why (untested):** in Euchre, who holds the trumps decides most hands. Leading first only means you show a card first.
 
 ### Dealer's partner: Up and Down
-- **4+ trumps: call Up and Down** (+0.9 over passing).
-- **3 trumps: pass**, even with two top trumps. **(F1, F12)**
+- **4+ trumps: call Up and Down** (+0.8 to +2.1 over passing).
+- **3 trumps and an off-suit Ace: call Up and Down.** The Bowers make it better: +0.42 with both, +0.29 with one, +0.11 with neither. **(F20)**
+- **3 trumps without an off-suit Ace: pass**, even with both Bowers (calling loses 0.4 to 0.7). **(F1, F12, F20)**
   - **Why:** under league rules Up and Down is **always alone**, and the dealer doesn't pick up, so the upcard goes to waste. You face two opponents with only your own five cards and no partner.
-  - **Likely why (untested):** a 3-trump hand alone rarely takes all 5 tricks, so you take on the euchre risk of a loner for little chance of the 4-point reward.
+  - **Why the off-suit Ace decides it:** the same march test as the dealer's loner. A loner only gains when it takes all 5 tricks, and 3 trumps rarely take more than 3 on their own. The Ace is a fourth trick that doesn't need a trump.
 
 ### Right of dealer
 - **3 trumps: pass** (ordering up loses 0.3–0.8).
@@ -234,11 +237,15 @@ If it's come all the way round, passing means a **throw-in** (no score).
   - **Why this only applies to the same holding:** the test put the same three cards (Q-10-9) in next or in the opposite colour. If your hand is clearly stronger in the opposite colour, with more trumps or a top trump there, check that suit against its own rule above (for example, 3 trumps with a top trump: name it). The preference for next settles only the case where the two suits are about equal.
   - **Why "avoid next" doesn't apply here:** that rule is a guess about the **dealer's** hand: turning the card down hints the dealer is short in that colour. The dealer's partner has to guess. The dealer doesn't: they can see they hold three trumps in next.
   - **Likely why (untested) next is actually better:** by the time it reaches the dealer, **both opponents have passed in round two**. The non-dealing team names next readily (with 3 trumps, or 2 and an Ace), so their passing suggests neither of them holds much in next. They need a stronger hand to name the opposite colour, so their passes say less about it, and one of them may still be strong there. In short, the opponents' passes have told you next is the safer suit.
-- **Never go alone on a 3-trump hand.**
+- **Going alone:** only with the hands in *Going alone in round two*, below.
 
 ### Going alone in round two
-**4+ trumps.** With 3, keep your partner. **(F2)**
-- **Likely why (untested):** the same march test as the dealer's loner. You have no upcard and no discard to improve the hand, so you need the trumps in hand.
+Go alone with **4+ trumps including a top trump** (the Benny or a Bower), or **3 trumps including two top trumps plus an off-suit Ace**. Otherwise keep your partner. This holds for every seat. **(F2, F20)**
+- **4+ trumps with a top trump:** +0.16 to +1.53 over keeping your partner. With only one top trump and no Aces at all, it's a toss-up (−0.01).
+- **4+ trumps with no top trump: keep your partner** (−0.48).
+- **3 trumps, two top trumps and an off-suit Ace:** +0.45 to +0.56. Without the off-suit Ace, keep your partner (−0.26 to −0.32).
+- **3 trumps with one top trump:** keep your partner. With the trump Ace and an off-suit Ace as well, it's a toss-up (+0.09).
+- **Why:** the same march test as the dealer's loner. You have no upcard and no discard to improve the hand, so the march has to come from the cards you hold: enough top trumps to draw the opponents' trumps, and an off-suit Ace for a trick trumps can't give you.
 
 ---
 
@@ -515,6 +522,7 @@ Average net points per hand. Picking up beats passing in all three.
 - **Against a lone defender, don't draw trump.** It's the opposite of every other hand: their trumps are strong, so make them spend those trumps on your side suits.
 - **The league's dealer-loner rule is a sound, safe version** of the data. It could go alone a little more with an outside Ace.
 - **Defending alone with 3 trumps and a top trump pays,** against two makers or a loner, because each euchre is worth 4.
+- **Up and Down with 3 trumps and an off-suit Ace pays**, as league players suspected. With 3 trumps and no Ace, still pass. **(F20)**
 - **Answering a lone defender, or taking over a partner's loner, lost in every hand tested.** Answering drops the very player who chose trump. (Defending alone *against* a loner is a different situation, and often right.)
 
 ---

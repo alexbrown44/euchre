@@ -260,7 +260,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    The first deal you see takes about 6 seconds; later hands about 4, since by then the moving button is enough. Fast and Slow adjust it, a tap on the table skips it, and it's left out for anyone whose phone is set to reduce motion.
 95. **"Picked it up", not "Pick it up".** Alex noticed that when the dealer took the upcard, their speech bubble said "Pick it up", as if they were telling themselves to. The others' calls read naturally ("Order it up" is said to the dealer), so only the dealer's changed: the bubble and the list of calls now say "Picked it up" (or "Picked it up, alone!"). The dealer's button still says "Pick it up", since that's an action you choose. Alex then asked for the hand review to match: when you were the dealer and took the upcard, the review now lists your move as "Picked it up" (the table of choices beneath it keeps "Pick it up", as one of the options you had).
 96. **A slide deck of the whole build** (30 Nov). Alex asked to lock in the process so far before starting on the book. Claude turned this log into a 17-slide deck, made with the Slides artifact type on claude.ai and styled in the app's own colours (felt green, gold and cream):
-   - **The story in four parts:** why and how (the problem, the rules-first plan); the foundations (rules, engine and bots, the 19 findings, the strategy guide); the app (going live, the rule gaps play turned up, Learn & improve, the two reviews, the logo, name and address, the small touches); and reflections (how we worked, the numbers, the lessons, what's next, including the book).
+   - **The story in four parts:** why and how (the problem, the rules-first plan); the foundations (rules, engine and bots, the 20 findings, the strategy guide); the app (going live, the rule gaps play turned up, Learn & improve, the two reviews, the logo, name and address, the small touches); and reflections (how we worked, the numbers, the lessons, what's next, including the book).
    - **Real screenshots:** the front page, a game during the calling, the deal on its way round, Learn & improve and a card-play puzzle, taken from the live site at phone size with a headless browser.
    - **Speaker notes** on every slide.
    - **Up-to-date numbers:** a commit count of 134 when it was made, about 13,100 lines of code, 114 tests, 274 calling questions, 215 card-play puzzles, and roughly 25 million simulated hands (about 9 million deals in the strategy experiments plus some 2 million whole games testing bot rules, not counting the Monte Carlo bot's look-ahead). The "At a glance" table above was refreshed to match.
@@ -292,7 +292,15 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
      - The hand review marked every discard as "your choice" and couldn't say which was best: it labelled all discards the same. Each discard now has its own label, so the review (and the practice game's coach) can tell them apart.
    - **Still to test:** more imagined deals per card, and playing out the imagined hands with the guide's own leads.
 
-101. **New names for the bot levels:** Easy, Medium and Hard became **Beginner, Regular and League**. Alex suggested names that say who the bots play like; Claude suggested dropping "Fun" for the middle level (it doesn't say how strong the bots are, and undersells a bot that plays by the guide) and "play" from each label. The names changed everywhere they appear (the settings, the practice game, Play and review, the end of the guided hand), and League's description now says it reads the calls. Saved settings and games still load, as the app's internal names are unchanged.
+101. **New names for the bot levels:** Easy, Medium and Hard became **Beginner, Regular and League**. Alex suggested names that say who the bots play like; Claude suggested dropping "Fun" for the middle level (it doesn't say how strong the bots are, and undersells a bot that plays by the guide) and "play" from each label. The names changed everywhere they appear (the settings, the practice game, Play and review, the end of the guided hand), and League's description now says it reads the calls. Saved settings and games still load, as the app's internal names are unchanged.
+
+102. **Alex reviews the calling quiz: two rules change (Finding 20).** The "Would you call?" quiz had 20 hands where the guide's rule of thumb and the simulator disagreed. Claude built Alex a private review page showing each hand (the seat, the cards, the upcard, the calls so far) with both answers, and Alex marked which he'd play at the table and why: the simulator's answer on 11, the guide's on 8, unsure on 1.
+   - **What his verdicts pointed to:** three of the guide's rules, which Claude then re-tested on 240,000 deals, playing each matching hand both ways with the League bot's card play.
+   - **Up and Down:** the guide said 4+ trumps only. Alex would call it with 3 strong trumps and an off-suit Ace. He was right: with 3 trumps and an off-suit Ace, Up and Down gains +0.11 to +0.42 a hand; without the Ace it loses. **New rule: 4+ trumps, or 3 and an off-suit Ace.**
+   - **Going alone in round two:** the guide said 4+ trumps. Alex was right on most hands, and the numbers sharpened the rule: **4+ trumps including the Benny or a Bower, or 3 including two of them plus an off-suit Ace.**
+   - **Two trumps in next:** Alex would pass where the guide names. The numbers backed the guide (from the dealer's left the two are level), so that rule stays.
+   - **Into the app:** the guide, the coach and the quiz's "guide's view" follow the new rules, and so do the Regular and League bots' calls. Regular bots with the new rules beat the old ones in **50.4% of 200,000 games (±0.2%)**.
+   - **Why it matters:** the expert's table sense caught two rules the simulator could improve, and the simulator showed which part of his instinct to keep. Each side checked the other.
 
 ---
 
@@ -321,7 +329,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, Going alone, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
-- The strategy guide with 19 findings, as a document and a PDF.
+- The strategy guide with 20 findings, as a document and a PDF.
 - Logo, icons, the Benny card, About & feedback.
 
 **Waiting on Alex**
@@ -345,13 +353,13 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 3. **The approach:** rules → engine → simulate → strategy guide → app
 4. **Rules first:** writing the house rules with the expert
 5. **The engine and bots:** a complete, tested game; bots tuned to play like the league
-6. **Asking the computer:** same-hand experiments, 19 findings (one example: the Benny loner table)
+6. **Asking the computer:** same-hand experiments, 20 findings (one example: the Benny loner table)
 7. **The guide:** numbers turned into table-ready advice, with reasons
 8. **The app goes live:** solo play, deployed in a day; a day of fixes from real play
 9. **Real use finds real gaps:** two rule fixes, two new findings
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 142 commits, 13,100 lines, 117 tests, 19 findings, 19 days
+13. **By the numbers:** 142 commits, 13,100 lines, 117 tests, 20 findings, 19 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

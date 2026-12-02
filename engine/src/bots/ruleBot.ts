@@ -106,6 +106,12 @@ export interface RuleBotParams {
    * cash their last trump when it's the top trump (Finding 13).
    */
   guideLeads?: boolean;
+  /**
+   * Finding 20 (Alex's quiz review, 2 Dec 2026). Defaults to false. Up and Down with 4+ trumps, or
+   * 3 trumps and an off-suit Ace; in round two, go alone by hand shape (round2ShouldGoAlone)
+   * rather than by strength score.
+   */
+  finding20?: boolean;
 }
 
 export type SeatRole = 'left' | 'dealersPartner' | 'right' | 'dealer';
@@ -261,6 +267,9 @@ export const DEFAULT_PARAMS: RuleBotParams = {
   // Card-play review (29 Nov 2026): later leads as the guide words them. Neutral for the bots
   // (50.1% ±0.2 over 200,000 games), so the Medium bot and the guide now agree.
   guideLeads: true,
+  // Finding 20 (Alex's quiz review, 2 Dec 2026): Up and Down with 4+ trumps or 3 and an off-suit Ace;
+  // round-two loners by hand shape (50.4% ±0.2 over 200,000 games).
+  finding20: true,
 };
 
 /**
@@ -296,6 +305,7 @@ export const PARAM_SETS: Record<string, RuleBotParams> = {
   'best-dealing-r2': { ...DEFAULT_PARAMS, round2DealingTeamRule: true },
   'best-loner-play': { ...DEFAULT_PARAMS, lonerPlay: true },
   'best-loner-draws': { ...DEFAULT_PARAMS, lonerPlay: 'loner' },
+  'best-no-finding20': { ...DEFAULT_PARAMS, finding20: false },
   'best-vs-lone-defender': { ...DEFAULT_PARAMS, lonerPlay: 'vsLoneDefender' },
   // Card-play review (29 Nov 2026): the makers' opening lead as the guide gives it.
   'best-lead-fish': { ...DEFAULT_PARAMS, finding8Rules: { lead: true, takeIt: true, weakLow: false } },
@@ -414,7 +424,8 @@ function bid(v: BidView, p: RuleBotParams): BidAction {
       }
       const s = strength(v.hand, trump);
       if (v.seat === partnerOf(v.dealer)) {
-        return s >= p.upAndDownThreshold ? { type: 'orderUp', alone: true } : pass;
+        const call = p.finding20 ? upAndDownByShape(v.hand, trump) : s >= p.upAndDownThreshold;
+        return call ? { type: 'orderUp', alone: true } : pass;
       }
       if (p.seatAware) {
         const onLeft = leftOf(v.dealer) === v.seat;
@@ -450,7 +461,8 @@ function bid(v: BidView, p: RuleBotParams): BidAction {
         if (!best || score > best.score) best = { suit, score };
       }
       if (best && best.score >= t.name) {
-        return { type: 'name', suit: best.suit, alone: best.score >= t.alone };
+        const alone = p.finding20 ? round2ShouldGoAlone(v.hand, best.suit) : best.score >= t.alone;
+        return { type: 'name', suit: best.suit, alone };
       }
       return pass;
     }
@@ -579,6 +591,26 @@ function play(v: PlayView, p: RuleBotParams): Card {
   }
   // Can't win: throw the least useful card, keeping trump if possible.
   return lowest(nonTrumps.length > 0 ? nonTrumps : legal, trump);
+}
+
+/** Finding 20: should the dealer's partner call Up and Down? 4+ trumps, or 3 and an off-suit Ace. */
+export function upAndDownByShape(hand: readonly Card[], trump: Suit): boolean {
+  const trumps = hand.filter((c) => isTrump(c, trump)).length;
+  const offAce = hand.some((c) => c.kind === 'suited' && c.rank === 'A' && !isTrump(c, trump));
+  return trumps >= 4 || (trumps === 3 && offAce);
+}
+
+/**
+ * Finding 20: go alone in round two? 4+ trumps including a top trump (the Benny or a Bower), or
+ * 3 trumps including two top trumps plus an off-suit Ace.
+ */
+export function round2ShouldGoAlone(hand: readonly Card[], trump: Suit): boolean {
+  const trumps = hand.filter((c) => isTrump(c, trump));
+  const tops = trumps.filter((c) => trumpRank(c, trump) >= 6).length;
+  const offAce = hand.some((c) => c.kind === 'suited' && c.rank === 'A' && !isTrump(c, trump));
+  if (trumps.length >= 4) return tops >= 1;
+  if (trumps.length === 3) return tops >= 2 && offAce;
+  return false;
 }
 
 /** Finding 18: should the maker's partner drop the maker and go alone (nobody else alone)? */

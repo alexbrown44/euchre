@@ -179,7 +179,7 @@ export function GoingAlone({ onBack, onGo }: { onBack: () => void; onGo: (route:
             colour). As dealer, the league rule is 3 big trumps (the top three and the Ace of trumps) plus an Ace in another suit.
           </li>
           <li>
-            <strong>Up and Down:</strong> with 4 or more trumps.
+            <strong>Up and Down:</strong> with 4 or more trumps, or 3 and an Ace in another suit.
           </li>
           <li>
             <strong>Defending alone:</strong> with 3 trumps, one of them a top trump. It pays more often than people think.

@@ -1097,6 +1097,57 @@ Full tables: `npm run exp:partner-alone`, written to the `results/` folder.
 
 Full tables: `npm run exp:benny-alone`, written to the `results/` folder.
 
+
+## Finding 20: Alex's quiz review: Up and Down with 3 trumps, and going alone in round two
+
+*Experiment run 2 Dec 2026. Alex, an experienced league player, went through the 20 "Would you call?" quiz hands where the guide's rule of thumb and the simulator disagreed, and said which he'd play. His verdicts pointed at three rules worth testing again. 240,000 ordinary deals, bid by league-calibrated bots; at each decision that fitted a test, the hand was played out both ways from the same position, with the League bot's card play (Monte Carlo, imagined deals that fit the calls) for all four players. Net points per hand for the player's team; ± is 2 standard errors.*
+
+**1. Up and Down with 3 trumps (the dealer's partner, round one).** The guide said 4+ trumps only. Alex would call it with 3 including both Bowers and an off-suit Ace.
+
+| Hand | Hands | Pass | Up and Down | **Gain from Up and Down** |
+|---|---:|---:|---:|---:|
+| 3 trumps, both Bowers, off-suit Ace | 1,018 | +0.79 | +1.21 | **+0.42** (±0.13) |
+| 3 trumps, one Bower, off-suit Ace | 4,603 | +0.73 | +1.02 | **+0.29** (±0.06) |
+| 3 trumps, no Bower, off-suit Ace | 2,842 | +0.76 | +0.87 | **+0.11** (±0.07) |
+| 3 trumps, both Bowers, no off-suit Ace | 2,063 | +0.56 | +0.19 | **−0.37** (±0.09) |
+| 3 trumps, one Bower, no off-suit Ace | 9,314 | +0.57 | +0.04 | **−0.53** (±0.04) |
+| 3 trumps, no Bower, no off-suit Ace | 5,747 | +0.57 | −0.15 | **−0.72** (±0.05) |
+| 4+ trumps (by Bowers and Ace) | 3,337 | +0.48 to +0.74 | +1.33 to +2.79 | **+0.77 to +2.07** |
+
+- **Call Up and Down with 4+ trumps, or with 3 trumps and an off-suit Ace.** Alex was right, and the rule reaches a little further than his hands: the off-suit Ace is what decides it, and the Bowers add to the gain.
+- **This refines Findings 1 and 12**, which said to pass with 3 trumps. Those tests didn't split the 3-trump hands by the off-suit Ace, and most 3-trump hands (two in three) have none.
+
+**2. Going alone in round two (any seat, naming a suit).** The guide said 4+ trumps; with 3, keep your partner. Alex would go alone with some strong 3-trump hands.
+
+| Hand | Hands | **Gain from going alone** |
+|---|---:|---:|
+| 3 trumps, 2+ of the Benny and Bowers, off-suit Ace | 7,154 | **+0.45 to +0.56** |
+| 3 trumps, 2+ of the Benny and Bowers, no off-suit Ace | 13,950 | **−0.26 to −0.32** |
+| 3 trumps, 1 of them, trump Ace and off-suit Ace | 4,974 | +0.09 (±0.04) |
+| 3 trumps, 1 of them, otherwise | 26,657 | **−0.12 to −0.85** |
+| 3 trumps, none of them | 7,635 | **−0.57 to −1.32** |
+| 4+ trumps, 2+ of them | 6,238 | **+0.58 to +1.53** |
+| 4+ trumps, 1 of them, an Ace (trump or off-suit) | 2,778 | **+0.16 to +0.82** |
+| 4+ trumps, 1 of them, no Aces | 1,164 | −0.01 (±0.08) |
+| 4+ trumps, none of them | 465 | **−0.48** (with the trump Ace; others too rare) |
+
+- **Go alone with 4+ trumps including the Benny or a Bower, or with 3 trumps including two of them plus an off-suit Ace.** Otherwise keep your partner.
+- Alex's verdicts: right on the quiz hands without an off-suit Ace (keep your partner), and the hands he split (one top trump, the trump Ace and an off-suit Ace) are a toss-up. The one he'd go alone on with the Benny, the Right Bower and the Ace but no off-suit Ace loses about a quarter of a point.
+
+**3. Two trumps in next (round two, non-dealing team).** The guide says name it with an off-suit Ace. Alex would pass.
+
+| Seat | Off-suit Ace | Hands | **Gain from naming next** |
+|---|---|---:|---:|
+| Left of dealer | yes | 14,411 | −0.07 to +0.03 |
+| Right of dealer | yes | 1,526 | **+0.15 to +0.28** |
+| Either | no | 16,818 | **−0.29 to −0.50** |
+
+- **The guide's rule stands.** On the dealer's left, passing and naming are level, so Alex's passes lose nothing; on the right, naming is slightly better.
+
+**Bots:** the Medium bot (rule bot) now calls Up and Down and goes alone in round two by these rules (as the Regular bots, these rules beat the old ones in 50.4% of 200,000 games, ±0.2%), and the app's coach and calling quiz give them as the guide's view.
+
+Full tables: `node experiments/alex-review.ts run 20000 0 20` in batches, then `combine`, written to `results/alex-review.md`.
+
 ---
 
 ## Testing a new strategy idea

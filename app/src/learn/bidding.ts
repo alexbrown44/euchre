@@ -230,7 +230,7 @@ export const pts = (x: number) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(
 
 const RULE_ROUND1: Record<Role, string> = {
   left: 'Order up almost never: pass with 3 trumps. Go alone with 4+ trumps including two top trumps, or any 5 trumps (but with the Benny, Right and Left, pass and name next in round two).',
-  dealersPartner: 'Call Up and Down (always alone) with 4+ trumps.',
+  dealersPartner: 'Call Up and Down (always alone) with 4+ trumps, or with 3 trumps and an off-suit Ace.',
   right: 'Order up almost never: pass with 3 trumps, and with 4 if only one is a top trump. Go alone with 4+ trumps including two top trumps, or any 5 trumps.',
   dealer: 'Pick up with 3 trumps, or the Right Bower + 1 unless your outside cards are in three different suits. Go alone with 3 big trumps and one outside suit (the league rule), 3 trumps (2 big) and an outside Ace, 3 trumps including a top trump with two outside Aces, 4 trumps including a top trump, or any 5 trumps.',
 };
@@ -257,6 +257,8 @@ const RULE_AFTER_CALL: Record<AfterCallSituation, string> = {
   partner: 'Go alone only with 5 trumps, 4 trumps (a top trump among them) plus an off-suit Ace, or 3 trumps (two top trumps) plus an off-suit Ace. Otherwise play together.',
 };
 
+const RULE_ROUND2_ALONE = 'Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner.';
+
 /** Whether you, as dealer, would pick up the upcard if you went alone here. */
 function dealerPicksUpIfAlone(q: BankQuestion): boolean {
   return q.seat === q.dealer && q.history.some((h) => h.action.type === 'orderUp');
@@ -267,7 +269,7 @@ export function guideRule(q: BankQuestion): string {
   if (q.phase === 'afterCall') return RULE_AFTER_CALL[q.situation!];
   const role = roleOf(q.seat, q.dealer);
   if (q.phase === 'round1') return RULE_ROUND1[role];
-  return `${RULE_ROUND2[role]} Go alone in round two only with 4+ trumps.`;
+  return `${RULE_ROUND2[role]} ${RULE_ROUND2_ALONE}`;
 }
 
 /** What the hand holds with `trump` as trumps: trumps, top trumps (Benny, Right, Left), big trumps (and the Ace). */
@@ -315,7 +317,7 @@ export function guideChoice(q: BankQuestion): BidAction {
     const t = up.suit;
     const h = count(hand, t);
     const brl = h.benny && h.right && h.left;
-    if (role === 'dealersPartner') return h.n >= 4 ? { type: 'orderUp', alone: true } : pass;
+    if (role === 'dealersPartner') return h.n >= 4 || (h.n === 3 && h.aces >= 1) ? { type: 'orderUp', alone: true } : pass;
     if (role === 'left' || role === 'right') {
       if (brl) return role === 'left' ? pass : { type: 'orderUp', alone: true };
       return h.n >= 5 || (h.n >= 4 && h.top >= 2) ? { type: 'orderUp', alone: true } : pass;
@@ -334,7 +336,7 @@ export function guideChoice(q: BankQuestion): BidAction {
   }
   // Round two.
   const next = sameColourSuit(up.suit);
-  let best: { suit: Suit; score: number; n: number } | null = null;
+  let best: { suit: Suit; score: number; alone: boolean } | null = null;
   for (const s of SUITS) {
     if (s === up.suit) continue;
     const h = count(hand, s);
@@ -348,9 +350,10 @@ export function guideChoice(q: BankQuestion): BidAction {
     // More trumps first, then top trumps, then the colour each seat prefers.
     const prefersNext = role !== 'dealersPartner';
     const score = h.n * 10 + h.top * 3 + (isNext === prefersNext ? 1 : 0);
-    if (!best || score > best.score) best = { suit: s, score, n: h.n };
+    const alone = (h.n >= 4 && h.top >= 1) || (h.n === 3 && h.top >= 2 && h.aces >= 1);
+    if (!best || score > best.score) best = { suit: s, score, alone };
   }
-  return best ? { type: 'name', suit: best.suit, alone: best.n >= 4 } : pass;
+  return best ? { type: 'name', suit: best.suit, alone: best.alone } : pass;
 }
 
 const isAlone = (a: BidAction) => a.type === 'goAlone' || ((a.type === 'orderUp' || a.type === 'name') && a.alone);
