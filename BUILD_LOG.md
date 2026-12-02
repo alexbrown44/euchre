@@ -16,7 +16,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | **Commits** | 138, on 14 different days |
 | **Code** | About 13,100 lines: game engine 1,940, experiments 4,220, app 5,930, tests 1,040 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
-| **Tests** | 91 engine tests and 23 app tests, all passing |
+| **Tests** | 94 engine tests and 23 app tests, all passing |
 | **Experiments** | 19 strategy findings from 25 experiment scripts; millions of simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (guided hand, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
@@ -281,6 +281,17 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Checked page by page:** Claude viewed every page and fixed what it found (a crowded flowchart, a clipped note, four drop diagrams that took a page each and became one 2 x 2 grid, a quotation mark curled the wrong way). Every rule in the chapter was checked against the house rules.
    - **A private home.** Amazon's KDP Select (Kindle Unlimited) wants the ebook to be available only on Amazon, so the book's text doesn't go in this public repository. It lives in its own private repository, in the book/ folder, which this one ignores. The outline stays public here.
 
+## Phase 17: A stronger Hard bot (2 Dec)
+
+100. **The Hard bot reads the calls.** With the book on hold, Alex made the bots the first priority: "The quality of this app is highly dependent on the quality of the bot play." Alex had noticed the Hard bot sometimes going outside with a low card where it should have drawn trumps, and asked what the bots do before they play a card.
+   - **How the Hard bot chooses a card:** it imagines 40 deals of the cards it can't see, consistent with everything it has seen (every card played, who couldn't follow suit, the upcard the dealer picked up). In each, it tries every card it could play and plays the hand out, then plays the card that scored best on average. It never sees anyone's cards.
+   - **The gap Alex spotted:** the imagined deals ignored the calls. A real player knows the maker holds trumps and that players who passed are short of them; the bot shared the cards out at random. That makes drawing trumps look less useful than it is.
+   - **The fix:** the bot now keeps only imagined deals in which everyone would have made the calls they actually made, as the hand review already did. Over 20,400 games against the old Hard bot, on the same deals with seats swapped, it **won 52.6% (±0.7%)**, and its makers led a trump on the first trick in **67%** of hands instead of 59%. It found enough deals that fit in 98% of its decisions; for the rest (unusual calls) it falls back to the old way. It thinks for about 14 thousandths of a second a card in the browser (at most 65), so it still feels instant.
+   - **Two bugs found on the way:**
+     - All the bots could make a different call with the same five cards held in a different order. A hand's strength is a sum of values like 0.3, and computers add decimals very slightly differently in a different order, which could tip a hand sitting exactly on a threshold. Bots now see their cards in a fixed order when calling, and the strength is rounded.
+     - The hand review marked every discard as "your choice" and couldn't say which was best: it labelled all discards the same. Each discard now has its own label, so the review (and the practice game's coach) can tell them apart.
+   - **Still to test:** more imagined deals per card, and playing out the imagined hands with the guide's own leads.
+
 ---
 
 ## How we worked: the pattern behind every step
@@ -316,11 +327,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ## Next steps
 
-1. **Round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more, as was done for the starter lead puzzles.
-2. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
-3. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
-4. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
-5. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
+1. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
+2. **Round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more, as was done for the starter lead puzzles.
+3. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
+4. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
+5. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
+6. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
 
 ---
 
@@ -338,6 +350,6 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 10. **Teaching:** first hand, coached practice game, calling quizzes and card-play puzzles with "two views", hand review
 11. **Brand:** the chough on the Joker, the name Proper Euchre, and its own address, propereuchre.com
 12. **How we worked:** the build → test → check → ship loop; who did what
-13. **By the numbers:** 139 commits, 13,100 lines, 114 tests, 19 findings, 19 days
+13. **By the numbers:** 141 commits, 13,100 lines, 117 tests, 19 findings, 19 days
 14. **Lessons**
 15. **What's next:** multiplayer, a name

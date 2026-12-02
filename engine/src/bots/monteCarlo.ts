@@ -18,6 +18,7 @@ import { scoreHand } from '../scoring.ts';
 import { createRng, shuffle, type Rng } from '../rng.ts';
 import { knowledgeOf } from './knowledge.ts';
 import { DEFAULT_PARAMS, ruleBot, type RuleBotParams } from './ruleBot.ts';
+import { callsFitter } from './callFit.ts';
 
 export interface MonteCarloOptions {
   /** Number of imagined deals per decision. More = stronger but slower. */
@@ -25,9 +26,16 @@ export interface MonteCarloOptions {
   /** Rule-bot settings for bidding and for playing out the imagined hands. */
   params: RuleBotParams;
   seed: number;
+  /**
+   * Keep only imagined deals in which everyone would have made the calls they did (Dec 2026).
+   * Off by default: the deals then ignore the calls, as the bot always did before.
+   */
+  fitCalls?: boolean;
+  /** Most deals to try per decision when looking for ones that fit the calls, per deal wanted. */
+  fitTries?: number;
 }
 
-const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1 };
+const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1, fitCalls: false, fitTries: 30 };
 
 export function monteCarloBot(options: Partial<MonteCarloOptions> = {}, name = 'MonteCarlo'): Agent {
   const o = { ...DEFAULTS, ...options };
@@ -153,13 +161,41 @@ function rollout(state: PlayState, seat: Seat, policy: Agent, v: PlayView): numb
   return result.team === teamOf(seat) ? result.points : -result.points;
 }
 
+/** Fewer deals than this fit the calls, and the calls are ignored for this decision. */
+const MIN_FITTING_SHARE = 0.25;
+
+/** How often the calls were used (for experiments): decisions with and without enough fitting deals. */
+export const fitStats = { fitted: 0, fellBack: 0 };
+
+/** The deals to try each card in: ones that fit the calls when asked for and enough do, else any. */
+export function imaginedDeals(v: PlayView, o: MonteCarloOptions, rng: Rng, bidder: Agent): Card[][][] {
+  const fits = o.fitCalls ? callsFitter(v, bidder) : null;
+  if (fits) {
+    const fitting: Card[][][] = [];
+    const tries = o.worlds * (o.fitTries ?? 30);
+    for (let i = 0; i < tries && fitting.length < o.worlds; i++) {
+      const hands = sampleWorld(v, rng);
+      if (hands && fits(hands, rng)) fitting.push(hands);
+    }
+    if (fitting.length >= Math.ceil(o.worlds * MIN_FITTING_SHARE)) {
+      fitStats.fitted++;
+      return fitting;
+    }
+    fitStats.fellBack++;
+  }
+  const deals: Card[][][] = [];
+  for (let w = 0; w < o.worlds; w++) {
+    const hands = sampleWorld(v, rng);
+    if (hands) deals.push(hands);
+  }
+  return deals;
+}
+
 function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent): Card {
   if (v.legal.length === 1) return v.legal[0]!;
   const totals = new Map<string, number>(v.legal.map((c) => [cardId(c), 0]));
   let worlds = 0;
-  for (let w = 0; w < o.worlds; w++) {
-    const hands = sampleWorld(v, rng);
-    if (!hands) continue;
+  for (const hands of imaginedDeals(v, o, rng, policy)) {
     worlds++;
     const start = stateForWorld(v, hands);
     // Same world for every candidate card, so the comparison is fair.

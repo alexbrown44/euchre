@@ -1,7 +1,7 @@
 // The bidding quiz ("Would you call?"): its questions, how answers are marked, and the words used
 // to explain them. Questions come from engine/experiments/quiz-bank.ts (see app/scripts/build-bidding-bank.ts).
 
-import { effectiveSuit, isTrump, parseCard, sameColourSuit, SUITS, SUIT_NAME, SUIT_SYMBOL, trumpRank, type Card, type Suit } from '../../../engine/src/cards.ts';
+import { cardId, effectiveSuit, isTrump, parseCard, sameColourSuit, SUITS, SUIT_NAME, SUIT_SYMBOL, trumpRank, type Card, type Suit } from '../../../engine/src/cards.ts';
 import { bennyDealerShouldGoAlone, bestAfterPickup } from '../../../engine/src/bots/evaluate.ts';
 import { leftOf, partnerOf, type Seat } from '../../../engine/src/deal.ts';
 import type { BidAction } from '../../../engine/src/bidding.ts';
@@ -47,7 +47,9 @@ export interface BankQuestion {
 export const CLOSE = 0.05;
 
 export const actionKey = (a: BidAction): string =>
-  a.type === 'pass' ? 'pass' : a.type === 'orderUp' ? `orderUp${a.alone ? '-alone' : ''}` : a.type === 'name' ? `name-${a.suit}${a.alone ? '-alone' : ''}` : a.type;
+  a.type === 'pass' ? 'pass' : a.type === 'orderUp' ? `orderUp${a.alone ? '-alone' : ''}` : a.type === 'name' ? `name-${a.suit}${a.alone ? '-alone' : ''}`
+    // Each discard its own key, so the hand review can tell them apart (2 Dec 2026).
+    : a.type === 'discard' ? `discard-${cardId(a.card)}` : a.type;
 
 export function roleOf(seat: Seat, dealer: Seat): Role {
   if (seat === dealer) return 'dealer';

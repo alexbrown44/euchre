@@ -46,7 +46,10 @@ export function strength(hand: readonly Card[], trump: Suit): number {
   }
   // Voids let you trump in, but only if you have trumps to do it with.
   if (trumpCount >= 2) score += 0.5 * features(hand, trump).voids;
-  return score;
+  // Rounded, so the order the cards are held in can't change it: adding values like 0.3 in a
+  // different order gives slightly different totals, which could tip a hand sitting exactly on
+  // a threshold either way (found 2 Dec 2026).
+  return Math.round(score * 1000) / 1000;
 }
 
 /** Card value for throwing away / discarding: lower means less useful. */

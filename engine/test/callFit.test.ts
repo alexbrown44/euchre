@@ -1,0 +1,58 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRng } from '../src/rng.ts';
+import { bidView, playView } from '../src/game.ts';
+import { dealHand, type Seat } from '../src/deal.ts';
+import { applyBidAction, contractOf, startBidding } from '../src/bidding.ts';
+import { applyPlay, startPlay } from '../src/play.ts';
+import { DEFAULT_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
+import { callsFitter } from '../src/bots/callFit.ts';
+import { fitStats, monteCarloBot } from '../src/bots/monteCarlo.ts';
+import { playGame } from '../src/game.ts';
+
+test('the real deal always fits the calls that were made', () => {
+  const bot = ruleBot(DEFAULT_PARAMS);
+  const rng = createRng(7);
+  let checks = 0;
+  for (let h = 0; h < 400; h++) {
+    const deal = dealHand((h % 4) as Seat, rng);
+    let b = startBidding(deal);
+    while (b.turn !== null) b = applyBidAction(b, bot.bid(bidView(b, b.turn, [0, 0], 10)));
+    if (b.phase !== 'done') continue;
+    let p = startPlay(contractOf(b), deal.dealer);
+    while (p.turn !== null) {
+      const v = playView(p, p.turn, [0, 0], 10, deal.upcard, b.history);
+      const fits = callsFitter(v, bot);
+      assert.ok(fits, 'a view with calls gets a check');
+      // The hidden hands as they really are (players sitting out hold nothing in play).
+      const hands = p.hands.map((x, s) => (p.active.includes(s as Seat) ? [...x] : []));
+      // A dealer's hidden discard is guessed, so the real deal fits when the guess is right.
+      let fitted = false;
+      for (let t = 0; t < 300 && !fitted; t++) fitted = fits(hands, rng);
+      assert.ok(fitted, `hand ${h}: the real deal should fit the calls`);
+      checks++;
+      p = applyPlay(p, bot.play(v));
+    }
+  }
+  assert.ok(checks > 1000);
+});
+
+test('a view without calls gets no check', () => {
+  const bot = ruleBot(DEFAULT_PARAMS);
+  const rng = createRng(3);
+  const deal = dealHand(0, rng);
+  let b = startBidding(deal);
+  while (b.turn !== null) b = applyBidAction(b, bot.bid(bidView(b, b.turn, [0, 0], 10)));
+  if (b.phase !== 'done') return;
+  const p = startPlay(contractOf(b), deal.dealer);
+  assert.equal(callsFitter(playView(p, p.turn!, [0, 0], 10, deal.upcard), bot), null);
+});
+
+test('the call-fitting Hard bot plays whole games, and mostly finds deals that fit', () => {
+  fitStats.fitted = 0; fitStats.fellBack = 0;
+  const a = monteCarloBot({ worlds: 20, seed: 1, fitCalls: true }, 'Fit');
+  const b = ruleBot(DEFAULT_PARAMS);
+  for (let g = 0; g < 4; g++) playGame({ agents: [a, b, a, b], target: 10, rng: createRng(g) });
+  assert.ok(fitStats.fitted > 0);
+  assert.ok(fitStats.fitted > fitStats.fellBack * 4, `fitted ${fitStats.fitted}, fell back ${fitStats.fellBack}`);
+});

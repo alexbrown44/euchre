@@ -39,6 +39,8 @@ export function makeBot(level: Difficulty, seed: number): Agent {
     case 'medium':
       return ruleBot(DEFAULT_PARAMS, 'Medium');
     case 'hard':
-      return monteCarloBot({ worlds: 40, params: DEFAULT_PARAMS, seed }, 'Hard');
+      // Imagines only deals that fit the calls made (2 Dec 2026: 52.6% of 20,400 games against
+      // the Hard bot that ignored them, and more trump leads).
+      return monteCarloBot({ worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true }, 'Hard');
   }
 }

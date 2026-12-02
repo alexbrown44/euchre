@@ -5,7 +5,7 @@
 // - The upcard, every call made, and every card played so far (a player may remember these).
 // - Nobody else's hand, the face-down kitty, or the dealer's discard (only the dealer knows it).
 
-import { type Card, type Suit } from './cards.ts';
+import { cardId, type Card, type Suit } from './cards.ts';
 import { chooseFirstDealer, dealHand, leftOf, type Deal, type Seat, type Team } from './deal.ts';
 import {
   applyBidAction, contractOf, legalBidActions, startBidding,
@@ -61,6 +61,11 @@ export interface PlayView {
   legal: Card[];
   score: Score;
   target: number;
+  /**
+   * The calls made this hand, as everyone at the table heard them (another player's discard is
+   * hidden, so only the dealer sees their own). Optional: views built without it leave it out.
+   */
+  calls?: readonly BidEvent[];
 }
 
 export interface Agent {
@@ -77,7 +82,8 @@ export function bidView(state: BiddingState, seat: Seat, score: Score, target: n
     dealer: state.deal.dealer,
     phase: state.phase,
     upcard: state.deal.upcard,
-    hand: blind ? [] : [...state.hands[seat]!],
+    // In a fixed order, so the order cards were dealt in can never change a call (2 Dec 2026).
+    hand: blind ? [] : [...state.hands[seat]!].sort((a, b) => (cardId(a) < cardId(b) ? -1 : cardId(a) > cardId(b) ? 1 : 0)),
     // Only the dealer knows which card was discarded.
     history: state.history.filter((e) => isDealer || e.action.type !== 'discard'),
     trump: state.trump,
@@ -90,7 +96,7 @@ export function bidView(state: BiddingState, seat: Seat, score: Score, target: n
   };
 }
 
-export function playView(state: PlayState, seat: Seat, score: Score, target: number, upcard: Card): PlayView {
+export function playView(state: PlayState, seat: Seat, score: Score, target: number, upcard: Card, calls?: readonly BidEvent[]): PlayView {
   const c = state.contract;
   return {
     seat,
@@ -111,6 +117,7 @@ export function playView(state: PlayState, seat: Seat, score: Score, target: num
     legal: state.turn === seat ? legalPlays(state) : [],
     score,
     target,
+    ...(calls ? { calls: calls.filter((e) => seat === state.dealer || e.action.type !== 'discard') } : {}),
   };
 }
 
@@ -161,7 +168,7 @@ export function finishHand(start: BiddingState, agents: readonly Agent[], score:
   let play = startPlay(contract, deal.dealer);
   while (play.turn !== null) {
     const seat = play.turn;
-    const card = agents[seat]!.play(playView(play, seat, score, target, deal.upcard));
+    const card = agents[seat]!.play(playView(play, seat, score, target, deal.upcard, bidding.history));
     play = applyPlay(play, card);
   }
 

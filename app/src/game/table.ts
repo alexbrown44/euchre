@@ -160,7 +160,7 @@ export function botMove(s: TableState, agent: Agent): TableState {
   const seat = turnOf(s);
   if (seat === null) return s;
   if (s.stage === 'bidding') return applyBid(s, agent.bid(bidView(s.bidding, seat, s.score, s.target)));
-  return applyCard(s, agent.play(playView(s.play!, seat, s.score, s.target, s.bidding.deal.upcard)));
+  return applyCard(s, agent.play(playView(s.play!, seat, s.score, s.target, s.bidding.deal.upcard, s.bidding.history)));
 }
 
 // ---------------------------------------------------------------------------
