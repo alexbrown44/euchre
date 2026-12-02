@@ -320,6 +320,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 2. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
 3. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
 4. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
+5. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
 
 ---
 
