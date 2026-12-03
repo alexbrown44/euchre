@@ -52,6 +52,8 @@ export interface Decision {
   samples: number;
   /** Whether the deals tried fitted the calls (false: too few did, so the calls were ignored). */
   callsFitted: boolean;
+  /** Whether a team was close enough to winning that points past the win weren't counted. */
+  capped: boolean;
 }
 
 /** A decision point: the table as it was when it was your turn, and what you did. */
@@ -116,11 +118,21 @@ const guideBot = ruleBot(DEFAULT_PARAMS);
 const otherBot = ruleBot(LEAGUE_RULE_PARAMS);
 const agentsFor = (seat: Seat): Agent[] => ([0, 1, 2, 3] as Seat[]).map((s) => (s === seat ? guideBot : otherBot));
 
+/**
+ * A hand's points for your team, counting only points that can still matter: a team that needs 1
+ * to win gains nothing more from 2 or 4 (Alex, 3 Dec 2026: the review faulted not going alone when
+ * one point won the game). Away from the end of a game this is the plain net score.
+ */
+function counted(points: number, team: number, seat: Seat, score: Score, target: number): number {
+  const v = Math.min(points, Math.max(1, target - score[team]!));
+  return team === teamOf(seat) ? v : -v;
+}
+
 function playOut(p: PlayState, agents: Agent[], score: Score, target: number, upcard: Card, seat: Seat): number {
   let s = p;
   while (s.turn !== null) s = applyPlay(s, agents[s.turn]!.play(playView(s, s.turn, score, target, upcard)));
   const r = scoreHand(s.contract, makerTricks(s));
-  return r.team === teamOf(seat) ? r.points : -r.points;
+  return counted(r.points, r.team, seat, score, target);
 }
 
 function finishFrom(b: BiddingState, agents: Agent[], score: Score, target: number, seat: Seat): number {
@@ -290,5 +302,6 @@ export function checkTurn(t: Turn, seat: Seat, seed: number): Decision {
     guide,
     samples: n,
     callsFitted,
+    capped: score.some((x) => target - x < 4),
   };
 }

@@ -330,6 +330,10 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **30 added:** 131 of the 150 were clear enough to use, so the bank takes 10 starter and 20 seasoned, with no more than 40% passes, so they don't crowd out the other seats. The 139 existing questions are unchanged. The calling quiz now has **169** hands.
    - **Something to test later:** on 4 of the 20 seasoned hands the simulator calls with only 2 trumps, one of them a Bower, plus outside Aces, where the guide says "pass with 2 and let it be thrown in". The guide's rule comes from the average of all 2-trump hands (Finding 2: −0.23); these are the strongest of them. The quiz shows both views, as it does for other disagreements.
 
+107. **One for out: the review stops asking for loners.** Playing "Play and review", Alex needed one point, held a very strong hand, and rightly didn't go alone. The review marked it as a mistake. The guide's rule is clear (Finding 6): when you need 1 or 2, never go alone, because a plain call made with your partner already wins the game and going alone only adds the risk of a euchre. Two things had missed it:
+   - **The review's arithmetic** counted a loner's 4 points in full. It now counts only the points that can still win the game: needing 1, a made hand, a march and a loner march are all worth 1; the same for the opponents. Away from the end of a game nothing changes. Near the end, the table says "counting only points that can still win the game".
+   - **The coach's calling hint** (also shown in the review as "The guide") came from the written calling rules, which ignored the score. When your team needs 1 or 2 it now drops the loner, or advises against going or defending alone after the call, and says why. Up and Down is always alone, so it's left as it is. The bots already played this way.
+
 ---
 
 ## How we worked: the pattern behind every step

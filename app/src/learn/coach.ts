@@ -13,7 +13,7 @@ import { partnerOf, teamOf } from '../../../engine/src/deal.ts';
 import type { BidAction, BiddingState } from '../../../engine/src/bidding.ts';
 import { legalPlays, type PlayState } from '../../../engine/src/play.ts';
 import { bidView, playView, type Score } from '../../../engine/src/game.ts';
-import { COACH_PARAMS, ruleBot } from '../../../engine/src/bots/ruleBot.ts';
+import { COACH_PARAMS, ruleBot, scoreSituation } from '../../../engine/src/bots/ruleBot.ts';
 import type { TableState } from '../game/table.ts';
 import { actionKey, describeHand, guideChoice, guideRule, optionLabel, type AfterCallSituation, type BankQuestion } from './bidding.ts';
 
@@ -55,10 +55,24 @@ function bidWords(a: BidAction, dealer: boolean, upAndDown: boolean): string {
   }
 }
 
+/**
+ * Playing to the score (Finding 6): when your team needs only 1 or 2 points, a plain call made with
+ * your partner (or a plain euchre) already wins the game, so the guide never goes alone or defends
+ * alone. Null when the score doesn't rule out loners.
+ */
+function noLonersReason(s: TableState, me: Seat): string | null {
+  const sit = scoreSituation(s.score, s.target, me);
+  if (sit !== 'weNeed1' && sit !== 'weNeed2' && sit !== 'bothNeed1') return null;
+  return sit === 'weNeed2'
+    ? 'You need only 2 points to win the game, and a march with your partner, or a euchre, gives you that. Going alone can’t win it any more surely; it only adds the risk of being euchred. The guide: when you need 1 or 2, never go alone.'
+    : 'You need only 1 point to win the game, and any hand your team makes gives you that. Going alone can’t win it any more surely; it only adds the risk of being euchred. The guide: when you need 1 or 2, never go alone.';
+}
+
 function bidHint(s: TableState, me: Seat): Hint {
   const b = s.bidding;
   const dealer = b.deal.dealer;
   const view = bidView(b, me, s.score, s.target);
+  const scoreRule = noLonersReason(s, me);
 
   if (b.phase === 'round1' || b.phase === 'round2') {
     const q: BankQuestion = {
@@ -67,12 +81,17 @@ function bidHint(s: TableState, me: Seat): Hint {
       history: b.history.map((e) => ({ seat: e.seat, action: e.action })),
       options: [], guide: { type: 'pass' }, samples: 0,
     };
-    const choice = guideChoice(q);
+    let choice = guideChoice(q);
+    const upAndDown = b.phase === 'round1' && me === partnerOf(dealer);
     const why = [...describeHand(q), `The guide: ${guideRule(q)}`];
-    if (s.score[0] >= s.target - 2 || s.score[1] >= s.target - 2) {
+    // Up and Down is always alone, so the score can't take the loner out of it.
+    if (scoreRule && !upAndDown && (choice.type === 'orderUp' || choice.type === 'name') && choice.alone) {
+      choice = { ...choice, alone: false };
+      why.push(scoreRule);
+    } else if (s.score[0] >= s.target - 2 || s.score[1] >= s.target - 2) {
       why.push('Near the end of a game the score can change the best call; see "Playing to the score" in the guide.');
     }
-    return { bid: choice, what: bidWords(choice, me === dealer, b.phase === 'round1' && me === partnerOf(dealer) && choice.type !== 'pass'), why };
+    return { bid: choice, what: bidWords(choice, me === dealer, upAndDown && choice.type !== 'pass'), why };
   }
 
   if (b.phase === 'bennyCall') {
@@ -121,7 +140,12 @@ function bidHint(s: TableState, me: Seat): Hint {
     options: [], guide: { type: 'pass' }, samples: 0,
   };
   const advice = guideChoice(q);
-  return { bid: advice, what: optionLabel(q, advice), why: [...describeHand(q), `The guide: ${guideRule(q)}`] };
+  const why = [...describeHand(q), `The guide: ${guideRule(q)}`];
+  if (scoreRule && advice.type === 'goAlone') {
+    const keep: BidAction = { type: 'pass' };
+    return { bid: keep, what: optionLabel(q, keep), why: [...why, scoreRule] };
+  }
+  return { bid: advice, what: optionLabel(q, advice), why };
 }
 
 /** Which going-alone decision this is, for a player with an after-call turn. */

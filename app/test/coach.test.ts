@@ -40,3 +40,26 @@ test('following the coach, every hint is legal and explained', () => {
   }
   assert.ok(hints > 500);
 });
+
+test('needing 1 or 2 to win, the coach never says go alone (except Up and Down)', () => {
+  let found = 0;
+  for (let seed = 1; seed <= 3000 && found < 5; seed++) {
+    const bots = [0, 1, 2, 3].map((i) => makeBot('medium', seed * 10 + i));
+    let s = newGame({ target: 10, names: ['You', 'West', 'Partner', 'East'], seed });
+    while (s.stage === 'bidding' && turnOf(s) !== 0) s = botMove(s, bots[turnOf(s)!]!);
+    if (s.stage !== 'bidding') continue;
+    const h = coachHint(s, 0)!;
+    const alone = h.bid && (h.bid.type === 'orderUp' || h.bid.type === 'name') && h.bid.alone;
+    const upAndDown = s.bidding.phase === 'round1' && s.bidding.deal.dealer === 2;
+    if (!alone || upAndDown) continue;
+    found++;
+    for (const score of [[9, 3], [8, 3], [9, 9]] as const) {
+      const late = coachHint({ ...s, score }, 0)!;
+      assert.equal(actionKey(late.bid!), actionKey({ ...h.bid!, alone: false } as typeof h.bid & object), `score ${score}: ${late.what}`);
+      assert.ok(late.why.some((w) => w.includes('never go alone')));
+    }
+    // They need 1: no change.
+    assert.equal(actionKey(coachHint({ ...s, score: [3, 9] }, 0)!.bid!), actionKey(h.bid!));
+  }
+  assert.ok(found >= 5, `only ${found} loner hints found`);
+});

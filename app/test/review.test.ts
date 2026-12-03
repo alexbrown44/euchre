@@ -36,3 +36,25 @@ test('hand review: your turns are found and each gets a measured verdict', () =>
   assert.ok(checked > 5, `only ${checked} turns checked`);
   console.log(`${checked} turns checked in ${((performance.now() - started) / 1000).toFixed(1)}s`);
 });
+
+test('hand review: needing 1 point, only 1 point counts, so going alone never looks better', () => {
+  let checked = 0;
+  for (let seed = 1; seed <= 400 && checked < 3; seed++) {
+    const s0 = playHand(seed);
+    const s = { ...s0, score: [9, 4] as const, summary: s0.summary && { ...s0.summary, scoreBefore: [9, 4] as const } };
+    for (const [i, t] of turnsOf(s, 0 as Seat).entries()) {
+      if (t.kind !== 'bid') continue;
+      const d = checkTurn(t, 0 as Seat, seed * 100 + i);
+      const alone = d.options.filter((o) => o.key.endsWith('-alone'));
+      if (alone.length === 0) continue;
+      checked++;
+      assert.ok(d.capped);
+      for (const o of [...d.options]) assert.ok(o.mean <= 1 + 1e-9, `${o.label}: ${o.mean}`);
+      for (const a of alone) {
+        const partner = d.options.find((o) => o.key === a.key.replace(/-alone$/, ''))!;
+        assert.ok(a.mean <= partner.mean + 1e-9, `${a.label} ${a.mean} beats ${partner.label} ${partner.mean}`);
+      }
+    }
+  }
+  assert.ok(checked >= 3, `only ${checked} turns with a loner option`);
+});

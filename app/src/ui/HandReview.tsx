@@ -70,7 +70,9 @@ export function HandReview({ table, me, onClose }: { table: TableState; me: Seat
                   </span>
                 </summary>
                 <table className="bid-results">
-                  <caption>Average points per hand for your team</caption>
+                  <caption>
+                    Average points per hand for your team{d.capped && ', counting only points that can still win the game'}
+                  </caption>
                   <tbody>
                     {d.options.map((o) => (
                       <tr key={o.key} className={o.key === d.yourKey ? 'bid-chosen' : ''}>
