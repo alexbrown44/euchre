@@ -9,14 +9,14 @@
 // Bidding is delegated to the rule bot (with whatever settings are given); this bot improves
 // card play, which is where the rule bots are weakest.
 
-import { cardId, effectiveSuit, sameCard, type Card, type Suit } from '../cards.ts';
+import { cardId, effectiveSuit, isTrump, sameCard, trumpRank, type Card, type Suit } from '../cards.ts';
 import { teamOf, type Seat } from '../deal.ts';
 import type { Contract } from '../bidding.ts';
 import { playView, type Agent, type PlayView } from '../game.ts';
 import { applyPlay, makerTricks, type PlayState } from '../play.ts';
 import { scoreHand } from '../scoring.ts';
 import { createRng, shuffle, type Rng } from '../rng.ts';
-import { knowledgeOf } from './knowledge.ts';
+import { highestUnseenTrump, knowledgeOf, unseenTrumpCount } from './knowledge.ts';
 import { DEFAULT_PARAMS, ruleBot, type RuleBotParams } from './ruleBot.ts';
 import { callsFitter } from './callFit.ts';
 
@@ -33,6 +33,12 @@ export interface MonteCarloOptions {
   fitCalls?: boolean;
   /** Most deals to try per decision when looking for ones that fit the calls, per deal wanted. */
   fitTries?: number;
+  /**
+   * A fixed rule (Alex's question, 2 Dec 2026): a maker on lead whose highest trump is the best
+   * one still out leads it, while the opponents may still hold a trump. Not against a lone
+   * defender (Finding 13: don't draw). Off by default.
+   */
+  bossTrumpLead?: boolean;
 }
 
 const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1, fitCalls: false, fitTries: 30 };
@@ -191,8 +197,23 @@ export function imaginedDeals(v: PlayView, o: MonteCarloOptions, rng: Rng, bidde
   return deals;
 }
 
+/** The maker's boss trump to lead, if bossTrumpLead applies here. */
+export function bossTrumpToLead(v: PlayView): Card | null {
+  if (v.current.plays.length > 0 || teamOf(v.seat) !== v.makerTeam || v.loneDefender !== null) return null;
+  const trumps = v.legal.filter((c) => isTrump(c, v.trump));
+  if (trumps.length === 0) return null;
+  const k = knowledgeOf(v);
+  if (unseenTrumpCount(k, v.trump) === 0) return null;
+  const top = trumps.reduce((a, c) => (trumpRank(c, v.trump) > trumpRank(a, v.trump) ? c : a));
+  return trumpRank(top, v.trump) > highestUnseenTrump(k, v.trump) ? top : null;
+}
+
 function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent): Card {
   if (v.legal.length === 1) return v.legal[0]!;
+  if (o.bossTrumpLead) {
+    const boss = bossTrumpToLead(v);
+    if (boss) return boss;
+  }
   const totals = new Map<string, number>(v.legal.map((c) => [cardId(c), 0]));
   let worlds = 0;
   for (const hands of imaginedDeals(v, o, rng, policy)) {

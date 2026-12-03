@@ -7,7 +7,8 @@ import { applyBidAction, contractOf, startBidding } from '../src/bidding.ts';
 import { applyPlay, startPlay } from '../src/play.ts';
 import { DEFAULT_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
 import { callsFitter } from '../src/bots/callFit.ts';
-import { fitStats, monteCarloBot } from '../src/bots/monteCarlo.ts';
+import { bossTrumpToLead, fitStats, monteCarloBot } from '../src/bots/monteCarlo.ts';
+import { cardId } from '../src/cards.ts';
 import { playGame } from '../src/game.ts';
 
 test('the real deal always fits the calls that were made', () => {
@@ -55,4 +56,28 @@ test('the call-fitting Hard bot plays whole games, and mostly finds deals that f
   for (let g = 0; g < 4; g++) playGame({ agents: [a, b, a, b], target: 10, rng: createRng(g) });
   assert.ok(fitStats.fitted > 0);
   assert.ok(fitStats.fitted > fitStats.fellBack * 4, `fitted ${fitStats.fitted}, fell back ${fitStats.fellBack}`);
+});
+
+test('with bossTrumpLead, a maker on lead always leads the best trump still out', () => {
+  const rule = monteCarloBot({ worlds: 8, params: DEFAULT_PARAMS, seed: 3, fitCalls: true, bossTrumpLead: true });
+  const rng = createRng(11);
+  let applied = 0;
+  for (let h = 0; h < 300; h++) {
+    const deal = dealHand((h % 4) as Seat, rng);
+    let b = startBidding(deal);
+    while (b.turn !== null) b = applyBidAction(b, rule.bid(bidView(b, b.turn, [0, 0], 10)));
+    if (b.phase !== 'done') continue;
+    let p = startPlay(contractOf(b), deal.dealer);
+    while (p.turn !== null) {
+      const v = playView(p, p.turn, [0, 0], 10, deal.upcard, b.history);
+      const card = rule.play(v);
+      const boss = bossTrumpToLead(v);
+      if (boss) {
+        applied++;
+        assert.equal(cardId(card), cardId(boss));
+      }
+      p = applyPlay(p, card);
+    }
+  }
+  assert.ok(applied > 50);
 });

@@ -16,7 +16,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | **Commits** | 138, on 14 different days |
 | **Code** | About 13,100 lines: game engine 1,940, experiments 4,220, app 5,930, tests 1,040 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
-| **Tests** | 94 engine tests and 23 app tests, all passing |
+| **Tests** | 95 engine tests and 23 app tests, all passing |
 | **Experiments** | 19 strategy findings from 25 experiment scripts; millions of simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (guided hand, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
@@ -300,7 +300,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Going alone in round two:** the guide said 4+ trumps. Alex was right on most hands, and the numbers sharpened the rule: **4+ trumps including the Benny or a Bower, or 3 including two of them plus an off-suit Ace.**
    - **Two trumps in next:** Alex would pass where the guide names. The numbers backed the guide (from the dealer's left the two are level), so that rule stays.
    - **Into the app:** the guide, the coach and the quiz's "guide's view" follow the new rules, and so do the Regular and League bots' calls. Regular bots with the new rules beat the old ones in **50.4% of 200,000 games (±0.2%)**.
-   - **Why it matters:** the expert's table sense caught two rules the simulator could improve, and the simulator showed which part of his instinct to keep. Each side checked the other.
+   - **Why it matters:** the expert's table sense caught two rules the simulator could improve, and the simulator showed which part of his instinct to keep. Each side checked the other.
+
+103. **The League bot always draws with the best trump.** Alex asked whether the League bot, as a maker on lead holding the best trump still out, always leads it. It didn't: that lead was its starting choice, but it played another card whenever its 40 imagined deals scored that card higher. Claude tested making it a fixed rule.
+   - **The result:** over 20,400 games on the same deals, the League bot with the fixed rule won **50.2% (±0.7%)**, no measurable difference. The bot already led the best trump 92% of the time the rule applied (93% on the opening lead), and the other leads weren't costing it games.
+   - **The decision:** Alex chose the fixed rule anyway. It costs nothing, matches what a good league player expects, and makes the League bot a predictable partner: not drawing with the best trump looks like a mistake at the table, even when it isn't.
+   - **A lesson on long runs:** the test ran overnight on a laptop on battery, which Windows slowed to a crawl. It finished quickly once plugged in. Long experiments now need the power cable, and should report progress as they go.
 
 ---
 
