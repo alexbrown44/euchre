@@ -35,8 +35,9 @@ export interface MonteCarloOptions {
   fitTries?: number;
   /**
    * A fixed rule (Alex's question, 2 Dec 2026): a maker on lead whose highest trump is the best
-   * one still out leads it, while the opponents may still hold a trump. Not against a lone
-   * defender (Finding 13: don't draw). Off by default.
+   * one still out leads it, while the opponents may still hold a trump. Against a lone defender
+   * the makers don't draw (Finding 13), except to cash their last trump when it's the best one
+   * still out, as the guide says. Off by default.
    */
   bossTrumpLead?: boolean;
 }
@@ -199,10 +200,15 @@ export function imaginedDeals(v: PlayView, o: MonteCarloOptions, rng: Rng, bidde
 
 /** The maker's boss trump to lead, if bossTrumpLead applies here. */
 export function bossTrumpToLead(v: PlayView): Card | null {
-  if (v.current.plays.length > 0 || teamOf(v.seat) !== v.makerTeam || v.loneDefender !== null) return null;
+  if (v.current.plays.length > 0 || teamOf(v.seat) !== v.makerTeam) return null;
   const trumps = v.legal.filter((c) => isTrump(c, v.trump));
   if (trumps.length === 0) return null;
   const k = knowledgeOf(v);
+  if (v.loneDefender !== null) {
+    // Against a lone defender: only the last trump, and only when it's the best still out.
+    const last = trumps.length === 1 && v.makerLoner === null ? trumps[0]! : null;
+    return last && trumpRank(last, v.trump) > highestUnseenTrump(k, v.trump) ? last : null;
+  }
   if (unseenTrumpCount(k, v.trump) === 0) return null;
   const top = trumps.reduce((a, c) => (trumpRank(c, v.trump) > trumpRank(a, v.trump) ? c : a));
   return trumpRank(top, v.trump) > highestUnseenTrump(k, v.trump) ? top : null;

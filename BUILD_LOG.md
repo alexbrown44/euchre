@@ -305,6 +305,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 103. **The League bot always draws with the best trump.** Alex asked whether the League bot, as a maker on lead holding the best trump still out, always leads it. It didn't: that lead was its starting choice, but it played another card whenever its 40 imagined deals scored that card higher. Claude tested making it a fixed rule.
    - **The result:** over 20,400 games on the same deals, the League bot with the fixed rule won **50.2% (±0.7%)**, no measurable difference. The bot already led the best trump 92% of the time the rule applied (93% on the opening lead), and the other leads weren't costing it games.
    - **The decision:** Alex chose the fixed rule anyway. It costs nothing, matches what a good league player expects, and makes the League bot a predictable partner: not drawing with the best trump looks like a mistake at the table, even when it isn't.
+   - **Against a lone defender:** the makers don't draw trumps there (Finding 13), so the rule leaves that out, which Alex liked. At his request it does cover the guide's one exception: cash your last trump when it's the best one still out. Too rare a spot to measure; it's there so the League bot always plays as the guide says.
    - **A lesson on long runs:** the test ran overnight on a laptop on battery, which Windows slowed to a crawl. It finished quickly once plugged in. Long experiments now need the power cable, and should report progress as they go.
 
 ---
