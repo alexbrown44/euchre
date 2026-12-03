@@ -104,6 +104,14 @@ h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .setup fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .setup legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+.levels-compare { margin-top: 6px; font-size: 14px; }
+.levels-compare summary { cursor: pointer; font-weight: 700; color: var(--felt); }
+.levels-compare p { margin: 6px 0; }
+.levels-compare ul { margin: 6px 0; padding-left: 18px; }
+.levels-compare li { margin-bottom: 3px; }
+.levels-compare-note { color: var(--muted); font-size: 13px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .levels-compare summary { color: var(--gold); } }
+:root[data-theme='dark'] .levels-compare summary { color: var(--gold); }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .seg button { border: 0; background: transparent; color: var(--ink); padding: 10px 6px; min-height: 44px; cursor: pointer; font-weight: 600; }
 .seg button + button { border-left: 1px solid var(--line); }

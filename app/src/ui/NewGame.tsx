@@ -50,6 +50,19 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
             ))}
           </div>
           <p className="hint">{DIFFICULTIES.find((d) => d.id === settings.difficulty)!.blurb}</p>
+          <details className="levels-compare">
+            <summary>How much stronger is each level?</summary>
+            <p>We had the bots play each other thousands of times, in games to 10:</p>
+            <ul>
+              <li><strong>Regular</strong> beat <strong>Beginner</strong> in 72 games out of 100.</li>
+              <li><strong>League</strong> beat <strong>Regular</strong> in 62 games out of 100.</li>
+              <li><strong>League</strong> beat <strong>Beginner</strong> in 80 games out of 100.</li>
+            </ul>
+            <p className="levels-compare-note">
+              Even League bots lose some games to Beginners: in Euchre, the cards you&apos;re dealt decide a lot. Your partner is a bot of the same level, so
+              a stronger level gives you a stronger partner as well as stronger opponents.
+            </p>
+          </details>
         </fieldset>
 
         <fieldset>
