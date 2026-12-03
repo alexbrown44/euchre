@@ -313,6 +313,17 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **One hand left out:** on one dealer hand (the Benny, K♥, A♣, K♠ and J♠, with the 10♥ turned up), accepting the guide's answer made every choice right, so there was nothing left to learn from it. The calling quiz now has 139 hands.
    - **Why:** the simulator is a strong guide but not the last word. Where an experienced league player disagrees and the gap is modest, marking the player wrong would teach the wrong lesson.
 
+105. **How far apart the three bot levels are.** Alex asked how much better each level is. Claude played the app's bots, exactly as the app builds them, team against team on the same deals with seats swapped, in games to 10:
+
+   | Match | Games | Stronger team wins | Points a hand ahead |
+   |---|---:|---:|---:|
+   | Regular v Beginner | 200,000 | **72%** (±0.2%) | +0.26 |
+   | League v Regular | 12,000 | **62%** (±0.9%) | +0.15 |
+   | League v Beginner | 12,000 | **80%** (±0.7%) | +0.38 |
+
+   - **Each step up is a real step:** Regular beats Beginner in nearly 3 games of 4; League beats Regular in about 5 games of 8, and Beginner in 4 of 5.
+   - **The gaps add up:** a quarter of a point a hand from Beginner to Regular, and another sixth from Regular to League. Most of a game's points come from the cards dealt, which is why even League bots lose 1 game in 5 to Beginners.
+
 ---
 
 ## How we worked: the pattern behind every step
