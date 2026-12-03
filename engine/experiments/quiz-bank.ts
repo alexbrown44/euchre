@@ -10,7 +10,9 @@
 // Score is 0-0 in a game to 10 for every question, so the score never changes the answer.
 //
 // Usage:
-//   node experiments/quiz-bank.ts run [spots=40] [first=0] [samples=200] [worlds=16] [round2Share=0.5]
+//   node experiments/quiz-bank.ts run [spots=40] [first=0] [samples=200] [worlds=16] [round2Share=0.5] [only]
+//     only = dealer2: every spot is the dealer's round-two turn (rare in random deals, as it needs
+//     seven passes; added 3 Dec 2026 because the quiz had none). Saved as quiz-bank-d2-from<first>.json.
 //   node experiments/quiz-bank.ts combine results/quiz-bank-from*.json
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -95,7 +97,9 @@ function replay(deal: Deal, history: readonly BidEvent[], bidder: Agent): Biddin
   return b;
 }
 
-function run(spots: number, first: number, samples: number, worlds: number, round2Share: number): void {
+function run(spots: number, first: number, samples: number, worlds: number, round2Share: number, only: string): void {
+  const dealer2 = only === 'dealer2';
+  const file = dealer2 ? `results/quiz-bank-d2-from${first}.json` : `results/quiz-bank-from${first}.json`;
   const out: QuizSpot[] = [];
   const rng = createRng(31_000_000 + first);
   const bidder = ruleBot(LEAGUE_RULE_PARAMS);
@@ -105,14 +109,14 @@ function run(spots: number, first: number, samples: number, worlds: number, roun
     ([0, 1, 2, 3] as Seat[]).map((s) => monteCarloBot({ worlds, params: s === seat ? DEFAULT_PARAMS : LEAGUE_RULE_PARAMS, seed: seed++ }));
 
   let made = 0;
-  for (let attempt = 0; made < spots && attempt < spots * 200; attempt++) {
+  for (let attempt = 0; made < spots && attempt < spots * 2000; attempt++) {
     const dealer = Math.floor(rng() * 4) as Seat;
     const deal = dealHand(dealer, rng);
     if (deal.upcard.kind !== 'suited') continue;
-    const seat = Math.floor(rng() * 4) as Seat;
+    const seat = dealer2 ? dealer : (Math.floor(rng() * 4) as Seat);
     // League bots bid until it's the chosen player's turn in the chosen round. For a round-two
     // spot, the player's own round-one turn is played by the league bot too (it must be a pass).
-    const wantRound = rng() < round2Share ? 'round2' : 'round1';
+    const wantRound = dealer2 || rng() < round2Share ? 'round2' : 'round1';
     let b = startBidding(deal);
     while (b.turn !== null && (b.phase === 'round1' || b.phase === 'round2') && !(b.turn === seat && b.phase === wantRound)) {
       b = applyBidAction(b, bidder.bid(bidView(b, b.turn, SCORE, TARGET)));
@@ -164,7 +168,7 @@ function run(spots: number, first: number, samples: number, worlds: number, roun
     made++;
     // Saved after every spot, so a long run can be stopped early without losing work.
     mkdirSync('results', { recursive: true });
-    writeFileSync(`results/quiz-bank-from${first}.json`, JSON.stringify(out));
+    writeFileSync(file, JSON.stringify(out));
     process.stdout.write(`spot ${made}/${spots} (${n} redeals)\n`);
   }
 }
@@ -177,5 +181,5 @@ function combine(files: string[]): void {
 }
 
 if (process.argv[2] === 'combine') combine(process.argv.slice(3));
-else run(Number(process.argv[3] ?? 40), Number(process.argv[4] ?? 0), Number(process.argv[5] ?? 200), Number(process.argv[6] ?? 16), Number(process.argv[7] ?? 0.5));
+else run(Number(process.argv[3] ?? 40), Number(process.argv[4] ?? 0), Number(process.argv[5] ?? 200), Number(process.argv[6] ?? 16), Number(process.argv[7] ?? 0.5), process.argv[8] ?? '');
 

@@ -46,14 +46,31 @@ for (const s of spots) {
   chosen.push(q);
 }
 
+/**
+ * The dealer's round-two spots, simulated on their own (3 Dec 2026: random deals almost never reach
+ * them, as they need seven passes). Ids b200 and up. Capped per level so they don't crowd out the
+ * other seats; the rest of the bank is chosen exactly as before.
+ */
+const isDealer2Run = (q: BankQuestion) => Number(q.id.slice(1, q.id.indexOf('-'))) >= 200;
+const DEALER2_PER_LEVEL: Record<Level, number> = { beginner: 10, seasoned: 20 };
+
 // Keep "pass" from dominating: most random hands are passes.
 const bank: BankQuestion[] = [];
 for (const level of ['beginner', 'seasoned'] as Level[]) {
-  const qs = chosen.filter((q) => q.level === level);
-  const calls = qs.filter((q) => bestOption(q).action.type !== 'pass');
-  const passes = qs.filter((q) => bestOption(q).action.type === 'pass');
-  const maxPasses = Math.floor((calls.length * MAX_PASS) / (1 - MAX_PASS));
-  bank.push(...calls, ...passes.slice(0, maxPasses));
+  for (const dealer2 of [false, true]) {
+    const qs = chosen.filter((q) => q.level === level && isDealer2Run(q) === dealer2);
+    const calls = qs.filter((q) => bestOption(q).action.type !== 'pass');
+    const passes = qs.filter((q) => bestOption(q).action.type === 'pass');
+    if (!dealer2) {
+      const maxPasses = Math.floor((calls.length * MAX_PASS) / (1 - MAX_PASS));
+      bank.push(...calls, ...passes.slice(0, maxPasses));
+    } else {
+      const cap = DEALER2_PER_LEVEL[level];
+      const nPasses = Math.min(passes.length, Math.floor(cap * MAX_PASS));
+      const nCalls = Math.min(calls.length, cap - nPasses);
+      bank.push(...calls.slice(0, nCalls), ...passes.slice(0, cap - nCalls));
+    }
+  }
 }
 // Hands where an experienced league player backed the guide's choice over the simulator's
 // (Alex's review of the quiz, 2 Dec 2026): the guide's choice counts as right too. Marked after

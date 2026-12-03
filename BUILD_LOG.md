@@ -112,7 +112,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 34. **Two tracks**, for beginners and for seasoned players ("Learn" renamed "Learn & improve" so it reads as for both).
 35. **The strategy guide inside the app**, and a **rules quiz** (39 questions).
-36. **"Would you call?"**: real calling decisions, each measured by playing the hand out 300 ways. Starter and seasoned levels, 139 questions from 226 spots.
+36. **"Would you call?"**: real calling decisions, each measured by playing the hand out 300 ways. Starter and seasoned levels, 139 questions from 226 spots (169 after step 106).
 37. **Two views:** where the guide's rule of thumb and the simulator disagree, the quiz shows both and explains why they can differ (Alex's request).
 38. **A fix:** "the guide's view" first came from the Medium bot, which sometimes contradicted the written guide. Replaced with the written guide's own rules.
 
@@ -325,6 +325,11 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The gaps add up:** a quarter of a point a hand from Beginner to Regular, and another sixth from Regular to League. Most of a game's points come from the cards dealt, which is why even League bots lose 1 game in 5 to Beginners.
    - **In the app:** at Alex's request, the "Play against bots" screen has a short "How do the levels differ?" note under the level buttons: what each level does, and these results in plain words.
 
+106. **Questions for the dealer in round two.** The calling quiz had **none** where you are the dealer, last to speak in round two: of 226 random spots only one reached that turn, because it needs seven passes in a row, and it was too close to call. So the "Round two, the dealer last to speak" practice round was empty.
+   - **A targeted run:** the generator gained a mode that always deals to the dealer's round-two turn. 150 spots, measured the same way as the rest (the hidden cards redealt up to 200 ways, each choice played out), in about 10 minutes on 10 cores.
+   - **30 added:** 131 of the 150 were clear enough to use, so the bank takes 10 starter and 20 seasoned, with no more than 40% passes, so they don't crowd out the other seats. The 139 existing questions are unchanged. The calling quiz now has **169** hands.
+   - **Something to test later:** on 4 of the 20 seasoned hands the simulator calls with only 2 trumps, one of them a Bower, plus outside Aces, where the guide says "pass with 2 and let it be thrown in". The guide's rule comes from the average of all 2-trump hands (Finding 2: −0.23); these are the strongest of them. The quiz shows both views, as it does for other disagreements.
+
 ---
 
 ## How we worked: the pattern behind every step
@@ -361,7 +366,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 ## Next steps
 
 1. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-2. **Round-two dealer calling questions:** they come up less often, so the bank has fewer of them; a targeted run could add more, as was done for the starter lead puzzles.
+2. **The dealer in round two with 2 trumps:** test whether a Bower plus outside Aces is worth calling (step 106).
 3. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
 4. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
 5. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.

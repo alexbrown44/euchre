@@ -6,16 +6,16 @@ A choice counts as right if it is the best, or within 0.05 points a hand of it (
 
 | | Starter | Seasoned |
 |---|---:|---:|
-| Questions | 50 | 89 |
-| Answer is a call | 30 | 54 |
-| Answer is alone | 15 | 21 |
-| The guide's rule of thumb gets it wrong | 0 | 11 |
+| Questions | 60 | 109 |
+| Answer is a call | 36 | 66 |
+| Answer is alone | 16 | 24 |
+| The guide's rule of thumb gets it wrong | 0 | 17 |
 
-226 spots were simulated; 2 were dropped because the choices were too close to call, and some plain passes were left out so passing doesn't dominate.
+376 spots were simulated; 2 were dropped because the choices were too close to call, and some plain passes were left out so passing doesn't dominate.
 
 If an answer looks wrong for our league, note its number and I'll look at it.
 
-**Where the guide's rule of thumb and the simulator disagree** (worth a look, both for the quiz and for the guide): Q8, Q37, Q38, Q42, Q45, Q47, Q48, Q52, Q53, Q56, Q58, Q62, Q66, Q72, Q78, Q82, Q86, Q87.
+**Where the guide's rule of thumb and the simulator disagree** (worth a look, both for the quiz and for the guide): Q8, Q37, Q38, Q42, Q45, Q47, Q48, Q52, Q53, Q56, Q58, Q62, Q66, Q72, Q78, Q82, Q83, Q86, Q88, Q89, Q91, Q94, Q106, Q107.
 
 ## Starter questions
 
@@ -531,7 +531,176 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Order it up | −1.51 |  |
 | Order it up, alone | −2.70 |  |
 
-### S41 · Round one, you are on the dealer's right
+### S41 · Round two, you are the dealer
+
+- **Your hand:** A♠ 10♠ 10♥ 10♦ 9♦ · **Turned down:** K♣ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 2 trumps, and no off-suit Ace.
+- With diamonds as trumps you'd have 2 trumps, and an off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Spades ♠ | −0.77 |  |
+| Diamonds ♦ | −1.11 |  |
+| Hearts ♥ | −1.57 |  |
+| Diamonds ♦, alone | −1.89 |  |
+| Spades ♠, alone | −2.00 |  |
+| Hearts ♥, alone | −2.00 |  |
+
+### S42 · Round two, you are the dealer
+
+- **Your hand:** Q♠ K♦ Q♦ 10♣ 9♣ · **Turned down:** A♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With diamonds as trumps you'd have 2 trumps, and no off-suit Ace.
+- With clubs as trumps you'd have 2 trumps, and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Diamonds ♦ | −0.95 |  |
+| Clubs ♣ | −1.41 |  |
+| Spades ♠ | −1.68 |  |
+| Clubs ♣, alone | −1.89 |  |
+| Spades ♠, alone | −1.97 |  |
+| Diamonds ♦, alone | −2.00 |  |
+
+### S43 · Round two, you are the dealer
+
+- **Your hand:** J♠ K♥ J♥ 10♣ 9♣ · **Turned down:** 10♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With clubs as trumps you'd have 3 trumps (including the Left Bower), and no off-suit Ace.
+- With hearts as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
+- **Answer:** Clubs ♣ · guide's rule: Clubs ♣ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Clubs ♣ | +0.67 | best |
+| Clubs ♣, alone | +0.01 |  |
+| Pass | +0.00 |  |
+| Hearts ♥ | −0.48 |  |
+| Diamonds ♦ | −1.63 |  |
+| Hearts ♥, alone | −1.88 |  |
+| Diamonds ♦, alone | −1.99 |  |
+
+### S44 · Round two, you are the dealer
+
+- **Your hand:** 9♥ A♦ K♦ 10♦ K♣ · **Turned down:** A♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With diamonds as trumps you'd have 3 trumps, and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Diamonds ♦ | −0.43 |  |
+| Clubs ♣ | −0.66 |  |
+| Diamonds ♦, alone | −1.34 |  |
+| Hearts ♥ | −1.47 |  |
+| Hearts ♥, alone | −1.85 |  |
+| Clubs ♣, alone | −1.93 |  |
+
+### S45 · Round two, you are the dealer
+
+- **Your hand:** A♥ A♦ J♦ 9♦ 10♣ · **Turned down:** 9♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With diamonds as trumps you'd have 3 trumps (including the Right Bower), and an off-suit Ace.
+- With hearts as trumps you'd have 2 trumps (including the Left Bower), and an off-suit Ace.
+- **Answer:** Diamonds ♦ · guide's rule: Diamonds ♦ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Diamonds ♦ | +0.81 | best |
+| Diamonds ♦, alone | +0.35 |  |
+| Pass | +0.00 |  |
+| Clubs ♣ | −0.34 |  |
+| Hearts ♥ | −0.36 |  |
+| Clubs ♣, alone | −1.46 |  |
+| Hearts ♥, alone | −1.49 |  |
+
+### S46 · Round two, you are the dealer
+
+- **Your hand:** J♥ 10♥ J♦ A♣ 9♣ · **Turned down:** J♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With hearts as trumps you'd have 3 trumps (including the Right Bower and the Left Bower), and an off-suit Ace.
+- With diamonds as trumps you'd have 2 trumps (including the Left Bower and the Right Bower), and an off-suit Ace.
+- **Answer:** Hearts ♥, alone · guide's rule: Hearts ♥, alone · guide section: Going alone in round two
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Hearts ♥, alone | +1.96 | best |
+| Hearts ♥ | +1.16 |  |
+| Diamonds ♦ | +0.48 |  |
+| Pass | +0.00 |  |
+| Clubs ♣ | −0.42 |  |
+| Diamonds ♦, alone | −0.42 |  |
+| Clubs ♣, alone | −1.77 |  |
+
+### S47 · Round two, you are the dealer
+
+- **Your hand:** K♠ 10♠ Q♥ J♥ Q♦ · **Turned down:** 9♣ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 2 trumps, and no off-suit Ace.
+- With hearts as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Hearts ♥ | −0.45 |  |
+| Spades ♠ | −0.57 |  |
+| Diamonds ♦ | −0.91 |  |
+| Hearts ♥, alone | −1.27 |  |
+| Diamonds ♦, alone | −1.70 |  |
+| Spades ♠, alone | −1.86 |  |
+
+### S48 · Round two, you are the dealer
+
+- **Your hand:** Benny Q♠ 10♠ 10♥ 9♦ · **Turned down:** 9♣ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 3 trumps (including the Benny), and no off-suit Ace.
+- With hearts as trumps you'd have 2 trumps (including the Benny), and no off-suit Ace.
+- **Answer:** Spades ♠ · guide's rule: Spades ♠ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Spades ♠ | +0.67 | best |
+| Pass | +0.00 |  |
+| Diamonds ♦ | −0.43 |  |
+| Hearts ♥ | −0.43 |  |
+| Spades ♠, alone | −0.57 |  |
+| Hearts ♥, alone | −1.70 |  |
+| Diamonds ♦, alone | −1.72 |  |
+
+### S49 · Round two, you are the dealer
+
+- **Your hand:** J♠ 9♠ Q♥ 9♥ J♦ · **Turned down:** K♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With hearts as trumps you'd have 3 trumps (including the Left Bower), and no off-suit Ace.
+- With spades as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
+- **Answer:** Hearts ♥ · guide's rule: Hearts ♥ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Hearts ♥ | +0.48 | best |
+| Pass | +0.00 |  |
+| Spades ♠ | −0.68 |  |
+| Hearts ♥, alone | −0.81 |  |
+| Clubs ♣ | −1.63 |  |
+| Spades ♠, alone | −1.64 |  |
+| Clubs ♣, alone | −2.00 |  |
+
+### S50 · Round two, you are the dealer
+
+- **Your hand:** K♥ J♦ K♣ J♣ 9♣ · **Turned down:** 10♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With clubs as trumps you'd have 3 trumps (including the Right Bower), and no off-suit Ace.
+- With hearts as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
+- **Answer:** Clubs ♣ · guide's rule: Clubs ♣ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Clubs ♣ | +0.48 | best |
+| Clubs ♣, alone | +0.07 |  |
+| Pass | +0.00 |  |
+| Hearts ♥ | −0.56 |  |
+| Diamonds ♦ | −1.28 |  |
+| Hearts ♥, alone | −1.56 |  |
+| Diamonds ♦, alone | −1.96 |  |
+
+### S51 · Round one, you are on the dealer's right
 
 - **Your hand:** A♠ J♠ Q♥ Q♦ 10♦ · **Turned up:** J♥ · **Calls so far:** Partner: Pass, East: Pass
 - With hearts as trumps you'd have 1 trump, and an off-suit Ace.
@@ -543,7 +712,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Order it up | −2.43 |  |
 | Order it up, alone | −3.04 |  |
 
-### S42 · Round one, you are the dealer's partner
+### S52 · Round one, you are the dealer's partner
 
 - **Your hand:** A♥ K♥ 10♥ K♣ 9♣ · **Turned up:** J♣ · **Calls so far:** East: Pass
 - With clubs as trumps you'd have 2 trumps, and an off-suit Ace.
@@ -554,7 +723,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pass | +0.69 | best |
 | Up and Down (you play alone) | −0.71 |  |
 
-### S43 · Round one, you are on the dealer's right
+### S53 · Round one, you are on the dealer's right
 
 - **Your hand:** K♠ Q♠ 10♥ 9♦ Q♣ · **Turned up:** 10♣ · **Calls so far:** Partner: Pass, East: Pass
 - With clubs as trumps you'd have 1 trump, and no off-suit Ace.
@@ -566,7 +735,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Order it up | −2.25 |  |
 | Order it up, alone | −2.74 |  |
 
-### S44 · Round one, you are on the dealer's left (first to speak)
+### S54 · Round one, you are on the dealer's left (first to speak)
 
 - **Your hand:** K♠ 10♠ 9♠ J♥ 10♦ · **Turned up:** J♠ · **Calls so far:** none yet
 - With spades as trumps you'd have 3 trumps, and no off-suit Ace.
@@ -578,7 +747,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Order it up | −1.86 |  |
 | Order it up, alone | −2.79 |  |
 
-### S45 · Round one, you are on the dealer's right
+### S55 · Round one, you are on the dealer's right
 
 - **Your hand:** 9♠ K♥ K♦ 9♦ 9♣ · **Turned up:** 9♥ · **Calls so far:** Partner: Pass, East: Pass
 - With hearts as trumps you'd have 1 trump, and no off-suit Ace.
@@ -590,7 +759,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Order it up | −2.22 |  |
 | Order it up, alone | −2.59 |  |
 
-### S46 · Round one, you are the dealer's partner
+### S56 · Round one, you are the dealer's partner
 
 - **Your hand:** Q♠ J♠ J♥ J♦ A♣ · **Turned up:** A♦ · **Calls so far:** East: Pass
 - With diamonds as trumps you'd have 2 trumps (including the Right Bower and the Left Bower), and an off-suit Ace.
@@ -601,7 +770,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pass | +0.60 | best |
 | Up and Down (you play alone) | −0.35 |  |
 
-### S47 · Round one, you are on the dealer's right
+### S57 · Round one, you are on the dealer's right
 
 - **Your hand:** Benny J♠ 10♠ Q♥ J♥ · **Turned up:** J♣ · **Calls so far:** Partner: Pass, East: Pass
 - With clubs as trumps you'd have 2 trumps (including the Benny and the Left Bower), and no off-suit Ace.
@@ -613,7 +782,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Order it up | −0.63 |  |
 | Order it up, alone | −2.30 |  |
 
-### S48 · Round one, you are on the dealer's left (first to speak)
+### S58 · Round one, you are on the dealer's left (first to speak)
 
 - **Your hand:** K♥ Q♥ A♦ J♦ K♣ · **Turned up:** Q♦ · **Calls so far:** none yet
 - With diamonds as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
@@ -625,7 +794,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Order it up | −0.80 |  |
 | Order it up, alone | −1.67 |  |
 
-### S49 · Round one, you are the dealer
+### S59 · Round one, you are the dealer
 
 - **Your hand:** Benny K♠ A♥ A♦ 9♣ · **Turned up:** Q♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass
 - Picking up the Q♠ would give you 3 trumps (including the Benny), and 2 off-suit Aces (before your discard).
@@ -637,7 +806,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pick it up | +1.30 |  |
 | Pass | +0.77 |  |
 
-### S50 · Round one, you are on the dealer's right
+### S60 · Round one, you are on the dealer's right
 
 - **Your hand:** A♠ 10♥ J♦ 9♦ 10♣ · **Turned up:** J♥ · **Calls so far:** Partner: Pass, East: Pass
 - With hearts as trumps you'd have 2 trumps (including the Left Bower), and an off-suit Ace.
@@ -1999,7 +2168,392 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pass | −0.70 | league |
 | Pick it up, alone | −1.38 |  |
 
-### Q83 · Round one, you are the dealer
+### Q83 · Round two, you are the dealer
+
+- **Your hand:** A♠ 10♠ 9♠ Q♥ J♥ · **Turned down:** Q♣ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 3 trumps, and no off-suit Ace.
+- With hearts as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
+- **Answer:** Spades ♠ · guide's rule: Pass (**differs**) · guide section: The dealer, last to speak
+
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Spades ♠**.
+>
+> **Why they can differ:**
+> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
+> - You're void in diamonds and clubs, so you can trump in early when they are led.
+> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
+> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Spades ♠ | +0.28 | best |
+| Hearts ♥ | +0.17 | close |
+| Pass | +0.00 |  |
+| Hearts ♥, alone | −0.17 |  |
+| Spades ♠, alone | −0.68 |  |
+| Diamonds ♦ | −1.25 |  |
+| Diamonds ♦, alone | −1.91 |  |
+
+### Q84 · Round two, you are the dealer
+
+- **Your hand:** K♠ J♥ 10♦ 9♦ K♣ · **Turned down:** Q♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With diamonds as trumps you'd have 3 trumps (including the Left Bower), and no off-suit Ace.
+- **Answer:** Diamonds ♦ · guide's rule: Diamonds ♦ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Diamonds ♦ | +0.37 | best |
+| Pass | +0.00 |  |
+| Diamonds ♦, alone | −0.01 |  |
+| Spades ♠ | −1.87 |  |
+| Clubs ♣ | −1.91 |  |
+| Spades ♠, alone | −2.00 |  |
+| Clubs ♣, alone | −2.00 |  |
+
+### Q85 · Round two, you are the dealer
+
+- **Your hand:** K♥ A♣ Q♣ J♣ 9♣ · **Turned down:** A♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With clubs as trumps you'd have 4 trumps (including the Right Bower), and no off-suit Ace.
+- **Answer:** Clubs ♣, alone · guide's rule: Clubs ♣, alone · guide section: Going alone in round two
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Clubs ♣, alone | +1.58 | best |
+| Clubs ♣ | +1.20 |  |
+| Pass | +0.00 |  |
+| Hearts ♥ | −0.81 |  |
+| Spades ♠ | −1.06 |  |
+| Spades ♠, alone | −1.83 |  |
+| Hearts ♥, alone | −1.97 |  |
+
+### Q86 · Round two, you are the dealer
+
+- **Your hand:** J♠ 9♠ A♥ 9♦ J♣ · **Turned down:** 10♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 3 trumps (including the Left Bower and the Right Bower), and an off-suit Ace.
+- With clubs as trumps you'd have 2 trumps (including the Right Bower and the Left Bower), and an off-suit Ace.
+- **Answer:** Spades ♠ · guide's rule: Spades ♠, alone (**differs**) · guide section: The dealer, last to speak
+
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Spades ♠, alone**. *Simulator, for this exact hand:* **Spades ♠**.
+>
+> **Why they can differ:**
+> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
+> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
+> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Spades ♠ | +1.12 | best |
+| Spades ♠, alone | +0.72 |  |
+| Clubs ♣ | +0.48 |  |
+| Pass | +0.00 |  |
+| Clubs ♣, alone | −0.28 |  |
+| Hearts ♥ | −1.34 |  |
+| Hearts ♥, alone | −2.00 |  |
+
+### Q87 · Round two, you are the dealer
+
+- **Your hand:** Q♠ 9♠ 10♦ A♣ J♣ · **Turned down:** J♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 3 trumps (including the Left Bower), and an off-suit Ace.
+- With clubs as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
+- **Answer:** Spades ♠ · guide's rule: Spades ♠ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Spades ♠ | +0.12 | best |
+| Pass | +0.00 | close |
+| Clubs ♣ | −0.32 |  |
+| Spades ♠, alone | −0.50 |  |
+| Diamonds ♦ | −0.55 |  |
+| Clubs ♣, alone | −1.75 |  |
+| Diamonds ♦, alone | −1.77 |  |
+
+### Q88 · Round two, you are the dealer
+
+- **Your hand:** Q♠ J♠ K♥ K♣ 9♣ · **Turned down:** J♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With clubs as trumps you'd have 3 trumps (including the Left Bower), and no off-suit Ace.
+- With spades as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Clubs ♣ (**differs**) · guide section: The dealer, last to speak
+
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Clubs ♣**. *Simulator, for this exact hand:* **Pass**.
+>
+> **Why they can differ:**
+> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
+> - You have no off-suit Ace, so outside trumps you may win nothing.
+> - Only one of your trumps is a top trump, so the count flatters the hand.
+> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
+> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Clubs ♣ | −0.34 |  |
+| Spades ♠ | −0.45 |  |
+| Hearts ♥ | −0.90 |  |
+| Clubs ♣, alone | −0.92 |  |
+| Spades ♠, alone | −1.26 |  |
+| Hearts ♥, alone | −1.96 |  |
+
+### Q89 · Round two, you are the dealer
+
+- **Your hand:** Q♠ K♥ J♥ A♣ 9♣ · **Turned down:** K♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With hearts as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
+- With clubs as trumps you'd have 2 trumps, and no off-suit Ace.
+- **Answer:** Hearts ♥ · guide's rule: Pass (**differs**) · guide section: The dealer, last to speak
+
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Hearts ♥**.
+>
+> **Why they can differ:**
+> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
+> - Your off-suit Ace is likely a trick of its own on top of your trumps.
+> - You're void in diamonds, so you can trump in early when it is led.
+> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
+> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Hearts ♥ | +0.38 | best |
+| Pass | +0.00 |  |
+| Hearts ♥, alone | −0.18 |  |
+| Clubs ♣ | −0.31 |  |
+| Diamonds ♦ | −1.08 |  |
+| Clubs ♣, alone | −1.29 |  |
+| Diamonds ♦, alone | −1.65 |  |
+
+### Q90 · Round two, you are the dealer
+
+- **Your hand:** Q♠ J♠ K♦ A♣ Q♣ · **Turned down:** J♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With clubs as trumps you'd have 3 trumps (including the Left Bower), and no off-suit Ace.
+- With spades as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
+- **Answer:** Clubs ♣ · guide's rule: Clubs ♣ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Clubs ♣ | +0.03 | best |
+| Spades ♠ | +0.01 | close |
+| Pass | +0.00 | close |
+| Diamonds ♦ | −0.38 |  |
+| Spades ♠, alone | −0.42 |  |
+| Clubs ♣, alone | −0.59 |  |
+| Diamonds ♦, alone | −1.66 |  |
+
+### Q91 · Round two, you are the dealer
+
+- **Your hand:** Q♠ A♥ 9♦ A♣ J♣ · **Turned down:** Q♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 2 trumps (including the Left Bower), and 2 off-suit Aces.
+- With clubs as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
+- **Answer:** Spades ♠ · guide's rule: Pass (**differs**) · guide section: The dealer, last to speak
+
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Spades ♠**.
+>
+> **Why they can differ:**
+> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
+> - Your 2 off-suit Aces are likely tricks of their own on top of your trumps.
+> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
+> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Spades ♠ | +0.31 | best |
+| Clubs ♣ | +0.23 | close |
+| Pass | +0.00 |  |
+| Clubs ♣, alone | −0.59 |  |
+| Hearts ♥ | −0.60 |  |
+| Spades ♠, alone | −0.64 |  |
+| Hearts ♥, alone | −1.84 |  |
+
+### Q92 · Round two, you are the dealer
+
+- **Your hand:** K♠ 9♠ 10♥ J♦ J♣ · **Turned down:** 10♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 3 trumps (including the Left Bower), and no off-suit Ace.
+- With hearts as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Spades ♠ · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Hearts ♥ | −0.16 | close |
+| Spades ♠ | −0.21 | close |
+| Clubs ♣ | −1.30 |  |
+| Hearts ♥, alone | −1.41 |  |
+| Spades ♠, alone | −1.46 |  |
+| Clubs ♣, alone | −1.98 |  |
+
+### Q93 · Round two, you are the dealer
+
+- **Your hand:** J♥ K♦ Q♦ 10♦ K♣ · **Turned down:** J♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With diamonds as trumps you'd have 4 trumps (including the Left Bower), and no off-suit Ace.
+- **Answer:** Diamonds ♦, alone · guide's rule: Diamonds ♦, alone · guide section: Going alone in round two
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Diamonds ♦, alone | +0.86 | best |
+| Diamonds ♦ | +0.80 | close |
+| Pass | +0.00 |  |
+| Clubs ♣ | −0.92 |  |
+| Hearts ♥ | −1.40 |  |
+| Hearts ♥, alone | −1.96 |  |
+| Clubs ♣, alone | −1.97 |  |
+
+### Q94 · Round two, you are the dealer
+
+- **Your hand:** Q♥ J♥ 9♦ K♣ J♣ · **Turned down:** A♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With hearts as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
+- With diamonds as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
+- **Answer:** Clubs ♣ · guide's rule: Pass (**differs**) · guide section: The dealer, last to speak
+
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Clubs ♣**.
+>
+> **Why they can differ:**
+> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
+> - You're void in spades, so you can trump in early when it is led.
+> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
+> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Clubs ♣ | +0.20 | best |
+| Pass | +0.00 |  |
+| Hearts ♥ | −0.40 |  |
+| Diamonds ♦ | −1.05 |  |
+| Hearts ♥, alone | −1.49 |  |
+| Clubs ♣, alone | −1.52 |  |
+| Diamonds ♦, alone | −1.70 |  |
+
+### Q95 · Round two, you are the dealer
+
+- **Your hand:** Q♠ A♥ 10♦ A♣ J♣ · **Turned down:** K♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 2 trumps (including the Left Bower), and 2 off-suit Aces.
+- With clubs as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Clubs ♣ | −0.01 | close |
+| Spades ♠ | −0.29 |  |
+| Spades ♠, alone | −0.79 |  |
+| Clubs ♣, alone | −0.79 |  |
+| Diamonds ♦ | −0.84 |  |
+| Diamonds ♦, alone | −1.72 |  |
+
+### Q96 · Round two, you are the dealer
+
+- **Your hand:** K♠ J♠ K♦ 9♦ K♣ · **Turned down:** J♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
+- With diamonds as trumps you'd have 2 trumps, and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Diamonds ♦ | −0.20 | close |
+| Spades ♠ | −0.29 |  |
+| Clubs ♣ | −0.77 |  |
+| Spades ♠, alone | −0.83 |  |
+| Diamonds ♦, alone | −1.07 |  |
+| Clubs ♣, alone | −1.48 |  |
+
+### Q97 · Round two, you are the dealer
+
+- **Your hand:** A♠ K♠ 9♠ A♣ J♣ · **Turned down:** K♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 4 trumps (including the Left Bower), and an off-suit Ace.
+- With clubs as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
+- **Answer:** Spades ♠, alone · guide's rule: Spades ♠, alone · guide section: Going alone in round two
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Spades ♠, alone | +1.41 | best |
+| Spades ♠ | +1.12 |  |
+| Clubs ♣ | +0.30 |  |
+| Pass | +0.00 |  |
+| Hearts ♥ | −0.56 |  |
+| Clubs ♣, alone | −0.64 |  |
+| Hearts ♥, alone | −1.93 |  |
+
+### Q98 · Round two, you are the dealer
+
+- **Your hand:** J♠ 9♥ A♣ Q♣ J♣ · **Turned down:** Q♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With clubs as trumps you'd have 4 trumps (including the Right Bower and the Left Bower), and no off-suit Ace.
+- With spades as trumps you'd have 2 trumps (including the Left Bower and the Right Bower), and an off-suit Ace.
+- **Answer:** Clubs ♣ · guide's rule: Clubs ♣, alone · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Clubs ♣ | +1.28 | best |
+| Clubs ♣, alone | +1.25 | close |
+| Spades ♠ | +0.40 |  |
+| Pass | +0.00 |  |
+| Spades ♠, alone | −0.60 |  |
+| Hearts ♥ | −0.98 |  |
+| Hearts ♥, alone | −2.00 |  |
+
+### Q99 · Round two, you are the dealer
+
+- **Your hand:** 10♥ K♦ J♦ K♣ 10♣ · **Turned down:** J♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With hearts as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
+- With diamonds as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Diamonds ♦ | −0.32 |  |
+| Clubs ♣ | −0.55 |  |
+| Hearts ♥ | −0.85 |  |
+| Diamonds ♦, alone | −1.45 |  |
+| Hearts ♥, alone | −1.59 |  |
+| Clubs ♣, alone | −1.63 |  |
+
+### Q100 · Round two, you are the dealer
+
+- **Your hand:** K♠ K♦ 9♦ Q♣ J♣ · **Turned down:** 9♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
+- With diamonds as trumps you'd have 2 trumps, and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Clubs ♣ | −0.29 |  |
+| Diamonds ♦ | −0.69 |  |
+| Spades ♠ | −0.70 |  |
+| Clubs ♣, alone | −1.02 |  |
+| Spades ♠, alone | −1.56 |  |
+| Diamonds ♦, alone | −1.63 |  |
+
+### Q101 · Round two, you are the dealer
+
+- **Your hand:** A♠ K♠ 10♠ K♥ K♣ · **Turned down:** J♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With spades as trumps you'd have 3 trumps, and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Spades ♠ | −0.20 | close |
+| Hearts ♥ | −0.23 |  |
+| Spades ♠, alone | −0.53 |  |
+| Clubs ♣ | −1.37 |  |
+| Hearts ♥, alone | −1.49 |  |
+| Clubs ♣, alone | −1.88 |  |
+
+### Q102 · Round two, you are the dealer
+
+- **Your hand:** Q♠ K♦ Q♦ A♣ 9♣ · **Turned down:** 10♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
+- With diamonds as trumps you'd have 2 trumps, and an off-suit Ace.
+- With clubs as trumps you'd have 2 trumps, and no off-suit Ace.
+- **Answer:** Pass · guide's rule: Pass · guide section: The dealer, last to speak
+
+| Choice | Points a hand | |
+|---|---:|---|
+| Pass | +0.00 | best |
+| Diamonds ♦ | −0.07 | close |
+| Clubs ♣ | −1.23 |  |
+| Diamonds ♦, alone | −1.28 |  |
+| Spades ♠ | −1.55 |  |
+| Spades ♠, alone | −1.78 |  |
+| Clubs ♣, alone | −1.80 |  |
+
+### Q103 · Round one, you are the dealer
 
 - **Your hand:** A♠ J♠ K♥ J♥ A♣ · **Turned up:** 9♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass
 - Picking up the 9♥ would give you 3 trumps (including the Right Bower), and 2 off-suit Aces (before your discard).
@@ -2011,7 +2565,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pick it up | +0.94 | close |
 | Pass | +0.23 |  |
 
-### Q84 · Round one, you are the dealer
+### Q104 · Round one, you are the dealer
 
 - **Your hand:** Q♠ K♥ Q♦ 10♦ J♣ · **Turned up:** 9♥ · **Calls so far:** West: Pass, Partner: Pass, East: Pass
 - Picking up the 9♥ would give you 2 trumps, and no off-suit Ace (before your discard).
@@ -2023,7 +2577,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pick it up | −0.87 |  |
 | Pick it up, alone | −1.92 |  |
 
-### Q85 · Round one, you are on the dealer's left (first to speak)
+### Q105 · Round one, you are on the dealer's left (first to speak)
 
 - **Your hand:** A♠ K♦ Q♦ J♦ 9♣ · **Turned up:** A♦ · **Calls so far:** none yet
 - With diamonds as trumps you'd have 3 trumps (including the Right Bower), and an off-suit Ace.
@@ -2035,7 +2589,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Order it up | +0.05 |  |
 | Order it up, alone | −0.90 |  |
 
-### Q86 · Round one, you are the dealer
+### Q106 · Round one, you are the dealer
 
 - **Your hand:** Benny Q♥ J♥ K♣ J♣ · **Turned up:** 9♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass
 - Picking up the 9♠ would give you 3 trumps (including the Benny and the Left Bower), and no off-suit Ace (before your discard).
@@ -2056,7 +2610,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pick it up | +0.92 |  |
 | Pick it up, alone | +0.80 |  |
 
-### Q87 · Round one, you are the dealer
+### Q107 · Round one, you are the dealer
 
 - **Your hand:** A♠ J♠ J♦ 9♦ A♣ · **Turned up:** 10♣ · **Calls so far:** West: Pass, Partner: Pass, East: Pass
 - Picking up the 10♣ would give you 3 trumps (including the Left Bower), and an off-suit Ace (before your discard).
@@ -2076,7 +2630,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pass | +0.19 |  |
 | Pick it up, alone | −0.04 |  |
 
-### Q88 · Round one, you are the dealer
+### Q108 · Round one, you are the dealer
 
 - **Your hand:** J♠ J♥ 9♥ Q♦ J♦ · **Turned up:** K♦ · **Calls so far:** West: Pass, Partner: Pass, East: Pass
 - Picking up the K♦ would give you 4 trumps (including the Right Bower and the Left Bower), and no off-suit Ace (before your discard).
@@ -2088,7 +2642,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 | Pick it up, alone | +1.13 | close |
 | Pass | −0.13 |  |
 
-### Q89 · Round one, you are on the dealer's left (first to speak)
+### Q109 · Round one, you are on the dealer's left (first to speak)
 
 - **Your hand:** J♠ J♥ 10♥ K♦ J♦ · **Turned up:** Q♦ · **Calls so far:** none yet
 - With diamonds as trumps you'd have 3 trumps (including the Left Bower and the Right Bower), and no off-suit Ace.
