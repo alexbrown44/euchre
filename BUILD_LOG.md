@@ -292,21 +292,26 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
      - The hand review marked every discard as "your choice" and couldn't say which was best: it labelled all discards the same. Each discard now has its own label, so the review (and the practice game's coach) can tell them apart.
    - **Still to test:** more imagined deals per card, and playing out the imagined hands with the guide's own leads.
 
-101. **New names for the bot levels:** Easy, Medium and Hard became **Beginner, Regular and League**. Alex suggested names that say who the bots play like; Claude suggested dropping "Fun" for the middle level (it doesn't say how strong the bots are, and undersells a bot that plays by the guide) and "play" from each label. The names changed everywhere they appear (the settings, the practice game, Play and review, the end of the guided hand), and League's description now says it reads the calls. Saved settings and games still load, as the app's internal names are unchanged.
-
+101. **New names for the bot levels:** Easy, Medium and Hard became **Beginner, Regular and League**. Alex suggested names that say who the bots play like; Claude suggested dropping "Fun" for the middle level (it doesn't say how strong the bots are, and undersells a bot that plays by the guide) and "play" from each label. The names changed everywhere they appear (the settings, the practice game, Play and review, the end of the guided hand), and League's description now says it reads the calls. Saved settings and games still load, as the app's internal names are unchanged.
+
 102. **Alex reviews the calling quiz: two rules change (Finding 20).** The "Would you call?" quiz had 20 hands where the guide's rule of thumb and the simulator disagreed. Claude built Alex a private review page showing each hand (the seat, the cards, the upcard, the calls so far) with both answers, and Alex marked which he'd play at the table and why: the simulator's answer on 11, the guide's on 8, unsure on 1.
    - **What his verdicts pointed to:** three of the guide's rules, which Claude then re-tested on 240,000 deals, playing each matching hand both ways with the League bot's card play.
    - **Up and Down:** the guide said 4+ trumps only. Alex would call it with 3 strong trumps and an off-suit Ace. He was right: with 3 trumps and an off-suit Ace, Up and Down gains +0.11 to +0.42 a hand; without the Ace it loses. **New rule: 4+ trumps, or 3 and an off-suit Ace.**
    - **Going alone in round two:** the guide said 4+ trumps. Alex was right on most hands, and the numbers sharpened the rule: **4+ trumps including the Benny or a Bower, or 3 including two of them plus an off-suit Ace.**
    - **Two trumps in next:** Alex would pass where the guide names. The numbers backed the guide (from the dealer's left the two are level), so that rule stays.
    - **Into the app:** the guide, the coach and the quiz's "guide's view" follow the new rules, and so do the Regular and League bots' calls. Regular bots with the new rules beat the old ones in **50.4% of 200,000 games (±0.2%)**.
-   - **Why it matters:** the expert's table sense caught two rules the simulator could improve, and the simulator showed which part of his instinct to keep. Each side checked the other.
-
+   - **Why it matters:** the expert's table sense caught two rules the simulator could improve, and the simulator showed which part of his instinct to keep. Each side checked the other.
+
 103. **The League bot always draws with the best trump.** Alex asked whether the League bot, as a maker on lead holding the best trump still out, always leads it. It didn't: that lead was its starting choice, but it played another card whenever its 40 imagined deals scored that card higher. Claude tested making it a fixed rule.
    - **The result:** over 20,400 games on the same deals, the League bot with the fixed rule won **50.2% (±0.7%)**, no measurable difference. The bot already led the best trump 92% of the time the rule applied (93% on the opening lead), and the other leads weren't costing it games.
    - **The decision:** Alex chose the fixed rule anyway. It costs nothing, matches what a good league player expects, and makes the League bot a predictable partner: not drawing with the best trump looks like a mistake at the table, even when it isn't.
    - **Against a lone defender:** the makers don't draw trumps there (Finding 13), so the rule leaves that out, which Alex liked. At his request it does cover the guide's one exception: cash your last trump when it's the best one still out. Too rare a spot to measure; it's there so the League bot always plays as the guide says.
    - **A lesson on long runs:** the test ran overnight on a laptop on battery, which Windows slowed to a crawl. It finished quickly once plugged in. Long experiments now need the power cable, and should report progress as they go.
+
+104. **The quiz accepts the league's answer.** On 8 of the quiz hands in Alex's review, he backed the guide's rule of thumb over the simulator's answer. Those hands now count the guide's answer as right too.
+   - **What you see:** choose the guide's answer on one of these hands and the quiz says "Right: league players back this one", names the simulator's choice, and still shows both views with the numbers. The table marks the answer "✔ league".
+   - **One hand left out:** on one dealer hand (the Benny, K♥, A♣, K♠ and J♠, with the 10♥ turned up), accepting the guide's answer made every choice right, so there was nothing left to learn from it. The calling quiz now has 139 hands.
+   - **Why:** the simulator is a strong guide but not the last word. Where an experienced league player disagrees and the gap is modest, marking the player wrong would teach the wrong lesson.
 
 ---
 

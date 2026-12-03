@@ -41,6 +41,11 @@ export interface BankQuestion {
   /** What the strategy guide's written rules say to do (guideChoice). */
   guide: BidAction;
   samples: number;
+  /**
+   * The simulator prefers another choice, but an experienced league player reviewed the hand and
+   * backed the guide's choice (Alex's review, 2 Dec 2026), so the guide's choice counts as right too.
+   */
+  leagueBacked?: boolean;
 }
 
 /** Differences smaller than this (points per hand) are too small to matter at the table. */
@@ -154,9 +159,13 @@ export function bestOption(q: BankQuestion): BankOption {
 export function grade(q: BankQuestion, key: string): Grade {
   const best = bestOption(q);
   if (actionKey(best.action) === key) return 'best';
+  if (q.leagueBacked && actionKey(q.guide) === key) return 'fine';
   const o = q.options.find((x) => actionKey(x.action) === key)!;
   return best.mean - o.mean <= Math.max(CLOSE, o.margin) ? 'fine' : 'wrong';
 }
+
+/** The guide's rule of thumb and the simulator disagree on this hand (including league-backed hands). */
+export const guideDiffers = (q: BankQuestion): boolean => !!q.leagueBacked || grade(q, actionKey(q.guide)) === 'wrong';
 
 const isTop = (c: Card, trump: Suit) => c.kind === 'benny' || (c.kind === 'suited' && c.rank === 'J' && (c.suit === trump || c.suit === sameColourSuit(trump)));
 const topName = (c: Card, trump: Suit) => (c.kind === 'benny' ? 'the Benny' : c.kind === 'suited' && c.suit === trump ? 'the Right Bower' : 'the Left Bower');

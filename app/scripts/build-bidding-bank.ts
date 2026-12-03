@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cardLabel, sortHand } from '../../engine/src/cards.ts';
 import {
-  actionKey, bestOption, cards, CLOSE, describeHand, grade, guideChoice, guideHeading, guideRule, optionLabel, whyTheyDiffer, pts, ROLE_TEXT, roleOf, saidLabel, seatName,
+  actionKey, bestOption, cards, CLOSE, describeHand, grade, guideChoice, guideDiffers, guideHeading, guideRule, optionLabel, whyTheyDiffer, pts, ROLE_TEXT, roleOf, saidLabel, seatName,
   type BankQuestion, type Level,
 } from '../src/learn/bidding.ts';
 
@@ -55,6 +55,20 @@ for (const level of ['beginner', 'seasoned'] as Level[]) {
   const maxPasses = Math.floor((calls.length * MAX_PASS) / (1 - MAX_PASS));
   bank.push(...calls, ...passes.slice(0, maxPasses));
 }
+// Hands where an experienced league player backed the guide's choice over the simulator's
+// (Alex's review of the quiz, 2 Dec 2026): the guide's choice counts as right too. Marked after
+// choosing the questions, so the choice of questions doesn't change.
+const LEAGUE_BACKED = new Set(['b100-12', 'b103-5', 'b103-6', 'b104-13', 'b107-3', 'b107-9', 'b108-5', 'b2-0']);
+for (const q of bank) if (LEAGUE_BACKED.has(q.id) && grade(q, actionKey(q.guide)) === 'wrong') q.leagueBacked = true;
+if (bank.filter((q) => q.leagueBacked).length !== LEAGUE_BACKED.size) throw new Error('a league-backed question is missing, or already agrees with the guide');
+// Where that makes every choice right, there's nothing left to learn: leave the question out.
+for (let i = bank.length - 1; i >= 0; i--) {
+  const q = bank[i]!;
+  if (q.leagueBacked && q.options.every((o) => grade(q, actionKey(o.action)) !== 'wrong')) {
+    console.log(`${q.id}: every choice is now right, left out`);
+    bank.splice(i, 1);
+  }
+}
 bank.sort((a, b) => (a.level === b.level ? a.id.localeCompare(b.id) : a.level === 'beginner' ? -1 : 1));
 writeFileSync('src/learn/data/bidding-bank.json', JSON.stringify(bank));
 
@@ -73,7 +87,7 @@ md += `If an answer looks wrong for our league, note its number and I'll look at
 const differs = bank
   .filter((q) => q.level === 'seasoned')
   .map((q, i) => ({ q, n: `Q${i + 1}` }))
-  .filter(({ q }) => grade(q, actionKey(q.guide)) === 'wrong');
+  .filter(({ q }) => guideDiffers(q));
 if (differs.length) {
   md += `\n**Where the guide's rule of thumb and the simulator disagree** (worth a look, both for the quiz and for the guide): ${differs.map((d) => d.n).join(', ')}.\n`;
 }
@@ -89,8 +103,8 @@ for (const level of ['beginner', 'seasoned'] as Level[]) {
     md += `\n### ${level === 'beginner' ? 'S' : 'Q'}${i + 1} · ${q.phase === 'round1' ? 'Round one' : 'Round two'}, you are ${dealer === 'You' ? 'the dealer' : ROLE_TEXT[role]}\n\n`;
     md += `- **Your hand:** ${hand} · **${q.phase === 'round1' ? 'Turned up' : 'Turned down'}:** ${up} · **Calls so far:** ${calls}\n`;
     for (const line of describeHand(q)) md += `- ${line}\n`;
-    md += `- **Answer:** ${optionLabel(q, bestOption(q).action)} · guide's rule: ${optionLabel(q, q.guide)}${grade(q, actionKey(q.guide)) === 'wrong' ? ' (**differs**)' : ''} · guide section: ${guideHeading(q)}\n\n`;
-    if (grade(q, actionKey(q.guide)) === 'wrong') {
+    md += `- **Answer:** ${optionLabel(q, bestOption(q).action)} · guide's rule: ${optionLabel(q, q.guide)}${q.leagueBacked ? ' (**differs**; league players back the guide, so it counts as right)' : guideDiffers(q) ? ' (**differs**)' : ''} · guide section: ${guideHeading(q)}\n\n`;
+    if (guideDiffers(q)) {
       md += `> **Two views.** *Guide's rule of thumb:* ${guideRule(q)} It points to **${optionLabel(q, q.guide)}**. *Simulator, for this exact hand:* **${optionLabel(q, bestOption(q).action)}**.\n>\n> **Why they can differ:**\n`;
       for (const r of whyTheyDiffer(q)) md += `> - ${r}\n`;
       md += '\n';
@@ -98,7 +112,8 @@ for (const level of ['beginner', 'seasoned'] as Level[]) {
     md += `| Choice | Points a hand | |\n|---|---:|---|\n`;
     for (const o of [...q.options].sort((a, b) => b.mean - a.mean)) {
       const g = grade(q, actionKey(o.action));
-      md += `| ${optionLabel(q, o.action)} | ${pts(o.mean)} | ${g === 'best' ? 'best' : g === 'fine' ? 'close' : ''} |\n`;
+      const league = q.leagueBacked && actionKey(o.action) === actionKey(q.guide);
+      md += `| ${optionLabel(q, o.action)} | ${pts(o.mean)} | ${g === 'best' ? 'best' : league ? 'league' : g === 'fine' ? 'close' : ''} |\n`;
     }
   });
 }

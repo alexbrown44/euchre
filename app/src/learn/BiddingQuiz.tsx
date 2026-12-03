@@ -6,7 +6,7 @@ import bank from './data/bidding-bank.json';
 import bennyBank from './data/benny-bank.json';
 import afterCallBank from './data/after-call-bank.json';
 import {
-  actionKey, afterCallPlayers, afterCallQuestion, bestOption, cards, describeHand, grade, guideHeading, guideRule, optionLabel, whyTheyDiffer, pts, ROLE_TEXT, roleOf, saidLabel, seatName,
+  actionKey, afterCallPlayers, afterCallQuestion, bestOption, cards, describeHand, grade, guideDiffers, guideHeading, guideRule, optionLabel, whyTheyDiffer, pts, ROLE_TEXT, roleOf, saidLabel, seatName,
   type BankQuestion, type Grade, type Level,
 } from './bidding.ts';
 import { guideAnchor } from './guideDoc.ts';
@@ -123,6 +123,8 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
   const guideKey = actionKey(q.guide);
   const guideGrade = grade(q, guideKey);
   const guideOpt = q.options.find((o) => actionKey(o.action) === guideKey);
+  /** You chose the guide's answer on a hand where league players back it over the simulator. */
+  const leagueAnswer = !!q.leagueBacked && chosen === guideKey;
 
   const calls = (hs: { seat: Seat; action: BankQuestion['guide'] }[]) =>
     hs.length === 0 ? <span className="hint">Nobody has spoken yet.</span> : hs.map((h, i) => (
@@ -238,7 +240,15 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
       {chosen && g && (
         <div className={`quiz-feedback ${g === 'wrong' ? 'no' : 'ok'}`} role="status">
           <p>
-            <strong>{VERDICT[g]}</strong> {g !== 'best' && <>The best choice is <strong>{optionLabel(q, best.action)}</strong>.</>}
+            {leagueAnswer ? (
+              <>
+                <strong>Right: league players back this one.</strong> The simulator prefers <strong>{optionLabel(q, best.action)}</strong>, but an experienced league player reviewed this hand and would play it your way, as the guide's rule of thumb does.
+              </>
+            ) : (
+              <>
+                <strong>{VERDICT[g]}</strong> {g !== 'best' && <>The best choice is <strong>{optionLabel(q, best.action)}</strong>.</>}
+              </>
+            )}
           </p>
           {describeHand(q).map((line) => (
             <p key={line} className="bid-hand-note"><SuitText text={line} /></p>
@@ -256,13 +266,13 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
                       {key === chosen && <span className="bid-you"> your choice</span>}
                     </td>
                     <td className="num">{pts(o.mean)}</td>
-                    <td className="bid-mark">{gr === 'best' ? '✔ best' : gr === 'fine' ? '≈ close' : ''}</td>
+                    <td className="bid-mark">{gr === 'best' ? '✔ best' : q.leagueBacked && key === guideKey ? '✔ league' : gr === 'fine' ? '≈ close' : ''}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
-          {guideGrade === 'wrong' ? (
+          {guideDiffers(q) ? (
             <div className="bid-views">
               <h3>Two views on this hand</h3>
               <div className="bid-view">
@@ -274,6 +284,7 @@ function Question({ q, chosen, onChoose, onNext, onGuide, last }: {
                   For this hand it points to <strong>{optionLabel(q, q.guide)}</strong>
                   {guideOpt && <> ({pts(guideOpt.mean)} points a hand)</>}.
                 </p>
+                {q.leagueBacked && <p>League players back this choice, so it counts as right here too.</p>}
               </div>
               <div className="bid-view">
                 <p className="bid-view-label">The simulator, for this exact hand</p>
