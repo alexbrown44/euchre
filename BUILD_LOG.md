@@ -334,6 +334,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The review's arithmetic** counted a loner's 4 points in full. It now counts only the points that can still win the game: needing 1, a made hand, a march and a loner march are all worth 1; the same for the opponents. Away from the end of a game nothing changes. Near the end, the table says "counting only points that can still win the game".
    - **The coach's calling hint** (also shown in the review as "The guide") came from the written calling rules, which ignored the score. When your team needs 1 or 2 it now drops the loner, or advises against going or defending alone after the call, and says why. Up and Down is always alone, so it's left as it is. The bots already played this way.
 
+108. **A word on bot speed.** At Alex's suggestion, the "Play against bots" screen has a line under the speed buttons: "Euchre is a fast game, but Normal speed gives the best experience on screen." At the pub you can watch every card land; on a screen, a moment to see each card helps.
+
 ---
 
 ## How we worked: the pattern behind every step

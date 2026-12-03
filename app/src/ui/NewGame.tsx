@@ -104,6 +104,7 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
               </button>
             ))}
           </div>
+          <p className="hint">Euchre is a fast game, but Normal speed gives the best experience on screen.</p>
         </fieldset>
 
         {canResume && <p className="new-game-note">You have a game saved. Starting a new one replaces it.</p>}
