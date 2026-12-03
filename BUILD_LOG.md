@@ -323,7 +323,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
    - **Each step up is a real step:** Regular beats Beginner in nearly 3 games of 4; League beats Regular in about 5 games of 8, and Beginner in 4 of 5.
    - **The gaps add up:** a quarter of a point a hand from Beginner to Regular, and another sixth from Regular to League. Most of a game's points come from the cards dealt, which is why even League bots lose 1 game in 5 to Beginners.
-   - **In the app:** at Alex's request, the "Play against bots" screen has a short "How much stronger is each level?" note under the level buttons, with these results in plain words.
+   - **In the app:** at Alex's request, the "Play against bots" screen has a short "How do the levels differ?" note under the level buttons: what each level does, and these results in plain words.
 
 ---
 

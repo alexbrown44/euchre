@@ -49,9 +49,15 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
               </button>
             ))}
           </div>
-          <p className="hint">{DIFFICULTIES.find((d) => d.id === settings.difficulty)!.blurb}</p>
           <details className="levels-compare">
-            <summary>How much stronger is each level?</summary>
+            <summary>How do the levels differ?</summary>
+            <ul>
+              {DIFFICULTIES.map((d) => (
+                <li key={d.id}>
+                  <strong>{d.label}:</strong> {d.blurb}
+                </li>
+              ))}
+            </ul>
             <p>We had the bots play each other thousands of times, in games to 10:</p>
             <ul>
               <li><strong>Regular</strong> beat <strong>Beginner</strong> in 72 games out of 100.</li>

@@ -10,9 +10,9 @@ import { createRng } from '../../../engine/src/rng.ts';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export const DIFFICULTIES: { id: Difficulty; label: string; blurb: string }[] = [
-  { id: 'easy', label: 'Beginner', blurb: 'Simple habits, and the odd slip in card play.' },
-  { id: 'medium', label: 'Regular', blurb: 'Plays by the strategy guide’s rules.' },
-  { id: 'hard', label: 'League', blurb: 'Guide rules for calling. In card play, reads the calls and thinks ahead.' },
+  { id: 'easy', label: 'Beginner', blurb: 'simple habits, and the odd slip in card play.' },
+  { id: 'medium', label: 'Regular', blurb: 'calls and plays by the strategy guide’s rules.' },
+  { id: 'hard', label: 'League', blurb: 'calls like Regular, but plays its cards better: it works out who holds what from the calls, and thinks ahead.' },
 ];
 
 /** Chance a Beginner bot plays a random legal card instead of its chosen one. */
