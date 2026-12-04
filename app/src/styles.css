@@ -186,7 +186,9 @@ h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
 /* The deal (Game.tsx): drawn in a layer over the page, in screen coordinates. */
 .deal-layer { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
 .deal-layer > * { position: absolute; transform: translate(-50%, -50%); }
-.deal-deck { box-shadow: 2px 2px 0 #f4e9d8, 4px 4px 0 var(--felt-dark); opacity: 0; }
+.deal-stack { opacity: 0; }
+.deal-stack > .card { position: absolute; left: 0; top: 0; box-shadow: none; }
+.deal-stack > .card:first-child { box-shadow: 0 2px 5px rgba(0,0,0,.35); }
 .deal-own { display: flex; }
 .deal-own .card + .card { margin-left: -9px; }
 .deal-tag { color: var(--gold); font-weight: 700; font-size: 15px; white-space: nowrap; opacity: 0; }

@@ -62,6 +62,9 @@ const PACKETS = [3, 2, 3, 2, 2, 3, 2, 3];
 const packetSeat = (dealer: Seat, i: number) => ((leftOf(dealer) + i) % 4) as Seat;
 /** The deal is a little slower on Slow and quicker on Fast. */
 const SPEED_FACTOR = { slow: 1.25, normal: 1, fast: 0.65 } as const;
+/** The deck on the table: all 25 cards (the Benny included), each this many pixels above the last. */
+const DECK_SIZE = 25;
+const STACK_STEP = 0.35;
 interface Pt { x: number; y: number }
 
 export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, leaveLabel, coach, onGo, panels }: Props) {
@@ -197,14 +200,72 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
       await fade(button, ms(350), true);
       if (s.handNumber > 1) await move(button, buttonAt(previous), buttonAt(D), ms(900), [{ opacity: 1 }, { opacity: 1 }]);
       if (!live) return;
-      // The deck, set down in front of the dealer, and who's dealing.
-      const deck = make('card card-table card-back deal-deck', deckAt);
+      // The deck, set down in front of the dealer, and who's dealing. It's a real stack of all 25
+      // cards, each a fraction of a pixel above the last, so it looks as thick as a deck.
+      const deck = make('deal-stack card-table', deckAt);
+      const layers = Array.from({ length: DECK_SIZE }, () => {
+        const e = document.createElement('div');
+        e.className = 'card card-table card-back';
+        deck.appendChild(e);
+        return e;
+      });
+      const lift = (e: HTMLElement, j: number) => {
+        e.style.zIndex = String(j);
+        e.style.transform = `translate(${-j * STACK_STEP}px, ${-j * STACK_STEP}px)`;
+      };
+      layers.forEach(lift);
       const tag = make('deal-tag', { x: mid.x, y: mid.y + 54 });
       tag.textContent = D === ME ? 'You deal' : `${seatName(v, D)} deals`;
       const own = make('deal-own', ownAt);
       void fade(tag, ms(400), true);
       await fade(deck, ms(400), true);
-      await wait(ms(700));
+      await wait(ms(250));
+      if (!live) return;
+
+      // A riffle shuffle: the deck is split into two halves, which spring back together a card at
+      // a time from each side.
+      const box = deck.getBoundingClientRect();
+      const half = Math.ceil(DECK_SIZE / 2);
+      const spread = box.width * 0.62;
+      // The halves part along the dealer's own left and right (across the line to the middle), so
+      // they never cover the dealer's seat.
+      const across = { x: -(mid.y - dealerAt.y) / len, y: (mid.x - dealerAt.x) / len };
+      const split = (i: number): Keyframe => {
+        const d = i < half ? -spread : spread;
+        return { translate: `${across.x * d}px ${across.y * d}px`, rotate: i < half ? '-7deg' : '7deg' };
+      };
+      layers.forEach((e, i) => e.animate([{ translate: '0 0', rotate: '0deg' }, split(i)], { duration: ms(280), easing: 'ease-out', fill: 'forwards' }));
+      await wait(ms(330));
+      if (!live) return;
+      const order: HTMLDivElement[] = []; // bottom to top, once shuffled
+      for (let i = 0; i < half; i++) {
+        order.push(layers[i]!);
+        if (half + i < DECK_SIZE) order.push(layers[half + i]!);
+      }
+      order.forEach((e, j) => {
+        lift(e, j);
+        e.animate([split(layers.indexOf(e)), { translate: '0 0', rotate: '0deg' }], { duration: ms(150), delay: ms(24) * j, easing: 'ease-in', fill: 'forwards' });
+      });
+      await wait(ms(24) * DECK_SIZE + ms(380));
+      if (!live) return;
+
+      // Each card is taken off the top of the deck, shrinking as it goes to its player.
+      const probe = make('card card-small card-back', deckAt);
+      const small = probe.getBoundingClientRect();
+      probe.remove();
+      const dealOne = (to: Pt) => {
+        const j = order.length - 1;
+        const top = order.pop();
+        if (!top) return Promise.resolve();
+        top.remove();
+        const from = { x: deckAt.x - j * STACK_STEP, y: deckAt.y - j * STACK_STEP };
+        const card = make('card card-table card-back deal-card', from);
+        return move(card, from, to, ms(520), [
+          { rotate: '0deg', width: `${box.width}px`, height: `${box.height}px` },
+          { rotate: '3deg', width: `${small.width}px`, height: `${small.height}px`, borderRadius: '3px', borderWidth: '1px' },
+        ]).then(() => card.remove());
+      };
+
       // Packets of 3 then 2, then 2 then 3, starting on the dealer's left.
       for (let i = 0; i < PACKETS.length && live; i++) {
         const seat = packetSeat(D, i);
@@ -212,9 +273,7 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
         for (let c = 0; c < PACKETS[i]!; c++) {
           timers.push(window.setTimeout(() => {
             if (!live) return;
-            const card = make('card card-small card-back deal-card', deckAt);
-            void move(card, deckAt, to, ms(520), [{ rotate: '-5deg' }, { rotate: '3deg' }]).then(() => {
-              card.remove();
+            void dealOne(to).then(() => {
               if (!live) return;
               if (seat === D) own.appendChild(Object.assign(document.createElement('div'), { className: 'card card-small card-back' }));
               else setCounts((n) => n && n.map((x, j) => (j === seat ? x + 1 : x)));
