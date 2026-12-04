@@ -343,7 +343,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The kit, and four kinds of simulation:** one laptop and Node.js, with no outside libraries; Monte Carlo sampling, rejection sampling, perfect-information Monte Carlo (the League bot) and tournaments.
    - **Did we use machine learning?** Not inside the app: no model was trained. The findings are measured by simulation, the Beginner and Regular bots are hand-written rules tuned to match league play, and the League bot is a search. Machine learning came in through the building: Claude, a large language model, wrote the code and ran the experiments with Alex.
 
-   Alex also has an 11-page technical write-up of the whole build as a PDF, kept outside the repository.
+   Alex also has a 12-page technical write-up of the whole build as a PDF, kept outside the repository; its section 7 covers the same machine-learning question in more detail.
 
 ---
 
