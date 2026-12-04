@@ -3,8 +3,8 @@ import { TARGET_MAX, TARGET_MIN } from '../config.ts';
 import { DIFFICULTIES } from '../game/bots.ts';
 import type { Settings, Speed } from '../settings.ts';
 
-/** Quick choices for the game's length: a short game, and the league's usual lengths. */
-const LENGTHS = [5, 10, 15, 20];
+/** Quick choices for the game's length: a short game, the league's usual lengths, and 21 (the longest). */
+const LENGTHS = [5, 10, 15, 20, 21];
 
 const SPEEDS: { id: Speed; label: string }[] = [
   { id: 'slow', label: 'Slow' },

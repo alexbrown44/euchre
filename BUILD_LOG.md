@@ -335,6 +335,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The coach's calling hint** (also shown in the review as "The guide") came from the written calling rules, which ignored the score. When your team needs 1 or 2 it now drops the loner, or advises against going or defending alone after the call, and says why. Up and Down is always alone, so it's left as it is. The bots already played this way.
 
 108. **A word on bot speed.** At Alex's suggestion, the "Play against bots" screen has a line under the speed buttons: "Euchre is a fast game, but Normal speed gives the best experience on screen." At the pub you can watch every card land; on a screen, a moment to see each card helps.
+109. **A button for games to 21.** At Alex's request, the game-length buttons on "Play against bots" now run 5, 10, 15, 20 and 21. A game to 21 was already possible with the + button, but now it's one tap away. The five buttons still fit on a phone.
 
 ---
 
