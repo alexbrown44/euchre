@@ -344,6 +344,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Did we use machine learning?** Not inside the app: no model was trained. The findings are measured by simulation, the Beginner and Regular bots are hand-written rules tuned to match league play, and the League bot is a search. Machine learning came in through the building: Claude, a large language model, wrote the code and ran the experiments with Alex.
 
    Alex also has a 12-page technical write-up of the whole build as a PDF, kept outside the repository; its section 7 covers the same machine-learning question in more detail.
+113. **From rules to algorithm** (4 Dec). Alex asked whether writing the rules and then the engine counted as developing an algorithm. Partly: the house rules were the *specification* (a card game's rules are nearly an algorithm already, and writing them down settled the edge cases), the engine was the *implementation*, and the genuinely new algorithms came after, in the strategy: the bots' rules, paired comparisons, reading the calls and the League bot's search. A new slide after the engine slide (the deck now has 21) and a new part at the start of the PDF's section 4 explain this.
 
 ---
 
