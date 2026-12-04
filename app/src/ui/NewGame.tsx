@@ -85,7 +85,7 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
             <span>{TARGET_MIN}: a short practice game</span>
             <span>{TARGET_MAX}</span>
           </div>
-          <p className="hint">League games are usually to 10, 15 or 20.</p>
+          <p className="hint">League games are usually to 10, 15, 20 or 21.</p>
         </fieldset>
 
         <fieldset>

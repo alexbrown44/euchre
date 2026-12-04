@@ -409,7 +409,7 @@ This is **the opposite of normal play**.
 
 ## 7. Playing to the score **(F6)**
 
-Near the end of a game, what matters is **winning the game**, not points. These rules work for any game total (10, 15 or 20): what counts is how many points each team still **needs**. "9–9 in a game to 10" is the same as "14–14 in a game to 15".
+Near the end of a game, what matters is **winning the game**, not points. These rules work for any game total (10, 15, 20 or 21): what counts is how many points each team still **needs**. "9–9 in a game to 10" is the same as "14–14 in a game to 15".
 
 | Position | Calling | Going alone |
 |---|---|---|

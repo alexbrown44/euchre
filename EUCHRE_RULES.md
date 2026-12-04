@@ -4,7 +4,7 @@
 
 > **A short history.** Euchre most likely descends from *Jucker* (or *Juckerspiel*), a card game from Alsace, and it became hugely popular in 19th-century America. The Joker was first added to the pack for Euchre, around the 1850s, as a "best bower" above the Jacks. The game also took root in South West England, especially Cornwall and Devon. There the Joker is known as the **Benny**, and Cornwall is said to claim it, carried back and forth by Cornish miners who emigrated to North America. Today Euchre is still a pub-league game across Cornwall.
 
-A trick-taking card game for **4 players in 2 partnerships**. Partners sit across from each other. The first team to reach the **agreed winning total** wins. Common totals are 10, 15 or 20. **Set the total before the game starts.**
+A trick-taking card game for **4 players in 2 partnerships**. Partners sit across from each other. The first team to reach the **agreed winning total** wins. Common totals are 10, 15, 20 or 21. **Set the total before the game starts.**
 
 ---
 
@@ -137,7 +137,7 @@ The team that chose trump are the **makers**. The other team are the **defenders
 | Makers win **fewer than 3** tricks ("**euchred**") | **2** points to defenders |
 | A **lone defender** euchres the makers (whether the maker is alone or both partners are playing) | **4** points to defenders |
 
-- The first team to reach the **agreed winning total** (for example 10, 15 or 20) wins. Set the total before the game starts.
+- The first team to reach the **agreed winning total** (for example 10, 15, 20 or 21) wins. Set the total before the game starts.
 
 ### Traditional Score-Keeping
 Each team commonly uses two low cards (often a 5 and a 6, or a 4 and a 6) to track points by covering or revealing the pips. This works for games to 10. For games to 15, use an 8 and a 7.

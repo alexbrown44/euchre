@@ -337,6 +337,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 108. **A word on bot speed.** At Alex's suggestion, the "Play against bots" screen has a line under the speed buttons: "Euchre is a fast game, but Normal speed gives the best experience on screen." At the pub you can watch every card land; on a screen, a moment to see each card helps.
 109. **A button for games to 21.** At Alex's request, the game-length buttons on "Play against bots" now run 5, 10, 15, 20 and 21. A game to 21 was already possible with the + button, but now it's one tap away. The five buttons still fit on a phone.
 110. **A slider for the game's length.** Alex thought five highlighted buttons gave some lengths too much weight, so they and the − and + buttons became one slider, from 5 ("a short practice game") to 21, with the chosen length shown above it ("Game to 15 points"). A line underneath says league games are usually to 10, 15 or 20. The slider is green, or gold in dark mode where green is hard to see, and arrow keys move it a point at a time.
+111. **Games to 21 are a league length too.** Alex asked where "League games are usually to 10, 15 or 20" came from. It came from the house rules written at the start, not from any league's rules, and Alex knew one league plays to 21. A web search found the St Austell and District Euchre League's rules: each pair plays three games of 21 points. The hint now says "10, 15, 20 or 21", and so do the house rules (EUCHRE_RULES.md) and the strategy guide's note on end-of-game play.
 
 ---
 

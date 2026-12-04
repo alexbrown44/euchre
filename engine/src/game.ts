@@ -181,7 +181,7 @@ export function finishHand(start: BiddingState, agents: readonly Agent[], score:
 
 export interface GameOptions {
   agents: readonly Agent[];
-  /** Agreed winning total, e.g. 10, 15 or 20. */
+  /** Agreed winning total, e.g. 10, 15, 20 or 21. */
   target: number;
   rng: Rng;
   firstDealer?: Seat;
