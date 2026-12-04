@@ -3,9 +3,6 @@ import { TARGET_MAX, TARGET_MIN } from '../config.ts';
 import { DIFFICULTIES } from '../game/bots.ts';
 import type { Settings, Speed } from '../settings.ts';
 
-/** Quick choices for the game's length: a short game, the league's usual lengths, and 21 (the longest). */
-const LENGTHS = [5, 10, 15, 20, 21];
-
 const SPEEDS: { id: Speed; label: string }[] = [
   { id: 'slow', label: 'Slow' },
   { id: 'normal', label: 'Normal' },
@@ -22,7 +19,6 @@ interface Props {
 
 export function NewGame({ settings, onChange, onStart, canResume, onBack }: Props) {
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => onChange((s) => ({ ...s, [k]: v }));
-  const step = (d: number) => onChange((s) => ({ ...s, target: Math.min(TARGET_MAX, Math.max(TARGET_MIN, s.target + d)) }));
   return (
     <main className="rules new-game">
       <header className="rules-bar">
@@ -75,24 +71,21 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
           <legend>
             Game to <strong>{settings.target}</strong> points
           </legend>
-          <div className="seg">
-            {LENGTHS.map((n) => (
-              <button key={n} type="button" className={settings.target === n ? 'on' : ''} aria-pressed={settings.target === n} onClick={() => set('target', n)}>
-                {n}
-              </button>
-            ))}
+          <input
+            className="target-slider"
+            type="range"
+            min={TARGET_MIN}
+            max={TARGET_MAX}
+            step={1}
+            value={settings.target}
+            aria-label="Points to win"
+            onChange={(e) => set('target', Number(e.target.value))}
+          />
+          <div className="target-ends" aria-hidden="true">
+            <span>{TARGET_MIN}: a short practice game</span>
+            <span>{TARGET_MAX}</span>
           </div>
-          <div className="target-other">
-            <span className="hint">League games are usually to 10, 15 or 20. Or set any length:</span>
-            <span className="target-step">
-              <button type="button" className="btn btn-small" aria-label="Fewer points" onClick={() => step(-1)} disabled={settings.target <= TARGET_MIN}>
-                −
-              </button>
-              <button type="button" className="btn btn-small" aria-label="More points" onClick={() => step(1)} disabled={settings.target >= TARGET_MAX}>
-                +
-              </button>
-            </span>
-          </div>
+          <p className="hint">League games are usually to 10, 15 or 20.</p>
         </fieldset>
 
         <fieldset>
