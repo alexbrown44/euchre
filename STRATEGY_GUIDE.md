@@ -75,6 +75,7 @@ Go alone with **3 big trumps and one outside suit holding its Ace**, the league 
 
 ### Card play
 - **Makers holding the top trump: draw with it.** Don't open with an off-suit Ace.
+- **Makers without it, later in the hand: cash an off-suit winner, otherwise lead low off-suit.** Don't lead a trump that can be beaten.
 - **Defenders: lead an off-suit Ace, otherwise a low off-suit card. Don't lead trump.**
 - **Trump in** whenever an opponent is winning and you can't follow.
 - **Let it go, partner already winning:** if their card is the highest still out in that suit, including their off-suit Ace. If an opponent still to play could hold a higher card (one that isn't in your hand and hasn't been played), take the trick.
@@ -342,6 +343,8 @@ These situations sound alike at the table but are very different:
   - **Likely why (untested):** the same as the opening lead: it's a sure trick that strips the defenders' trumps.
 - **Makers without it: cash an off-suit winner** (an Ace, or a King once the Ace has gone). Don't lead a trump that can be beaten.
   - **Likely why (untested):** a trump that can be beaten may hand the lead to an opponent holding the higher one.
+- **No off-suit winner either: lead a low off-suit card**, even with trumps left. With one trump that can be beaten, it's 0.09 better than leading that trump; with two or more, it's a toss-up.
+  - **Likely why (untested):** a defender who wants the trick has to spend their higher trump on your low card. Then your trump is the best one left, or your partner wins the trick.
 - **Defenders: cash an off-suit winner; otherwise lead low off-suit. Don't lead trump, even holding the top trump** (+1.40 cashing a winner against +0.95 drawing).
   - **Likely why (untested):** a defender's trumps are worth more for trumping in on the makers' winners than for drawing.
 - **Don't go out of your way to lead back your partner's suit.** "Return your partner's lead" (leading the suit your partner led earlier) is a common habit, but it never beat the normal choices above. It was often only a little behind, so it isn't a mistake, just not a special play.

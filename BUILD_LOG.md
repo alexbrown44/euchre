@@ -352,6 +352,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Alex's exception:** a lone low trump when the maker plays straight after you, with the other defender still to come. It cost **0.09 (±0.04)**, the same as elsewhere (0.11), so no exception.
 
    The League bot now never opens with a trump from defence while holding another suit, and the guide's defenders' lead section gains the two new lines. A test checks the rule.
+116. **Why a maker leads low with trumps left.** Alex noticed makers who had already led a couple of trumps then leading a low off-suit card while still holding trumps. That's the guide's later leads (Finding 14): the bots keep drawing only while their highest trump is the best one still out; otherwise they cash an off-suit winner, or else lead low off-suit, so a defender who wants the trick has to spend their higher trump on it. With one trump that can be beaten this is 0.09 better than leading the trump; with two or more it's a toss-up. The guide only said "don't lead a trump that can be beaten", so it now says what to lead instead and why, in the later-leads section and on the one-page summary.
 
 ---
 
