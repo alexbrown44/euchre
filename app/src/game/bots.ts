@@ -44,6 +44,8 @@ export function makeBot(level: Difficulty, seed: number): Agent {
       // Imagines only deals that fit the calls made (2 Dec 2026: 52.6% of 20,400 games against
       // the Hard bot that ignored them, and more trump leads). A maker on lead always leads the best
       // trump still out (3 Dec 2026, Alex's rule: 50.2% ±0.7 of 20,400 games, so no cost, and predictable).
-      return monteCarloBot({ worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true, bossTrumpLead: true }, 'League');
+      // A defender on the opening lead doesn't lead trump while holding another suit (9 Dec 2026,
+      // Finding 21: its trump leads cost 0.07 a hand, 0.15 with the Benny or the Right Bower).
+      return monteCarloBot({ worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true }, 'League');
   }
 }

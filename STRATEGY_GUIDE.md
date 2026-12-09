@@ -326,12 +326,14 @@ These situations sound alike at the table but are very different:
 - **The maker's partner, on lead, should lead trump.**
   - **Likely why (untested):** the maker usually holds the most trumps. Leading trump helps them draw.
 
-### The defenders' opening lead **(F8)**
+### The defenders' opening lead **(F8, F21)**
 - **Lead an off-suit Ace if you have one.**
   - **Likely why (untested):** it's most likely to win early, before the makers can run out of the suit and trump it.
 - **Otherwise lead a low off-suit card.**
 - **Don't lead trump** (0.1–0.3 behind).
   - **Likely why (untested):** the makers hold more trumps. Leading trump does their drawing for them.
+  - **Least of all the Benny or the Right Bower** (0.15 behind): keep it to win a trick later. **(F21)**
+  - **Not even a lone low trump when the maker plays straight after you** (0.09 behind): it isn't awkward enough for the maker to be worth it. **(F21)**
 - **As a defender, the back hand beats the lead** when you hold trumps: you can over-trump or let it go. **(F9)**
   - **Likely why (untested):** playing last, you see every other card before you decide, so you never waste a trump.
 

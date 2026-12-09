@@ -40,6 +40,12 @@ export interface MonteCarloOptions {
    * still out, as the guide says. Off by default.
    */
   bossTrumpLead?: boolean;
+  /**
+   * A fixed rule (Alex's question, 9 Dec 2026): a defender making the opening lead doesn't lead a
+   * trump if they hold a card of another suit (Finding 8). The imagined deals choose among the
+   * other cards. Not in loner hands, which have their own leads (Finding 13). Off by default.
+   */
+  defenderNoTrumpLead?: boolean;
 }
 
 const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1, fitCalls: false, fitTries: 30 };
@@ -214,25 +220,36 @@ export function bossTrumpToLead(v: PlayView): Card | null {
   return trumpRank(top, v.trump) > highestUnseenTrump(k, v.trump) ? top : null;
 }
 
+/** The cards a defender may open with under defenderNoTrumpLead: anything but a trump, if they can. */
+export function defenderLeadChoices(v: PlayView): Card[] {
+  const opening = v.tricks.length === 0 && v.current.plays.length === 0;
+  if (!opening || teamOf(v.seat) === v.makerTeam || v.makerLoner !== null || v.loneDefender !== null) return [...v.legal];
+  const other = v.legal.filter((c) => !isTrump(c, v.trump));
+  return other.length > 0 ? other : [...v.legal];
+}
+
 function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent): Card {
   if (v.legal.length === 1) return v.legal[0]!;
   if (o.bossTrumpLead) {
     const boss = bossTrumpToLead(v);
     if (boss) return boss;
   }
-  const totals = new Map<string, number>(v.legal.map((c) => [cardId(c), 0]));
+  const candidates = o.defenderNoTrumpLead ? defenderLeadChoices(v) : v.legal;
+  if (candidates.length === 1) return candidates[0]!;
+  const totals = new Map<string, number>(candidates.map((c) => [cardId(c), 0]));
   let worlds = 0;
   for (const hands of imaginedDeals(v, o, rng, policy)) {
     worlds++;
     const start = stateForWorld(v, hands);
     // Same world for every candidate card, so the comparison is fair.
-    for (const card of v.legal) {
+    for (const card of candidates) {
       totals.set(cardId(card), totals.get(cardId(card))! + rollout(applyPlay(start, card), v.seat, policy, v));
     }
   }
   // Ties go to the rule bot's own choice.
-  let best = policy.play(v);
+  const own = policy.play(v);
+  let best = candidates.some((c) => sameCard(c, own)) ? own : candidates[0]!;
   if (worlds === 0) return best;
-  for (const c of v.legal) if (totals.get(cardId(c))! > totals.get(cardId(best))!) best = c;
+  for (const c of candidates) if (totals.get(cardId(c))! > totals.get(cardId(best))!) best = c;
   return best;
 }

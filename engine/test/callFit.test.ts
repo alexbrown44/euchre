@@ -2,13 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRng } from '../src/rng.ts';
 import { bidView, playView } from '../src/game.ts';
-import { dealHand, type Seat } from '../src/deal.ts';
+import { dealHand, teamOf, type Seat } from '../src/deal.ts';
 import { applyBidAction, contractOf, startBidding } from '../src/bidding.ts';
 import { applyPlay, startPlay } from '../src/play.ts';
 import { DEFAULT_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
 import { callsFitter } from '../src/bots/callFit.ts';
-import { bossTrumpToLead, fitStats, monteCarloBot } from '../src/bots/monteCarlo.ts';
-import { cardId } from '../src/cards.ts';
+import { bossTrumpToLead, defenderLeadChoices, fitStats, monteCarloBot } from '../src/bots/monteCarlo.ts';
+import { cardId, isTrump } from '../src/cards.ts';
 import { playGame } from '../src/game.ts';
 
 test('the real deal always fits the calls that were made', () => {
@@ -80,4 +80,25 @@ test('with bossTrumpLead, a maker on lead always leads the best trump still out'
     }
   }
   assert.ok(applied > 50);
+});
+
+test('with defenderNoTrumpLead, a defender never opens with a trump while holding another suit', () => {
+  const rule = monteCarloBot({ worlds: 8, params: DEFAULT_PARAMS, seed: 5, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true });
+  const rng = createRng(21);
+  let applied = 0;
+  for (let h = 0; h < 300; h++) {
+    const deal = dealHand((h % 4) as Seat, rng);
+    let b = startBidding(deal);
+    while (b.turn !== null) b = applyBidAction(b, rule.bid(bidView(b, b.turn, [0, 0], 10)));
+    if (b.phase !== 'done') continue;
+    const p = startPlay(contractOf(b), deal.dealer);
+    const v = playView(p, p.turn!, [0, 0], 10, deal.upcard, b.history);
+    const card = rule.play(v);
+    if (teamOf(v.seat) !== v.makerTeam && v.makerLoner === null && v.loneDefender === null && v.legal.some((c) => !isTrump(c, v.trump))) {
+      applied++;
+      assert.ok(!isTrump(card, v.trump), 'a defender led a trump');
+      assert.ok(defenderLeadChoices(v).some((c) => cardId(c) === cardId(card)));
+    }
+  }
+  assert.ok(applied > 50, `only ${applied} defenders' opening leads`);
 });

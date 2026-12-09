@@ -1150,6 +1150,44 @@ Full tables: `node experiments/alex-review.ts run 20000 0 20` in batches, then `
 
 ---
 
+## Finding 21: Defenders leading trump, rechecked with the League bot
+
+**The question (Alex, 9 Dec 2026).** The League bot's defenders sometimes open with a trump, although Finding 8 says not to. Is it optimising the trick rather than the hand, and is the trump lead ever right? A follow-up: a defender with one low trump, when the maker plays straight after them (so the maker must decide with the other defender still to play), might make things awkward for the maker. Is that an exception?
+
+**What the League bot does.** It already plays for the whole hand: for each card it could play it imagines 40 deals that fit the calls, plays each to the end of the hand and counts the hand's points (euchres and marches included). As a defender on the opening lead, holding another suit, it led a trump in **22.8%** of 44,419 such leads. The Regular bot never did (it follows Finding 8). Rechecked with 2,000 imagined deals, 43 of 62 of those trump leads still came out best, so they weren't only chance.
+
+**1. Whole games.** The League bot with the rule (a defender on the opening lead doesn't lead trump while holding another suit) against the League bot without it: **49.8% (±0.7%)** of 20,400 games. No measurable difference, but this test could only have seen about half a point per lead, because the leads differ in only about half a hand per game.
+
+**2. Hand by hand, the bot's own trump leads.** Each time the League bot was about to lead a trump from defence, the position was played out both ways on the real cards (League bots playing, 4 times each way): its trump against its best lead from another suit. Points for the defenders, counting only points that can still win the game. 4,338 hands:
+
+| The defender led… | Hands | Trump lead minus the other lead |
+|---|---:|---:|
+| **All** | 4,338 | **−0.07 (±0.03)** |
+| the Benny or the Right Bower | 1,968 | **−0.15 (±0.05)** |
+| a lower trump | 2,306 | 0.00 (±0.04) |
+
+**3. Hand by hand, one low trump (Alex's follow-up).** Every defender's opening lead holding exactly one trump below the Left Bower and another suit, whatever the bot would have led: that trump against the best other lead. 8,111 hands:
+
+| Where the maker sits | Hands | Lone low trump minus the other lead |
+|---|---:|---:|
+| **Plays next**: the dealer's partner, with the other defender still to play | 1,446 | **−0.09 (±0.04)** |
+| Plays last: the dealer | 6,665 | **−0.11 (±0.02)** |
+| All | 8,111 | **−0.10 (±0.02)** |
+
+(With the maker on the leader's left, the maker is the dealer's partner; under the house rules they can only order up alone, so these are round-two calls.)
+
+**Conclusions**
+- **Finding 8 stands: as a defender, don't open with a trump.** Leading the top trump (the Benny or the Right Bower) throws away the card that would win a trick later, about 0.15 a hand.
+- **No exception for one low trump when the maker plays next.** It costs about 0.1 either way. A maker who named trump usually holds several, and a trump lead does their drawing for them; your low trump is worth more for trumping in later.
+- In test 2 a lower trump looked neutral only because the bot chose it where its own deals already rated it about even. Across all hands like it (test 3), it costs about 0.1.
+- **Whole-game tests can miss small, real effects** in hands that come up about once a game; test hand by hand.
+
+**Bots:** the League bot now has the rule (a defender on the opening lead doesn't lead trump while holding another suit; its imagined deals choose among the other cards). Not in loner hands, which have their own leads (Finding 13). The Regular bot already played this way.
+
+Scripts: `engine/experiments/defender-leads.ts`, `defender-no-trump-lead.ts` and `defender-lead-hands.ts` (mode `oneLowTrump` for test 3).
+
+---
+
 ## Testing a new strategy idea
 
 New ideas from league play can be tested at any time, the same way as Findings 4–7:
