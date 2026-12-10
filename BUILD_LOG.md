@@ -389,6 +389,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ## Next steps
 
+0. **Next up: a statistics page, "Your record"** (planned 10 Dec; see STATS_PLAN.md). How you've done against the bots, game by game and hand by hand (calling, loners, defending), compared with how League bots do in the same spots. Kept in the browser for now, with no accounts; Supabase comes later with play with friends, for syncing and a league leaderboard.
 1. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
 2. **The dealer in round two with 2 trumps:** test whether a Bower plus outside Aces is worth calling (step 106).
 3. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
