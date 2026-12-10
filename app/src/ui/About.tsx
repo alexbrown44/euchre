@@ -169,6 +169,15 @@ export function About({ onBack }: { onBack: () => void }) {
         </div>
       </div>
 
+      <p className="hint about-privacy">
+        Privacy: no account, no cookies. Your games, settings and quiz progress stay on this device. Visits are
+        counted anonymously with{' '}
+        <a href="https://www.goatcounter.com" target="_blank" rel="noopener noreferrer">
+          GoatCounter
+        </a>{' '}
+        (which pages are opened, and from where), with nothing that identifies you.
+      </p>
+
       {reviewsEnabled() && <Reviews />}
     </main>
   );

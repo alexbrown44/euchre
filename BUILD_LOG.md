@@ -353,6 +353,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
    The League bot now never opens with a trump from defence while holding another suit, and the guide's defenders' lead section gains the two new lines. A test checks the rule.
 116. **Why a maker leads low with trumps left.** Alex noticed makers who had already led a couple of trumps then leading a low off-suit card while still holding trumps. That's the guide's later leads (Finding 14): the bots keep drawing only while their highest trump is the best one still out; otherwise they cash an off-suit winner, or else lead low off-suit, so a defender who wants the trick has to spend their higher trump on it. With one trump that can be beaten this is 0.09 better than leading the trump; with two or more it's a toss-up. The guide only said "don't lead a trump that can be beaten", so it now says what to lead instead and why, in the later-leads section and on the one-page summary.
+117. **Counting visitors** (10 Dec). Alex wanted to see how many people use the site and which pages they open. After comparing options, we chose GoatCounter: free for a non-commercial site, no cookies (so no cookie banner), and nothing personal kept. Alex created the account; the app counts each page (play, the guide, each quiz) as its own page view, only on the live site, and the About page now says what is and isn't recorded.
 
 ---
 

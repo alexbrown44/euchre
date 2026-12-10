@@ -16,6 +16,7 @@ import { GoingAlone } from './learn/GoingAlone.tsx';
 import { newGame, type TableState } from './game/table.ts';
 import { SEAT_NAMES } from './config.ts';
 import { loadSettings, saveSettings, type Settings } from './settings.ts';
+import { countPage } from './analytics.ts';
 
 const GAME_KEY = 'euchre.solo-game.v1';
 /** The guided practice game is a short one. */
@@ -88,6 +89,8 @@ export default function App() {
       window.removeEventListener('popstate', onHash);
     };
   }, []);
+  // Count each page view (anonymously; live site only).
+  useEffect(() => countPage(route), [route]);
   const setPage = (to: string) => {
     routeRef.current = to;
     setRoute(to);
