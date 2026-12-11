@@ -54,14 +54,29 @@ export function Home({ onPlay, onRules, onLearn, onAbout, onRecord, canResume, o
         </button>
       </section>
 
-      <button type="button" className="home-rules" onClick={onRules}>
-        <span>How to play: our rules</span>
-        <span className="learn-go" aria-hidden="true">›</span>
-      </button>
-      <button type="button" className="home-rules" onClick={onRecord}>
-        <span>Your record: games and calls</span>
-        <span className="learn-go" aria-hidden="true">›</span>
-      </button>
+      <nav className="home-links" aria-label="More">
+        <button type="button" className="home-link" onClick={onRules}>
+          <span className="home-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+              <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />
+              <path d="M9 8h7M9 12h5" />
+            </svg>
+          </span>
+          <span className="home-link-title">Our rules</span>
+          <span className="home-link-blurb">How to play, the Cornish way</span>
+        </button>
+        <button type="button" className="home-link" onClick={onRecord}>
+          <span className="home-link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 20h16" />
+              <path d="M7 16v-5M12 16V6M17 16v-8" />
+            </svg>
+          </span>
+          <span className="home-link-title">Your record</span>
+          <span className="home-link-blurb">Games won, and your calls checked</span>
+        </button>
+      </nav>
 
       <footer className="home-foot">
         <button type="button" className="home-foot-link" onClick={onAbout}>

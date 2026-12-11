@@ -570,12 +570,19 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 /* ---------- About & feedback ---------- */
 .home-foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
 .home-foot-line { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-.home-rules {
-  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font: inherit; font-weight: 600;
-  border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: var(--radius); padding: 10px 14px; cursor: pointer; font-size: 15px; margin-top: 10px;
+.home-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.home-link {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; font: inherit; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05);
 }
-.home-rules:hover { border-color: var(--felt-light); }
-.home-rules .learn-go { font-size: 22px; }
+.home-link:hover { border-color: var(--felt-light); }
+.home-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.home-link-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--felt-light) 14%, var(--panel)); color: var(--felt); margin-bottom: 2px; }
+.home-link-title { font-weight: 700; font-size: 15px; }
+.home-link-blurb { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .home-link-icon { color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--panel)); } }
+:root[data-theme='dark'] .home-link-icon { color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--panel)); }
 .home-foot-link { background: none; border: none; padding: 12px 16px; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
 .home-foot-link:hover { text-decoration: underline; }
 .home-foot-link:hover { color: var(--ink); }
