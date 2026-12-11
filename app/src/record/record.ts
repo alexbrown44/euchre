@@ -249,6 +249,12 @@ export function finishGame(id: number, s: TableState, level: Difficulty): void {
   savePending(null, id);
 }
 
+/** One game's calls checked so far (finished or still being recorded), or null if none. */
+export function gameCalls(id: number): { checked: number; differed: number } | null {
+  const g = loadGames().find((x) => x.id === id) ?? read<PendingAll>(PENDING, {})[id];
+  return g && g.checked > 0 ? { checked: g.checked, differed: g.diffs.length } : null;
+}
+
 // ---------------------------------------------------------------------------
 // Adding it up
 

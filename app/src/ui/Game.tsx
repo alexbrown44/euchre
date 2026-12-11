@@ -11,7 +11,7 @@ import { actionKey } from '../learn/bidding.ts';
 import { SuitText } from '../learn/SuitText.tsx';
 import { HandReview } from './HandReview.tsx';
 import { Rules } from './Rules.tsx';
-import { finishGame, noteDecision, noteHand } from '../record/record.ts';
+import { finishGame, gameCalls, noteDecision, noteHand } from '../record/record.ts';
 
 const ME: Seat = 0;
 
@@ -33,6 +33,8 @@ interface Props {
   coach?: boolean;
   /** Guided practice: go to another page from the end of the game. */
   onGo?: (route: string) => void;
+  /** "See your record" at the end of the game. */
+  onRecord?: () => void;
   /**
    * The phone's Back button: the app calls this first, and if a panel (the menu, the calls, the
    * last trick, a hand review) is open, it closes it and returns true, so Back doesn't leave the game.
@@ -68,7 +70,7 @@ const DECK_SIZE = 25;
 const STACK_STEP = 0.35;
 interface Pt { x: number; y: number }
 
-export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, leaveLabel, coach, onGo, panels }: Props) {
+export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame, onEnd, onRestart, leaveLabel, coach, onGo, onRecord, panels }: Props) {
   const [s, setS] = useState<TableState>(initial);
   const [showLog, setShowLog] = useState(false);
   const [showLast, setShowLast] = useState(false);
@@ -420,7 +422,7 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
         (coach && onGo ? (
           <PracticeOver v={v} tally={tally} onAgain={onNewGame} onLearn={leave(onHome)} onGo={onGo} />
         ) : (
-          <GameOver v={v} onAgain={onNewGame} onHome={onSettings ?? onHome} />
+          <GameOver v={v} gameId={initial.seed} onAgain={onNewGame} onHome={onSettings ?? onHome} onRecord={onRecord && leave(onRecord)} />
         ))}
       {showMenu && (
         <GameMenu
@@ -792,18 +794,32 @@ function HandEnd({ v, onNext, onReview }: { v: TableView; onNext: () => void; on
   );
 }
 
-function GameOver({ v, onAgain, onHome }: { v: TableView; onAgain: () => void; onHome: () => void }) {
+function GameOver({ v, gameId, onAgain, onHome, onRecord }: { v: TableView; gameId: number; onAgain: () => void; onHome: () => void; onRecord?: () => void }) {
   const won = v.winner === 0;
+  // Read once, as the game ends (it's still being saved to your record at this moment).
+  const [calls] = useState(() => gameCalls(gameId));
   return (
     <Sheet title={won ? 'You win!' : 'They win'}>
       <p className="final-score">
         Us <strong>{v.score[0]}</strong> · Them <strong>{v.score[1]}</strong>
       </p>
       <p>{won ? 'You and your partner reached ' : 'The other team reached '}{v.target} first.</p>
+      {calls && (
+        <p className="game-over-calls">
+          {calls.differed === 0
+            ? `Your calls this game: all ${calls.checked} matched the League bot's.`
+            : `Your calls this game: ${calls.checked - calls.differed} of ${calls.checked} matched the League bot's.`}
+        </p>
+      )}
       <div className="sheet-buttons">
         <button type="button" className="btn btn-primary" onClick={onAgain} autoFocus>
           Play again
         </button>
+        {onRecord && (
+          <button type="button" className="btn" onClick={onRecord}>
+            See your record
+          </button>
+        )}
         <button type="button" className="btn" onClick={onHome}>
           Change settings
         </button>

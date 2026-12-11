@@ -236,6 +236,7 @@ export default function App() {
           onNewGame={() => setReviewSeed(Math.floor(Math.random() * 2 ** 31))}
           panels={panels}
           leaveLabel="Back to Learn & improve"
+          onRecord={() => go('record')}
         />
       )
       : null;
@@ -272,6 +273,7 @@ export default function App() {
         }}
         onSettings={() => swap('new-game')}
         onNewGame={start}
+        onRecord={() => swap('record')}
         panels={panels}
       />
     );
