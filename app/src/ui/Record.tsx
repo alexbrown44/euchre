@@ -28,6 +28,18 @@ function Bar({ title, onBack }: { title: string; onBack: () => void }) {
   );
 }
 
+function Hero() {
+  return (
+    <section className="learn-hero">
+      <div>
+        <h2>How your game is going</h2>
+        <p>Your games against the bots, and your calls checked against the League bot&apos;s on the same cards.</p>
+      </div>
+      <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
+    </section>
+  );
+}
+
 function Filters({ filter, setFilter, games }: { filter: Filter; setFilter: (f: Filter) => void; games: GameLine[] }) {
   const levels = DIFFICULTIES.filter((d) => games.some((g) => g.level === d.id));
   if (levels.length < 2) return null;
@@ -76,6 +88,7 @@ export function Record({ kind, onBack, onGo }: { kind: string | null; onBack: ()
     return (
       <main className="rules rec">
         <Bar title="Your record" onBack={onBack} />
+        <Hero />
         <p className="rules-lead">
           Finish a game against the bots and it appears here: games won, and every call you make checked against what the League bot
           would have done with the same cards.
@@ -90,13 +103,14 @@ export function Record({ kind, onBack, onGo }: { kind: string | null; onBack: ()
 
   const r = sum.rates;
   const few = [
-    !r.callTrump.enough && r.callTrump.of > 0 && `${r.callTrump.of} hands`,
+    !r.callTrump.enough && r.callTrump.of > 0 && `${r.callTrump.of} ${r.callTrump.of === 1 ? 'hand' : 'hands'}`,
     !r.lonersMarched.enough && r.lonersMarched.of > 0 && `${r.lonersMarched.of} ${r.lonersMarched.of === 1 ? 'loner' : 'loners'}`,
   ].filter(Boolean);
 
   return (
     <main className="rules rec">
       <Bar title="Your record" onBack={onBack} />
+      <Hero />
       <Filters filter={filter} setFilter={setFilter} games={all} />
 
       <div className="rec-tiles">
