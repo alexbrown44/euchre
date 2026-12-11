@@ -361,6 +361,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 122. **Explaining the record on the About page** (11 Dec). Alex asked for the statistics to be explained where players look for how the app works. The About page now has a "Your record" section: what's kept, the two ways your play is compared (each call checked against the League bot, and your rates beside League bots'), that the League bot is a guide rather than the last word, and that the record is private: kept only on the device, never sent anywhere, seen by nobody else.
 123. **The About page gets the same header as the rest** (11 Dec). Like the rules, the guide and Learn & improve, About now opens with the green banner and the chough ("Built for our pub league"), instead of the app icon inside the feedback card.
 124. **And Your record too** (11 Dec). The record page gets the same green banner ("How your game is going"). Checking it with a one-game record also caught "Only 1 hands so far", now "1 hand".
+125. **Play again from your record** (11 Dec). Alex noticed that after "See your record" at the end of a game, the only way back to a game was through the front page. The record page now has a "Play a game" button under the tiles, opening the game settings.
 
 ---
 

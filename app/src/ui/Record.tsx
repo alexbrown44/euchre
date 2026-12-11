@@ -128,6 +128,10 @@ export function Record({ kind, onBack, onGo }: { kind: string | null; onBack: ()
         </div>
       </div>
 
+      <button type="button" className="btn btn-primary rec-play" onClick={() => onGo('new-game')}>
+        Play a game
+      </button>
+
       <section className="rec-section">
         <h2>Your calls, checked</h2>
         {sum.checked === 0 ? (
