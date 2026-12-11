@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Proper Euchre: statistics page mock-up (11 Dec 2026)</title>
+<style>
+body{margin:0;padding:24px;background:#e9ecea;font-family:'Segoe UI',system-ui,sans-serif}
+.cap{max-width:680px;margin:0 auto 16px;color:#1d2a26;font-size:14px}
+.wrap{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.ph{width:316px;background:#fbfaf6;color:#1d2a26;border-radius:28px;border:8px solid #1d2a26;overflow:hidden;font-size:13px;line-height:1.45;flex:0 0 auto}
+.bar{background:#0f5c4a;color:#fbfaf6;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.bar h3{font-family:Georgia,serif;font-size:17px;margin:0;color:#fbfaf6;font-weight:500}
+.bk{width:26px;height:26px;border-radius:50%;background:#fbfaf6;color:#0f5c4a;display:flex;align-items:center;justify-content:center;font-size:14px}
+.sec{padding:10px 14px}
+.sec h4{font-family:Georgia,serif;font-size:15px;margin:4px 0 6px;color:#0f5c4a;font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #0f5c4a;color:#0f5c4a;border-radius:14px;padding:2px 9px;font-size:12px}
+.chip.on{background:#0f5c4a;color:#fbfaf6}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{background:#eef3f1;border-radius:8px;padding:7px 6px;text-align:center}
+.tile b{display:block;font-size:18px;font-weight:500;color:#0f5c4a}
+.tile span{font-size:11px;color:#4a5a55}
+.diff{border:1px solid #d8e2de;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff}
+.diff .t{display:flex;justify-content:space-between;font-weight:500}
+.n{background:#e2b65a;color:#3d2a05;border-radius:10px;padding:0 8px;font-size:12px}
+.sub{color:#4a5a55;font-size:12px}
+.lnk{color:#0f5c4a;font-size:12px;text-decoration:underline}
+.row{display:grid;grid-template-columns:1fr 46px 46px;gap:4px;padding:4px 0;border-bottom:1px solid #e6ece9;font-size:12px;align-items:center}
+.row.h{font-size:11px;color:#4a5a55;border-bottom:1px solid #c9d6d1}
+.hi{color:#a1401d;font-weight:500}
+.card{display:inline-flex;align-items:center;justify-content:center;width:34px;height:46px;border:1px solid #c9d6d1;border-radius:5px;background:#fff;font-size:14px;font-weight:500;margin-right:3px}
+.red{color:#b3261e}
+.btn{display:block;text-align:center;border:1px solid #0f5c4a;color:#0f5c4a;border-radius:8px;padding:7px;margin:8px 0 4px;font-size:13px}
+.note{background:#f6eedb;border-radius:8px;padding:6px 9px;font-size:12px;color:#5a4410;margin-top:6px}
+</style>
+</head>
+<body>
+<p class="cap">Mock-up of the statistics page, approved 11 Dec 2026 (see STATS_PLAN.md). All numbers and hands are made up. Left: the main page. Right: what opens when you tap "Passed a calling hand".</p>
+<div class="wrap">
+
+<div class="ph">
+ <div class="bar"><div class="bk">←</div><h3>Your record</h3></div>
+ <div class="sec">
+  <div class="chips"><span class="chip on">All bots</span><span class="chip">Beginner</span><span class="chip">Regular</span><span class="chip">League</span></div>
+ </div>
+ <div class="sec" style="padding-top:2px">
+  <div class="tiles">
+   <div class="tile"><b>24</b><span>games</span></div>
+   <div class="tile"><b>58%</b><span>won (14)</span></div>
+   <div class="tile"><b>2</b><span>win streak, best 5</span></div>
+  </div>
+ </div>
+ <div class="sec">
+  <h4>Your calls, checked</h4>
+  <div class="sub">212 calls and passes checked against the League bot on the same cards. You agreed on <b style="color:#0f5c4a">184 (87%)</b>.</div>
+  <div class="diff"><div class="t"><span>Passed a calling hand</span><span class="n">14</span></div><div class="sub">Mostly as dealer in round two (9)</div><span class="lnk">See the hands</span> · <span class="lnk">Guide: the dealer</span></div>
+  <div class="diff"><div class="t"><span>Called a weak hand</span><span class="n">9</span></div><div class="sub">Euchred on 4 of them. Mostly 2 trumps, no Bower</div><span class="lnk">See the hands</span> · <span class="lnk">Calling quiz</span></div>
+  <div class="diff"><div class="t"><span>Missed a loner</span><span class="n">3</span></div><div class="sub">Played with your partner instead</div><span class="lnk">See the hands</span></div>
+ </div>
+ <div class="sec">
+  <h4>You and League bots</h4>
+  <div class="row h"><span></span><span>You</span><span>Bots</span></div>
+  <div class="row"><span>Call trump</span><span>31%</span><span>26%</span></div>
+  <div class="row"><span>Euchred when calling</span><span class="hi">18%</span><span>14%</span></div>
+  <div class="row"><span>Euchre the makers</span><span>21%</span><span>20%</span></div>
+  <div class="row"><span>Loners marched</span><span>3 of 5</span><span>58%</span></div>
+  <div class="sub" style="margin-top:4px">Only 5 loners so far: too few to compare yet.</div>
+  <span class="btn">Clear my record</span>
+ </div>
+</div>
+
+<div class="ph">
+ <div class="bar"><div class="bk">←</div><h3>Passed a calling hand</h3></div>
+ <div class="sec">
+  <div class="sub">14 hands where you passed and the League bot would have called. 9 were as dealer in round two.</div>
+ </div>
+ <div class="sec" style="border-top:1px solid #e6ece9">
+  <div class="sub">Game 21, hand 7 · you were dealer · round two · 8–6 up, to 10</div>
+  <div style="margin:8px 0 4px">Turned down: <span class="card">Q♠</span></div>
+  <div style="margin:4px 0">Your hand:</div>
+  <div><span class="card red">J♥</span><span class="card red">A♥</span><span class="card red">10♥</span><span class="card">K♣</span><span class="card red">9♦</span></div>
+  <div style="margin-top:10px"><b>You:</b> passed</div>
+  <div><b style="color:#0f5c4a">League bot:</b> call hearts</div>
+  <div class="note">The Right Bower and the Ace of trumps make 2 near-certain tricks. As dealer in round two, passing hands the deal on with nothing.</div>
+  <span class="btn">Replay this hand</span>
+ </div>
+ <div class="sec" style="border-top:1px solid #e6ece9">
+  <div class="sub">Game 19, hand 3 · dealer · round two</div>
+  <div style="margin-top:4px"><span class="card">J♣</span><span class="card">A♠</span><span class="card red">K♦</span><span class="card red">Q♥</span><span class="card">9♣</span></div>
+  <div class="sub" style="margin-top:4px">You passed · League bot: call clubs</div>
+ </div>
+ <div class="sec"><span class="lnk">Read the guide: the dealer in round two</span></div>
+</div>
+
+</div>
+</body>
+</html>

@@ -34,7 +34,13 @@ Why this next: the competitor audit (10 Dec) found that statistics are what keep
 
 1. **Record each finished game** against the bots: date, bot level, length, final score, and one short line per hand (dealer, who called, round, alone or not, defended alone or not, tricks, points). For your own calling decisions, also your cards, the turned-up card and what the League bot would have done, so the hand-by-hand comparison can be shown and the hand opened again. About 1 KB per game, so years of play fit easily. Games abandoned part-way are left out.
 2. **Benchmarks:** run the League bots through many games and save the same rates, so the page has something real to compare with. Small sample sizes are flagged ("only 6 loners so far").
-3. **The page:** reached from the front page (or from Learn; to decide). Totals first, then short tables, perhaps a small chart of wins over time; a "clear my record" button.
+3. **The page**, as in the approved mock-up (STATS_MOCKUP.html, 11 Dec):
+   - a filter for which bots: all together by default, or one level;
+   - three tiles: games, won, winning streak;
+   - **"Your calls, checked"**: how many calls and passes were checked and how many matched, then one card per kind of difference (passed a calling hand, called a weak hand, missed a loner...), each with its count, where they cluster, and links to the hands and to the guide or quiz;
+   - tapping a card lists those hands: the situation, the turned-down or turned-up card, your cards, what you did, what the League bot would do, and a one-line reason;
+   - **"You and League bots"**: your rates beside the bots', with the ones that stand out highlighted and small samples flagged;
+   - a "clear my record" button.
 4. **Tests** for the recording and the sums, and a check on a phone.
 
 **Size:** about a day and a half of work: two or three sessions to build, one to check and polish.
@@ -42,8 +48,8 @@ Why this next: the competitor audit (10 Dec) found that statistics are what keep
 ## To decide when we start
 
 - Where the page lives: the front page, or inside Learn beside "Your weak spots".
-- Whether to sketch it as a mock-up first (recommended), before building.
-- Whether games against each bot level are counted together or kept apart by default.
+- The third tile: winning streak, or something like points per hand.
+- Whether "Replay this hand" (playing both choices out, as the hand review does) is in the first version or comes later.
 
 ## Later, with Supabase
 
