@@ -11,6 +11,7 @@ import { actionKey } from '../learn/bidding.ts';
 import { SuitText } from '../learn/SuitText.tsx';
 import { HandReview } from './HandReview.tsx';
 import { Rules } from './Rules.tsx';
+import { finishGame, noteDecision, noteHand } from '../record/record.ts';
 
 const ME: Seat = 0;
 
@@ -124,6 +125,15 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
   };
 
   useEffect(() => onSave(s), [s, onSave]);
+
+  // Your record: every game against the bots except guided practice (which has the coach on).
+  const recording = !coach;
+  useEffect(() => {
+    if (!recording) return;
+    if (s.stage === 'handEnd') noteHand(initial.seed, s);
+    if (s.stage === 'gameOver') finishGame(initial.seed, s, settings.difficulty);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.stage, s.handNumber]);
 
   // The deal, at the start of each hand. The D button slides from last hand's dealer to this
   // hand's; the deck is set down on the table in front of the dealer; packets of cards go from the
@@ -340,6 +350,7 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
   }, [s, bots, pace, dealing]);
 
   const bid = (a: BidAction) => {
+    if (recording) noteDecision(initial.seed, s, a);
     compare(actionKey(a), a.type === 'discard' ? `discarded the ${cardLabel(a.card)}` : `said “${sayBid(s.bidding, ME, a)}”`);
     setS(applyBid(s, a));
   };

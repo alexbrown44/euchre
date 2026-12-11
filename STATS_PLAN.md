@@ -1,6 +1,6 @@
 # Plan: a statistics page ("Your record")
 
-*Planned 10 Dec 2026 as the next piece of work after the current polishing. Not started.*
+*Planned 10 Dec 2026; built 11 Dec 2026 (app/src/record/, app/src/ui/Record.tsx).*
 
 ## The idea
 
@@ -45,11 +45,13 @@ Why this next: the competitor audit (10 Dec) found that statistics are what keep
 
 **Size:** about a day and a half of work: two or three sessions to build, one to check and polish.
 
-## To decide when we start
+## Decided when building (11 Dec)
 
-- Where the page lives: the front page, or inside Learn beside "Your weak spots".
-- The third tile: winning streak, or something like points per hand.
-- Whether "Replay this hand" (playing both choices out, as the hand review does) is in the first version or comes later.
+- The page is reached from the front page ("Your record: games and calls"), below "How to play".
+- The third tile is the winning streak, as in the mock-up.
+- "Replay this hand" is left for later; each hand shows the guide's reason instead (or, near the end of a game, a pointer to "Playing to the score").
+- Guided practice games aren't counted; normal games and "Play and review" games are.
+- Discards and the blind call on a turned-up Benny aren't checked: a discard isn't a call, and a blind call has no right answer.
 
 ## Later, with Supabase
 

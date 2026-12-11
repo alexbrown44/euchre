@@ -5,11 +5,12 @@ interface Props {
   onRules: () => void;
   onLearn: () => void;
   onAbout: () => void;
+  onRecord: () => void;
   canResume: boolean;
   onResume: () => void;
 }
 
-export function Home({ onPlay, onRules, onLearn, onAbout, canResume, onResume }: Props) {
+export function Home({ onPlay, onRules, onLearn, onAbout, onRecord, canResume, onResume }: Props) {
   return (
     <main className="home">
       <header className="home-head">
@@ -55,6 +56,10 @@ export function Home({ onPlay, onRules, onLearn, onAbout, canResume, onResume }:
 
       <button type="button" className="home-rules" onClick={onRules}>
         <span>How to play: our rules</span>
+        <span className="learn-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" className="home-rules" onClick={onRecord}>
+        <span>Your record: games and calls</span>
         <span className="learn-go" aria-hidden="true">›</span>
       </button>
 

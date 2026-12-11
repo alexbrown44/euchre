@@ -17,6 +17,7 @@ import { newGame, type TableState } from './game/table.ts';
 import { SEAT_NAMES } from './config.ts';
 import { loadSettings, saveSettings, type Settings } from './settings.ts';
 import { countPage } from './analytics.ts';
+import { Record } from './ui/Record.tsx';
 
 const GAME_KEY = 'euchre.solo-game.v1';
 /** The guided practice game is a short one. */
@@ -134,7 +135,7 @@ export default function App() {
       return;
     }
     // Opened directly from a link: go up a level instead of leaving the app.
-    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'why-euchre' || route === 'going-alone' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : '';
+    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'why-euchre' || route === 'going-alone' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : route.startsWith('record/') ? 'record' : '';
     swap(up);
   };
 
@@ -192,6 +193,7 @@ export default function App() {
     const other =
       page === 'rules' ? <Rules section={arg} onBack={back} />
       : page === 'about' ? <About onBack={back} />
+      : page === 'record' ? <Record key={arg ?? ''} kind={arg} onBack={back} onGo={go} />
       : page === 'new-game' ? (
         <NewGame
           settings={settings}
@@ -281,6 +283,7 @@ export default function App() {
       onRules={() => go('rules')}
       onLearn={() => go('learn')}
       onAbout={() => go('about')}
+      onRecord={() => go('record')}
       canResume={!!resumable}
       onResume={() => {
         if (!resumable) return;
