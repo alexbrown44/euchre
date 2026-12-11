@@ -192,7 +192,7 @@ export default function App() {
       : null;
     const other =
       page === 'rules' ? <Rules section={arg} onBack={back} />
-      : page === 'about' ? <About onBack={back} />
+      : page === 'about' ? <About onBack={back} onRecord={() => go('record')} />
       : page === 'record' ? <Record key={arg ?? ''} kind={arg} onBack={back} onGo={go} />
       : page === 'new-game' ? (
         <NewGame

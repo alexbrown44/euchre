@@ -39,7 +39,8 @@ export function countPage(route: string): void {
   if (!import.meta.env.PROD || typeof window === 'undefined') return;
   // GoatCounter's own "don't count this device" switch: not a page of ours.
   if (route === 'toggle-goatcounter') return;
-  const path = '/' + route;
+  // Your record's own pages are counted as the record page only: which of your groups you open is yours.
+  const path = '/' + (route.startsWith('record/') ? 'record' : route);
   const gc = counter();
   if (gc) return gc.count({ path });
   waiting.push(path);

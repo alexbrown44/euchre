@@ -788,3 +788,10 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 :root[data-theme='dark'] .rec-chip { border-color: var(--gold); color: var(--gold); }
 :root[data-theme='dark'] .rec-chip-on { background: var(--gold); color: #1d2a26; }
 :root[data-theme='dark'] .rec-apart { color: #f0a07a; }
+.about-record { margin: 20px 0 8px; }
+.about-record h2 { font-size: 19px; margin: 0 0 6px; color: var(--felt); }
+.about-record ul { padding-left: 20px; margin: 8px 0; }
+.about-record li { margin: 4px 0; }
+.about-record-go { width: auto; padding: 8px 18px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .about-record h2 { color: var(--gold); } }
+:root[data-theme='dark'] .about-record h2 { color: var(--gold); }

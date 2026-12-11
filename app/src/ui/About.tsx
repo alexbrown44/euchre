@@ -139,7 +139,7 @@ function Reviews() {
   );
 }
 
-export function About({ onBack }: { onBack: () => void }) {
+export function About({ onBack, onRecord }: { onBack: () => void; onRecord?: () => void }) {
   const mail = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} app feedback`)}`;
   return (
     <main className="rules about">
@@ -168,6 +168,40 @@ export function About({ onBack }: { onBack: () => void }) {
           <p className="hint">Ideas, bugs, a rule that doesn&apos;t match your league: all welcome.</p>
         </div>
       </div>
+
+      <section className="about-record" aria-labelledby="about-record-title">
+        <h2 id="about-record-title">Your record</h2>
+        <p>
+          Every game you finish against the bots is added to <strong>Your record</strong> (on the front page). It shows how many
+          games you&apos;ve won, and checks each of your calls against what the League bot would have done with the same cards,
+          seat and score.
+        </p>
+        <ul>
+          <li>
+            <strong>Your calls, checked:</strong> where you and the League bot differ, such as passing a hand it would call, or
+            calling one it would pass. Tap a group to see the hands, with the guide&apos;s reason.
+          </li>
+          <li>
+            <strong>You and League bots:</strong> how often you call, are euchred, euchre the other side and march your loners,
+            next to League bots playing each other over 4,000 games. These need about 100 hands before they mean much.
+          </li>
+        </ul>
+        <p className="hint">
+          The League bot is a guide, not the last word: it calls by the strategy guide&apos;s rules, which were tested over
+          hundreds of thousands of hands. Guided practice games aren&apos;t counted.
+        </p>
+        <p className="hint">
+          <strong>Private to you.</strong> Your record is kept only in this browser, on this device. It&apos;s never sent to us or
+          anyone else, there&apos;s no account, and nobody but you can see it. The anonymous visit counter below only notes that
+          the page was opened, never what&apos;s on it. Because it stays on this device, it doesn&apos;t follow you to another phone
+          or computer, and clearing the browser&apos;s data clears it (as does &quot;Clear my record&quot; on the page).
+        </p>
+        {onRecord && (
+          <button type="button" className="btn about-record-go" onClick={onRecord}>
+            See your record
+          </button>
+        )}
+      </section>
 
       <p className="hint about-privacy">
         Privacy: no account, no cookies. Your games, settings and quiz progress stay on this device. Visits are
