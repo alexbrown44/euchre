@@ -25,16 +25,19 @@ Why this next: the competitor audit (10 Dec) found that statistics are what keep
 - **Defending:** how often your side euchred the makers; defending alone, tried and made.
 - **Points per hand** for your side, as makers and as defenders.
 
-**Compared with good play:** for each number, the same rate for League bots in the same situations, worked out once by simulation. Where yours stands out, a link to the guide section or quiz that covers it (as "Your weak spots" does for quiz answers).
+**Compared with good play: two ways.**
+
+1. **Your calls checked on your own cards (the centrepiece).** Each time you call or pass, the app records what the League bot would have done with the same hand, seat, turned-up card and score. The League bot calls by the rule bot's calling rules, so this is instant, and it's what the strategy guide recommends. The page then lists, for example: "12 hands you passed where good play calls, mostly as dealer in round two" and "5 hands you called where good play passes; 3 were euchred". Because each comparison is on the same cards, it's fair from the first few games; there's no waiting for luck to even out. Also for going alone and defending alone. Each kind of miss links to the guide section or quiz that covers it, and tapping one shows the hand.
+2. **Your rates next to League bots' rates**: how often you call (by seat and round), how often you're euchred when you call, loners, euchres made. The bots' rates are worked out once by simulation. Rates need enough hands to mean anything (roughly 100 hands for calling, more for loners), so small samples are flagged and comparisons only appear once there are enough.
 
 ## How it would work
 
-1. **Record each finished game** against the bots: date, bot level, length, final score, and one short line per hand (dealer, who called, round, alone or not, defended alone or not, tricks, points). A few hundred bytes per game. Games abandoned part-way are left out.
+1. **Record each finished game** against the bots: date, bot level, length, final score, and one short line per hand (dealer, who called, round, alone or not, defended alone or not, tricks, points). For your own calling decisions, also your cards, the turned-up card and what the League bot would have done, so the hand-by-hand comparison can be shown and the hand opened again. About 1 KB per game, so years of play fit easily. Games abandoned part-way are left out.
 2. **Benchmarks:** run the League bots through many games and save the same rates, so the page has something real to compare with. Small sample sizes are flagged ("only 6 loners so far").
 3. **The page:** reached from the front page (or from Learn; to decide). Totals first, then short tables, perhaps a small chart of wins over time; a "clear my record" button.
 4. **Tests** for the recording and the sums, and a check on a phone.
 
-**Size:** about a day of work: two sessions to build, one to check and polish.
+**Size:** about a day and a half of work: two or three sessions to build, one to check and polish.
 
 ## To decide when we start
 
