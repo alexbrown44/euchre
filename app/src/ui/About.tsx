@@ -150,8 +150,15 @@ export function About({ onBack, onRecord }: { onBack: () => void; onRecord?: () 
         <h1>About &amp; feedback</h1>
       </header>
 
+      <section className="learn-hero">
+        <div>
+          <h2>Built for our pub league</h2>
+          <p>Who made {APP_NAME}, how your record works, and how to get in touch.</p>
+        </div>
+        <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
+      </section>
+
       <div className="about-card">
-        <img className="about-logo" src="/logo.svg" alt="" width={72} height={72} />
         <div>
           <p>
             This app was built by{' '}
