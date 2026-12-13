@@ -366,6 +366,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 127. **Getting into Google** (13 Dec). Alex set up Google Search Console for propereuchre.com and chose the HTML-tag check: Google gives a code, the site carries it in a hidden tag, and Google reads it to confirm the site is Alex's. The tag is now on every page. Next: submit the front page for indexing. Only the front page can be indexed for now, because the inner pages use # addresses.
 128. **Helping Google find and describe the site** (13 Dec). A sitemap (sitemap.xml, listing the front page) to submit in Search Console, a robots.txt saying every page may be indexed and where the sitemap is, and a browser-tab title people might actually search for: "Proper Euchre: play and learn Cornish pub Euchre" rather than just the name.
 129. **The chough beside our Google result** (13 Dec). propereuchre.com is now in Google (a `site:` search shows it, with our description). But it showed a plain globe where the site's icon goes: the site only offered its icon as an SVG, which Google doesn't always use, and had no favicon.ico. It now also offers the 192px PNG app icon and a favicon.ico (48, 32 and 16px) made from the same picture, so Google, and older browsers, can show the chough.
+130. **Found by search engines, and a lost record** (13 Dec). Search Console confirmed Google had already indexed the front page on its own ("URL is on Google"), and GoatCounter had already shown a visitor arriving from DuckDuckGo, which mostly uses Bing's results. Alex verified the site and submitted the sitemap; a `site:propereuchre.com` search shows it with our description. Two small lessons on the way: Search Console's "URL not in property" means the address inspected must match the property exactly (with https://, without www), and Google keeps showing the old title and icon until it next reads the page. Alex also found their record empty. Nothing in the app deletes it except "Clear my record", which asks first; the record is kept in the browser played in, so a different browser, device or window, or the browser clearing site data, starts afresh. That's the price of keeping it private. A backup-and-restore button was offered and parked for now.
 
 ---
 
@@ -389,13 +390,15 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (30 Nov 2026)
+## Where we are now (13 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, Going alone, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
-- The strategy guide with 20 findings, as a document and a PDF.
+- The strategy guide with 21 findings, as a document and a PDF.
+- Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.
+- Visitor counts with GoatCounter (no cookies), and the site verified and indexed in Google Search Console.
 
 **Waiting on Alex**
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
@@ -403,11 +406,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 ## Next steps
 
 1. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-2. **The dealer in round two with 2 trumps:** test whether a Bower plus outside Aces is worth calling (step 106).
-3. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
-4. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
-5. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
-6. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
+2. **Search:** import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); later, give the rules and the guide their own addresses (/rules, /guide) so each can appear in search results.
+3. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
+4. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
+5. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
+6. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
+7. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
 
 ---
 
