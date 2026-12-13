@@ -364,6 +364,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 125. **Play again from your record** (11 Dec). Alex noticed that after "See your record" at the end of a game, the only way back to a game was through the front page. The record page now has a "Play a game" button under the tiles, opening the game settings.
 126. **Smarter links on the front page** (11 Dec). Alex found the two plain links under the main cards ("How to play: our rules", "Your record") dull. They're now a pair of smaller white tiles side by side, each with a green icon (a book, a bar chart), a short title ("Our rules", "Your record") and a line under it: still clearly secondary to the two big cards, but in the same style.
 127. **Getting into Google** (13 Dec). Alex set up Google Search Console for propereuchre.com and chose the HTML-tag check: Google gives a code, the site carries it in a hidden tag, and Google reads it to confirm the site is Alex's. The tag is now on every page. Next: submit the front page for indexing. Only the front page can be indexed for now, because the inner pages use # addresses.
+128. **Helping Google find and describe the site** (13 Dec). A sitemap (sitemap.xml, listing the front page) to submit in Search Console, a robots.txt saying every page may be indexed and where the sitemap is, and a browser-tab title people might actually search for: "Proper Euchre: play and learn Cornish pub Euchre" rather than just the name.
 
 ---
 
