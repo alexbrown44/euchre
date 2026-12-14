@@ -402,6 +402,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.
 - Visitor counts with GoatCounter (no cookies), and the site verified and indexed in Google Search Console.
+- Pages of their own for search: the strategy guide at propereuchre.com/guide/ and the rules at propereuchre.com/rules/, made from the same text as the app on every build, each with its own search title and description, and all three pages in the sitemap.
 
 **Waiting on Alex**
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
@@ -409,7 +410,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 ## Next steps
 
 1. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-2. **Search:** import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); later, give the rules and the guide their own addresses (/rules, /guide) so each can appear in search results.
+2. **Search:** request indexing for /guide/ and /rules/ in Search Console and watch its Performance page; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
 3. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
 4. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
 5. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
