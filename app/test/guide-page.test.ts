@@ -34,5 +34,5 @@ test('the structured data is valid JSON describing an article', () => {
 
 test('the house-rules link points at the app, not at a file in the repository', () => {
   assert.ok(!page.includes('EUCHRE_RULES.md'));
-  assert.ok(page.includes('<a href="/#rules">our house rules</a>'));
+  assert.ok(page.includes('<a href="/rules/">our house rules</a>'));
 });

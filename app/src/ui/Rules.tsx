@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+// (The note above: the build config also compiles this file, for propereuchre.com/rules/, and needs telling.)
 // The house rules this app plays, in plain language. Source: EUCHRE_RULES.md at the repository root.
 // Keep the two in step when a rule changes.
 import { useEffect, type ReactNode } from 'react';
@@ -13,7 +15,22 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-export function Rules({ section, onBack, backLabel = 'Back' }: { section?: string | null; onBack: () => void; backLabel?: string }) {
+/** Contents links: buttons in the app (the address is #rules), plain links on the page of its own. */
+const TOC: [string, string][] = [
+  ['r-cards', 'Cards'],
+  ['r-deal', 'The deal'],
+  ['r-trump', 'Making trumps'],
+  ['r-alone', 'Going alone'],
+  ['r-play', 'Playing'],
+  ['r-score', 'Scoring'],
+  ['r-terms', 'Terms'],
+];
+
+/**
+ * `page`: rendered as propereuchre.com/rules/, the rules as a page of their own for search engines
+ * (scripts/rules-page.tsx), with links in place of the app's buttons.
+ */
+export function Rules({ section, onBack, backLabel = 'Back', page = false }: { section?: string | null; onBack: () => void; backLabel?: string; page?: boolean }) {
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   // Opened at a section (e.g. "Read the rule" in the quiz): jump straight there.
   useEffect(() => {
@@ -22,10 +39,16 @@ export function Rules({ section, onBack, backLabel = 'Back' }: { section?: strin
   return (
     <main className="rules">
       <header className="rules-bar">
-        <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label={backLabel}>
-          ←
-        </button>
-        <h1>How to play: our rules</h1>
+        {page ? (
+          <a className="btn btn-small rules-back" href="/" aria-label="Proper Euchre: play and learn">
+            ←
+          </a>
+        ) : (
+          <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label={backLabel}>
+            ←
+          </button>
+        )}
+        <h1>{page ? 'How to play Euchre: our rules' : 'How to play: our rules'}</h1>
       </header>
 
       <section className="learn-hero">
@@ -77,13 +100,13 @@ export function Rules({ section, onBack, backLabel = 'Back' }: { section?: strin
       </aside>
 
       <nav className="rules-toc" aria-label="Sections">
-        <button type="button" onClick={() => go('r-cards')}>Cards</button>
-        <button type="button" onClick={() => go('r-deal')}>The deal</button>
-        <button type="button" onClick={() => go('r-trump')}>Making trumps</button>
-        <button type="button" onClick={() => go('r-alone')}>Going alone</button>
-        <button type="button" onClick={() => go('r-play')}>Playing</button>
-        <button type="button" onClick={() => go('r-score')}>Scoring</button>
-        <button type="button" onClick={() => go('r-terms')}>Terms</button>
+        {TOC.map(([id, label]) =>
+          page ? (
+            <a key={id} href={`#${id}`}>{label}</a>
+          ) : (
+            <button key={id} type="button" onClick={() => go(id)}>{label}</button>
+          ),
+        )}
       </nav>
 
       <Section id="r-cards" title="The cards">
@@ -242,9 +265,23 @@ export function Rules({ section, onBack, backLabel = 'Back' }: { section?: strin
         </dl>
       </Section>
 
-      <button type="button" className="btn btn-primary rules-done" onClick={onBack}>
-        {backLabel}
-      </button>
+      {page ? (
+        <section className="rules-key guide-intro">
+          <h2>Try it out</h2>
+          <p>
+            Play a game against bots that follow these rules, or learn them step by step with quizzes and a practice game.
+            For when to call, go alone and lead, see the <a href="/guide/">Euchre strategy guide</a>.
+          </p>
+          <div className="guide-page-actions">
+            <a className="btn btn-primary" href="/#new-game">Play against bots</a>
+            <a className="btn" href="/#learn">Learn &amp; improve</a>
+          </div>
+        </section>
+      ) : (
+        <button type="button" className="btn btn-primary rules-done" onClick={onBack}>
+          {backLabel}
+        </button>
+      )}
     </main>
   );
 }
