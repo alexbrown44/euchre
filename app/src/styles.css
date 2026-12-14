@@ -417,6 +417,17 @@ button.card { cursor: default; }
 .guide-contents nav { display: grid; gap: 2px; margin: 6px 0 4px; }
 .guide-contents nav button { text-align: left; background: none; border: 0; color: var(--ink); padding: 8px 4px; border-radius: 8px; cursor: pointer; font: inherit; }
 .guide-contents nav button:hover { background: var(--bg); }
+/* The guide's own page, propereuchre.com/guide/ (scripts/guide-page.ts): links instead of buttons. */
+.guide-contents nav a { display: block; color: var(--ink); padding: 8px 4px; border-radius: 8px; text-decoration: none; }
+.guide-contents nav a:hover { background: var(--bg); }
+.guide-page .rules-back { display: grid; place-items: center; text-decoration: none; }
+.guide-intro p { margin: 0 0 10px; }
+.guide-intro a:not(.btn) { color: var(--felt); }
+.guide-page-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.guide-page-actions .btn { text-decoration: none; display: inline-flex; align-items: center; }
+a.home-foot-link { display: inline-block; text-decoration: none; }
+a.home-foot-link:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .guide-intro a:not(.btn) { color: var(--gold); } }
 .guide-body h2 { font-size: 20px; color: var(--felt); margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--gold); scroll-margin-top: 64px; }
 .guide-body h3 { font-size: 16px; color: var(--felt); margin: 20px 0 6px; scroll-margin-top: 64px; }
 .guide-body ul, .guide-body ol { padding-left: 22px; }

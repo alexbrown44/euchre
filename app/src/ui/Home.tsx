@@ -82,6 +82,9 @@ export function Home({ onPlay, onRules, onLearn, onAbout, onRecord, canResume, o
         <button type="button" className="home-foot-link" onClick={onAbout}>
           About &amp; feedback
         </button>
+        <a className="home-foot-link" href="/guide/">
+          Euchre strategy guide
+        </a>
         <p className="home-foot-line">Built for our Cornish pub league</p>
       </footer>
     </main>
