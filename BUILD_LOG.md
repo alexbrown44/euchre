@@ -374,7 +374,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **New:** "The short version" up front (one owner and Claude Code; live in 15 days, its own address by day 19, found on Google by day 32; 21 findings; 131 tests; the owner's time went on decisions, not code); "Expert and simulator checked each other" (Finding 20, the League bot reading the calls, Finding 21); "Measuring the site, and each player's game" (GoatCounter, the mock-up first, Your record); "Getting found on Google" (Search Console, the icon and description, /guide/ and /rules/).
    - **Moved:** the four technical slides (from rules to algorithm, how the simulations work, the kit, machine learning) go to an appendix after "What's next", behind an "Under the bonnet" divider, so the main story stays on how the build was led.
    - **Refreshed:** the cover's dates; the bot level names; 21 findings; the real, shuffled deck; who held the accounts; the numbers (181 commits, 16,300 lines, 131 tests, 304 calling questions, 22 working days out of 33); two new lessons (let the expert and the evidence challenge each other; ask for a mock-up first); and "What's next".
-   - Waiting on Alex's review; a PowerPoint export follows once it's approved.
+   - **Approved and exported** (16 Dec). Alex reviewed the deck and exported it from the deck's own Share › Export, as `appbuildingprocess.pptx` in the project folder: all 26 slides with their speaker notes, the logo and the five phone screenshots. (Claude can see claude.ai pages in its browser pane but can't click on them, so the export was Alex's click.) PowerPoint files are now in `.gitignore`, so the deck stays on Alex's computer and off the public repository.
 
 ---
 

@@ -9,3 +9,6 @@ dist/
 # The book lives in its own private repository (see book/README.md), so it stays
 # off this public one: Amazon KDP Select wants the ebook text exclusive to Amazon.
 book/
+
+# Slide decks exported for presenting stay on this computer, off the public repository.
+*.pptx
