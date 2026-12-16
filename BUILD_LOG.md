@@ -12,12 +12,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | | |
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
-| **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov 2026 |
-| **Commits** | 138, on 14 different days |
-| **Code** | About 13,100 lines: game engine 1,940, experiments 4,220, app 5,930, tests 1,040 |
+| **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
+| **Commits** | 182, on 22 different days (to 16 Dec) |
+| **Code** | About 16,300 lines: game engine 2,170, experiments and scripts 5,140, app 7,280, tests 1,710 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
-| **Tests** | 95 engine tests and 23 app tests, all passing |
-| **Experiments** | 19 strategy findings from 25 experiment scripts; millions of simulated hands |
+| **Tests** | 96 engine tests and 35 app tests, all passing |
+| **Experiments** | 21 strategy findings from 25 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (guided hand, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
 ## The tools
@@ -370,6 +370,11 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 131. **A description Google shows in full** (14 Dec). Google picked up the new title within a day, but cut the 177-character description off after "quizzes,". Alex chose a 137-character version from three options: "Euchre by Cornish pub-league rules: the Benny, Up and Down, defending alone. Play the bots, then learn with quizzes and a strategy guide." It keeps all three house rules and "Cornish pub-league" near the start, the phrase Google matched in bold.
 132. **The strategy guide gets its own address for search** (14 Dec). Alex wanted the guide, the site's most distinctive content (unique and data-driven), to draw players in from search. But Google couldn't see it: to a search engine, propereuchre.com/#guide is just the front page, and the guide's text only appears once the app has run. Now every build also makes **propereuchre.com/guide/**, a plain page made from the same STRATEGY_GUIDE.md (still one text to keep up to date), styled like the app. It has its own search title ("Euchre Strategy Guide: When to Call, Go Alone and Lead") and description, a contents list linking to every section, a "Who this guide is for" opening for searchers (tested by simulation, written for Cornish rules, which advice should carry over to standard Euchre), buttons into the app at the top and bottom ("Play against bots", "Quizzes and puzzles"), and a hidden note telling search engines it's an article about Euchre. The front page's footer links to it, and it's in the sitemap. The guide inside the app is unchanged.
 133. **And the rules too** (14 Dec). The same for the house rules: **propereuchre.com/rules/**, for searches like "Cornish Euchre rules" or "Euchre with a Joker". Unlike the guide, the rules are written in the app's own code, so the build renders that same rules page to plain HTML, with links in place of the app's buttons and a "Try it out" box at the end (play the bots, learn the rules, read the strategy guide). One source, so the page and the app can't drift apart. Search title: "How to Play Cornish Euchre: Rules with the Benny (Joker)"; description: "Euchre rules the Cornish pub-league way: 25 cards with the Joker (the Benny) as top trump, Up and Down, defending alone, scoring and terms." The guide page's rules links now point here, and it's in the sitemap.
+134. **The slide deck brought up to date, for executives** (16 Dec). Alex will present the deck to executives who want to learn how to build a project with Claude Code, so it was updated to 14 December and reshaped for them. It now has 26 slides:
+   - **New:** "The short version" up front (one owner and Claude Code; live in 15 days, its own address by day 19, found on Google by day 32; 21 findings; 131 tests; the owner's time went on decisions, not code); "Expert and simulator checked each other" (Finding 20, the League bot reading the calls, Finding 21); "Measuring the site, and each player's game" (GoatCounter, the mock-up first, Your record); "Getting found on Google" (Search Console, the icon and description, /guide/ and /rules/).
+   - **Moved:** the four technical slides (from rules to algorithm, how the simulations work, the kit, machine learning) go to an appendix after "What's next", behind an "Under the bonnet" divider, so the main story stays on how the build was led.
+   - **Refreshed:** the cover's dates; the bot level names; 21 findings; the real, shuffled deck; who held the accounts; the numbers (181 commits, 16,300 lines, 131 tests, 304 calling questions, 22 working days out of 33); two new lessons (let the expert and the evidence challenge each other; ask for a mock-up first); and "What's next".
+   - Waiting on Alex's review; a PowerPoint export follows once it's approved.
 
 ---
 
@@ -393,7 +398,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (13 Dec 2026)
+## Where we are now (16 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
