@@ -12,3 +12,6 @@ book/
 
 # Slide decks exported for presenting stay on this computer, off the public repository.
 *.pptx
+
+# A private screenshot kept in the project folder.
+githubscreenshot.png
