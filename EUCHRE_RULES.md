@@ -181,7 +181,7 @@ A **scoring board with pegs** (matchsticks work well) is also common and works f
 For reference only. Other groups play these, but they are **not** part of the rules above.
 
 - **Stick the Dealer**: The dealer must call trump in round two.
-- **No Ace, No Face, No Trump (Farmer's Hand)**: A player dealt a very weak hand may ask for a redeal.
+- **No Ace, No Face, No Trump (Farmer's Hand)**: A player dealt a very weak hand may ask for a redeal. In some groups they "go under" instead, swapping low cards for the undealt kitty cards.
 - **Bigger decks**: 28- or 32-card decks.
 - **Benny turned up, alternatives**: Some groups treat a turned-up Joker as a forced trump in a fixed suit (often hearts), or redeal. These rules use "dealer names trump blind."
 - **Three-handed / Two-handed Euchre**: Variants for fewer players, using modified scoring.

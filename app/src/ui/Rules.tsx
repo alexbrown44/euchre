@@ -24,6 +24,7 @@ const TOC: [string, string][] = [
   ['r-play', 'Playing'],
   ['r-score', 'Scoring'],
   ['r-terms', 'Terms'],
+  ['r-elsewhere', 'Elsewhere'],
 ];
 
 /**
@@ -263,6 +264,23 @@ export function Rules({ section, onBack, backLabel = 'Back', page = false }: { s
           <dt>Gone fishing</dt><dd>A maker leading a low trump while holding higher ones, to drag out the opponents' trumps.</dd>
           <dt>Sleeping</dt><dd>A card left in the kitty: "The Benny was sleeping."</dd>
         </dl>
+      </Section>
+
+      <Section id="r-elsewhere" title="Played differently elsewhere">
+        <p>Other groups play some rules we don't. For reference only:</p>
+        <ul>
+          <li><strong>Stick the dealer.</strong> If everyone passes twice, the dealer must name trumps.</li>
+          <li>
+            <strong>Farmer's hand (no ace, no face, no trump).</strong> A player dealt a very weak hand may ask for a redeal.
+            In some groups they <strong>"go under"</strong> instead, swapping low cards for the undealt kitty cards.
+          </li>
+          <li><strong>Bigger decks.</strong> 28 or 32 cards, rather than our 25.</li>
+          <li>
+            <strong>Benny turned up.</strong> Some groups make a fixed suit trumps (often hearts), or redeal. We have the
+            dealer name trumps blind.
+          </li>
+          <li><strong>Two or three players.</strong> Versions for fewer players, with their own scoring.</li>
+        </ul>
       </Section>
 
       {page ? (
