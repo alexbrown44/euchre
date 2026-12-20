@@ -385,6 +385,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 142. **Saying up front what the first hand leaves out** (20 Dec). Alex noted that "Your first hand" keeps things simple and never shows a loner. The welcome step now says so: "This hand keeps things simple: everyone plays with their partner, and our house specials, like going alone and Up and Down, come later." The last step already points to the Going alone page. A second example hand showing a loner was suggested as a later option, not built.
 143. **"The Benny (the Joker)"** (20 Dec). In the step that explains the trump order, the coach now says "The Benny (the Joker) is always the highest card", so newcomers who skipped the welcome step still know which card it is.
 144. **Reading the cards: why the partner's Ace is safe** (20 Dec). On trick 4, the coach told you to throw the 10♣ because your partner's A♦ "is winning". At Alex's request it now explains how you know it will win: only West plays after you, and West has no trumps left, because they couldn't follow suit when you led the A♥.
+145. **East deals this hand, not every hand** (20 Dec). "East is the dealer" could read as a fixed seat, Alex noted. It now says "East is the dealer for this hand; the deal passes to the left after every hand", as in the house rules.
 
 ---
 

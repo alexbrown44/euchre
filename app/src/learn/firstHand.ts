@@ -53,7 +53,7 @@ export const LESSONS: Lesson[] = [
     say: 'There are four players in two teams. Your partner sits opposite you; West and East are your opponents. You win and lose tricks as a team.',
   },
   {
-    say: 'East is the dealer. Everyone gets 5 cards, and the 5 left over make the kitty. The top card of the kitty is turned face up: the 10♦. It\'s offered as the trump suit.',
+    say: 'East is the dealer for this hand; the deal passes to the left after every hand. Everyone gets 5 cards, and the 5 left over make the kitty. The top card of the kitty is turned face up: the 10♦. It\'s offered as the trump suit.',
   },
   {
     say: 'Trumps beat every other suit. The Benny (the Joker) is always the highest card. Next come two Jacks: the Jack of trumps (the Right Bower), then the other Jack of the same colour (the Left Bower), which counts as a trump. Then the Ace, King, Queen, 10 and 9. If diamonds were trumps, it would go like this:',
