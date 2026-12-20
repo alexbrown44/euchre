@@ -176,9 +176,11 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
             <p className="coach-wait">{NAMES[(t.play ? t.play.turn : t.bidding.turn) ?? 0]} is thinking…</p>
           ) : (
             <>
-              <p>
-                <SuitText text={lesson.say} />
-              </p>
+              {lesson.say.split('\n\n').map((para, i) => (
+                <p key={i}>
+                  <SuitText text={para} />
+                </p>
+              ))}
               {lesson.show && <Picture show={lesson.show} />}
               {wrong && (
                 <p className="coach-wrong" role="alert">

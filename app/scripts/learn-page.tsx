@@ -86,9 +86,14 @@ function Walkthrough() {
                 <SuitText text={trickText(trick, done!.tricks.length)} />
               </p>
             )}
-            <p>
-              <SuitText text={l.say.replace(' Your trumps are now sorted to the left of your hand.', '')} />
-            </p>
+            {l.say
+              .replace(' Your trumps are now sorted to the left of your hand.', '')
+              .split('\n\n')
+              .map((para, k) => (
+                <p key={k}>
+                  <SuitText text={para} />
+                </p>
+              ))}
             {l.show && <Picture show={l.show} />}
             {mine && (
               <p className="fh-you">

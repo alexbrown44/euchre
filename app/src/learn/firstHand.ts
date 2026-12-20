@@ -32,7 +32,7 @@ export type Show = 'pack' | 'ladder-diamonds' | 'ladder-hearts' | 'scoring';
 export interface Lesson {
   /** The other players' moves, made one at a time before the coach speaks. */
   before?: Move[];
-  /** What the coach says. */
+  /** What the coach says. A blank line (\n\n) starts a new paragraph. */
   say: string;
   show?: Show;
   /** Show the trick that has just finished. */
@@ -78,7 +78,7 @@ export const LESSONS: Lesson[] = [
     show: 'scoring',
   },
   {
-    say: 'The player on the dealer\'s left leads the first trick: you. As the makers, lead trumps: everyone who has a trump must play one, so you pull the opponents\' trumps out early. Lead your highest, the J♦, the Left Bower; remember, it counts as a heart now. It might not win this trick, because the Benny and the Right Bower are still out. That\'s fine: if an opponent has to spend one of them now, it can\'t beat your cards later. Some players would do it differently. You could go fishing: lead your low 9♥, hoping an opponent spends the Benny or the Right Bower on a cheap card, which keeps your J♦ and A♥ for later. Or you could cash your A♠ first, before an opponent runs out of spades and can trump it. In our simulations of this exact hand, leading the J♦ scored best on average: fishing was only a little behind, but cashing the A♠ early got you euchred more often.',
+    say: 'The player on the dealer\'s left leads the first trick: you. As the makers, lead trumps: everyone who has a trump must play one, so you pull the opponents\' trumps out early. Lead your highest, the J♦, the Left Bower; remember, it counts as a heart now. It might not win this trick, because the Benny and the Right Bower are still out. That\'s fine: if an opponent has to spend one of them now, it can\'t beat your cards later.\n\nSome players would do it differently. You could go fishing: lead your low 9♥, hoping an opponent spends the Benny or the Right Bower on a cheap card, which keeps your J♦ and A♥ for later. Or you could cash your A♠ first, before an opponent runs out of spades and can trump it. In our simulations of this exact hand, leading the J♦ scored best on average: fishing was only a little behind, but cashing the A♠ early got you euchred more often.',
     you: { card: 'JD', wrong: 'That\'s allowed, but as the makers, lead your highest trump: the J♦.' },
   },
   {
