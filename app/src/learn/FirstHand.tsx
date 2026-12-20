@@ -7,9 +7,10 @@ import type { BidAction } from '../../../engine/src/bidding.ts';
 import { isLegalPlay, ledSuit } from '../../../engine/src/play.ts';
 import { CardView } from '../ui/CardView.tsx';
 import { actionKey } from './bidding.ts';
-import { FIRST_DEAL, LESSONS, tableAt, type Show } from './firstHand.ts';
+import { FIRST_DEAL, LESSONS, tableAt } from './firstHand.ts';
 import { markDone } from './progress.ts';
 import { SuitText } from './SuitText.tsx';
+import { Picture } from './FirstHandPicture.tsx';
 
 const NAMES = ['You', 'West', 'Partner', 'East'] as const;
 const POS = ['bottom', 'left', 'top', 'right'] as const;
@@ -259,54 +260,5 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
         )}
       </div>
     </div>
-  );
-}
-
-function Mini({ text, note, mine }: { text: string; note?: string; mine?: boolean }) {
-  return (
-    <span className={`mini ${mine ? 'mini-mine' : ''}`}>
-      <span className="mini-card">
-        <SuitText text={text} />
-      </span>
-      {note && <span className="mini-note">{note}</span>}
-    </span>
-  );
-}
-
-function Picture({ show }: { show: Show }) {
-  if (show === 'pack') {
-    return (
-      <div className="minis" aria-label="The pack: 9 to Ace in each suit, and the Benny">
-        {(['♠', '♥', '♦', '♣'] as const).map((s) => (
-          <Mini key={s} text={`9–A ${s}`} note="6 cards" />
-        ))}
-        <Mini text="★" note="Benny" />
-      </div>
-    );
-  }
-  if (show === 'ladder-diamonds' || show === 'ladder-hearts') {
-    const h = show === 'ladder-hearts';
-    const [t, o] = h ? ['♥', '♦'] : ['♦', '♥'];
-    const yours = new Set(h ? ['J♦', 'A♥', '9♥'] : ['J♦']);
-    const ladder: [string, string?][] = [['★', 'Benny'], [`J${t}`, 'Right'], [`J${o}`, 'Left'], [`A${t}`], [`K${t}`], [`Q${t}`], [`10${t}`], [`9${t}`]];
-    return (
-      <>
-        <div className="minis" aria-label={`Trumps from highest to lowest, with ${h ? 'hearts' : 'diamonds'} as trumps`}>
-          {ladder.map(([text, note]) => (
-            <Mini key={text} text={text} note={note} mine={yours.has(text)} />
-          ))}
-        </div>
-        <p className="mini-key">Highest on the left. Gold edge: in your hand.</p>
-      </>
-    );
-  }
-  return (
-    <table className="coach-score">
-      <tbody>
-        <tr><td>Makers take 3 or 4 tricks</td><td>1 point</td></tr>
-        <tr><td>Makers take all 5 (a march)</td><td>2 points</td></tr>
-        <tr><td>Makers take fewer than 3 (euchred)</td><td>2 to the other team</td></tr>
-      </tbody>
-    </table>
   );
 }

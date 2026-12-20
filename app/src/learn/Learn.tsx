@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+// (The note above: the build config also compiles this file, for propereuchre.com/learn/, and needs telling.)
 // Learn: two tracks over the same material. "New to Euchre" starts from the rules; "Sharpen your
 // game" goes straight to the decisions where good players differ.
 import { useState } from 'react';
@@ -15,7 +17,8 @@ interface Item {
   stage?: string;
 }
 
-const TRACKS: Record<Track, { label: string; pitch: string; suit: string; red: boolean; intro: string; items: Item[] }> = {
+/** The two tracks; the "New to Euchre" items are also listed on propereuchre.com/learn/. */
+export const TRACKS: Record<Track, { label: string; pitch: string; suit: string; red: boolean; intro: string; items: Item[] }> = {
   new: {
     label: 'New to Euchre',
     pitch: 'The rules, a guided first hand, quizzes, and a game with a coach.',

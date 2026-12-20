@@ -3,11 +3,13 @@ import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 import { guidePage } from './scripts/guide-page.ts';
 import { rulesPage } from './scripts/rules-page.tsx';
+import { learnPage } from './scripts/learn-page.tsx';
+import { goingAlonePage } from './scripts/going-alone-page.tsx';
 
 /**
  * Pages of their own that search engines can read, made on every build: propereuchre.com/guide/
- * from STRATEGY_GUIDE.md (scripts/guide-page.ts) and propereuchre.com/rules/ from the app's rules
- * page (scripts/rules-page.tsx).
+ * from STRATEGY_GUIDE.md (scripts/guide-page.ts), and /rules/, /learn/ and /going-alone/ from the
+ * app's own pages (scripts/rules-page.tsx, learn-page.tsx, going-alone-page.tsx).
  */
 function sitePagesPlugin(): Plugin {
   let root = '';
@@ -24,6 +26,8 @@ function sitePagesPlugin(): Plugin {
       const today = new Date().toISOString().slice(0, 10);
       this.emitFile({ type: 'asset', fileName: 'guide/index.html', source: guidePage(source, '/' + css.fileName, today) });
       this.emitFile({ type: 'asset', fileName: 'rules/index.html', source: rulesPage('/' + css.fileName, today) });
+      this.emitFile({ type: 'asset', fileName: 'learn/index.html', source: learnPage('/' + css.fileName, today) });
+      this.emitFile({ type: 'asset', fileName: 'going-alone/index.html', source: goingAlonePage('/' + css.fileName, today) });
     },
   };
 }

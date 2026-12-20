@@ -292,7 +292,7 @@ export function Rules({ section, onBack, backLabel = 'Back', page = false }: { s
           </p>
           <div className="guide-page-actions">
             <a className="btn btn-primary" href="/#new-game">Play against bots</a>
-            <a className="btn" href="/#learn">Learn &amp; improve</a>
+            <a className="btn" href="/learn/">Learn step by step</a>
           </div>
         </section>
       ) : (

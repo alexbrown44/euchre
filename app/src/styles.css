@@ -813,3 +813,18 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .about-record-go { width: auto; padding: 8px 18px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .about-record h2 { color: var(--gold); } }
 :root[data-theme='dark'] .about-record h2 { color: var(--gold); }
+
+/* Front-page footer: the pages of their own, to read and share. */
+.home-foot-pages { display: flex; flex-wrap: wrap; justify-content: center; }
+.home-foot-pages .home-foot-link { padding: 10px 7px; font-size: 13px; font-weight: 500; color: var(--muted); }
+
+/* propereuchre.com/learn/: the first hand written out, and the practice list as links. */
+a.learn-item { text-decoration: none; }
+.learn-page .mini-key { font-size: 12px; color: var(--muted); margin: -2px 0 8px; }
+.fh-step h3 { margin: 22px 0 6px; font-size: 15px; }
+.fh-hand, .fh-you, .fh-moves, .fh-trick { font-size: 14px; }
+.fh-moves { color: var(--muted); margin-bottom: 4px; }
+.fh-trick { font-weight: 600; margin-bottom: 4px; }
+.fh-you { font-weight: 700; color: var(--felt); }
+.learn-page .rules-table caption { text-align: left; font-weight: 700; padding: 0 0 6px; }
+@media (prefers-color-scheme: dark) { .fh-you { color: var(--gold, #e3b341); } }

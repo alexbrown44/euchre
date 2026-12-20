@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+// (The note above: the build config also compiles this file, for propereuchre.com/learn/, and needs telling.)
 // "Why Euchre?": the first stop for newcomers. Why it's worth learning, how it compares with Whist
 // (the trick-taking game most British players already know), and a little history, folded away.
 
@@ -28,6 +30,20 @@ export function WhyEuchre({ onBack, onGo }: { onBack: () => void; onGo: (route: 
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
       </section>
 
+      <WhyEuchreContent />
+
+
+      <button type="button" className="btn btn-primary why-next" onClick={() => onGo('rules')}>
+        Learn the rules ›
+      </button>
+    </main>
+  );
+}
+
+/** The body of "Why Euchre?", shared with the page of its own, propereuchre.com/learn/. */
+export function WhyEuchreContent() {
+  return (
+    <>
       <section>
         <h2>Why learn it?</h2>
         <ul className="why-list">
@@ -102,10 +118,6 @@ export function WhyEuchre({ onBack, onGo }: { onBack: () => void; onGo: (route: 
         </p>
         <p className="hint">Sources: David Parlett&apos;s card-game histories, and the Wikipedia articles on Euchre, Whist and the Joker.</p>
       </details>
-
-      <button type="button" className="btn btn-primary why-next" onClick={() => onGo('rules')}>
-        Learn the rules ›
-      </button>
-    </main>
+    </>
   );
 }

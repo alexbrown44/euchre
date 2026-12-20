@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+// (The note above: the build config also compiles this file, for propereuchre.com/going-alone/, and needs telling.)
 // "Going alone": dropping your partner, for newcomers. When you can drop, and why you'd want to.
 // Every rule here follows EUCHRE_RULES.md ("Going alone", "Making trump", "Scoring"); the advice
 // follows the strategy guide's one-page card.
@@ -28,14 +30,24 @@ function TableDiagram({ alone, out, dealer, caller, caption }: { alone: Seat[]; 
   );
 }
 
-export function GoingAlone({ onBack, onGo }: { onBack: () => void; onGo: (route: string) => void }) {
+/**
+ * `page`: rendered as propereuchre.com/going-alone/, a page of its own for search engines
+ * (scripts/going-alone-page.tsx), with links in place of the app's buttons.
+ */
+export function GoingAlone({ onBack, onGo, page = false }: { onBack: () => void; onGo: (route: string) => void; page?: boolean }) {
   return (
     <main className="rules why going-alone">
       <header className="rules-bar">
-        <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label="Back">
-          ←
-        </button>
-        <h1>Going alone</h1>
+        {page ? (
+          <a className="btn btn-small rules-back" href="/" aria-label="Proper Euchre: play and learn">
+            ←
+          </a>
+        ) : (
+          <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label="Back">
+            ←
+          </button>
+        )}
+        <h1>{page ? 'Going alone in Euchre' : 'Going alone'}</h1>
       </header>
 
       <section className="learn-hero">
@@ -191,14 +203,29 @@ export function GoingAlone({ onBack, onGo }: { onBack: () => void; onGo: (route:
         </ul>
       </section>
 
-      <div className="ga-next">
-        <button type="button" className="btn btn-primary" onClick={() => onGo('guide/6-loner-hands')}>
-          Read more in the strategy guide ›
-        </button>
-        <button type="button" className="btn" onClick={onBack}>
-          Back to Learn &amp; improve
-        </button>
-      </div>
+      {page ? (
+        <section className="rules-key guide-intro">
+          <h2>Try it out</h2>
+          <p>
+            For the evidence behind these rules of thumb, and how to play a loner hand, see the{' '}
+            <a href="/guide/#6-loner-hands">strategy guide&apos;s loner section</a>. For the full rules, see{' '}
+            <a href="/rules/#r-alone">our house rules</a>.
+          </p>
+          <div className="guide-page-actions">
+            <a className="btn btn-primary" href="/#new-game">Play against bots</a>
+            <a className="btn" href="/#quiz/bidding">Would you call? Quiz</a>
+          </div>
+        </section>
+      ) : (
+        <div className="ga-next">
+          <button type="button" className="btn btn-primary" onClick={() => onGo('guide/6-loner-hands')}>
+            Read more in the strategy guide ›
+          </button>
+          <button type="button" className="btn" onClick={onBack}>
+            Back to Learn &amp; improve
+          </button>
+        </div>
+      )}
     </main>
   );
 }

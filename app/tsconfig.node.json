@@ -22,5 +22,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts", "scripts/guide-page.ts", "scripts/rules-page.tsx", "scripts/page-shell.ts", "scripts/node-fs.d.ts"]
+  "include": ["vite.config.ts", "scripts/guide-page.ts", "scripts/rules-page.tsx", "scripts/learn-page.tsx", "scripts/going-alone-page.tsx", "scripts/page-shell.ts", "scripts/node-fs.d.ts"]
 }

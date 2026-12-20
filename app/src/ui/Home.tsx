@@ -82,9 +82,12 @@ export function Home({ onPlay, onRules, onLearn, onAbout, onRecord, canResume, o
         <button type="button" className="home-foot-link" onClick={onAbout}>
           About &amp; feedback
         </button>
-        <a className="home-foot-link" href="/guide/">
-          Euchre strategy guide
-        </a>
+        <nav className="home-foot-pages" aria-label="Pages to read and share">
+          <a className="home-foot-link" href="/learn/">Learn Euchre</a>
+          <a className="home-foot-link" href="/rules/">Rules</a>
+          <a className="home-foot-link" href="/going-alone/">Going alone</a>
+          <a className="home-foot-link" href="/guide/">Strategy guide</a>
+        </nav>
         <p className="home-foot-line">Built for our Cornish pub league</p>
       </footer>
     </main>
