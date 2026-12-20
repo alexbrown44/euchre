@@ -84,7 +84,7 @@ export const LESSONS: Lesson[] = [
   {
     before: [play(1, 'BENNY'), play(2, 'QH'), play(3, '10H')],
     review: true,
-    say: 'A heart was led, so everyone had to play a heart if they had one. West played the Benny, the highest card in the game, and wins the trick. But look what your lead did: the Benny is gone, and East had to give up their trump too. You lost the trick, but the opponents\' trumps are spent.',
+    say: 'A heart was led, so everyone had to play a heart if they had one. West played the Benny, the highest card in the game, and wins the trick. But look what your lead did: the Benny is gone, and East had to give up a trump too. You lost the trick, but two of the opponents\' trumps are spent.',
   },
   {
     before: [play(1, '9S'), play(2, '9D'), play(3, 'KS')],
