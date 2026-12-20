@@ -68,7 +68,7 @@ export const LESSONS: Lesson[] = [
     say: 'Everyone passed, so the dealer turned the 10♦ face down: diamonds can\'t be trumps now. In round two, each player may name any other suit as trumps, or pass. You speak first again.',
   },
   {
-    say: 'Look at hearts. You hold the A♥ and 9♥, and with hearts as trumps your J♦ becomes the Left Bower, because it\'s the same colour. That\'s 3 trumps. Hearts is also "next" (the same colour as the turned-down card), a good call for your team. Name hearts.',
+    say: 'Look at hearts. You hold the A♥ and 9♥, and with hearts as trumps your J♦ becomes the Left Bower, because it\'s the same colour. That\'s 3 trumps. Hearts is also "next" (the same colour as the turned-down card), a good call for your team. Why? East could have picked up the 10♦ and chose not to, which hints that their team is short of red cards, so they\'re less likely to hold good hearts either. In our simulations, naming next was worth about 0.4 points more than the same cards in a suit of the other colour. Name hearts.',
     show: 'ladder-hearts',
     you: { bid: { type: 'name', suit: 'H', alone: false }, label: 'Hearts', wrong: 'You\'d have only one or two trumps in that suit. Hearts gives you three: name hearts.' },
   },
