@@ -1188,6 +1188,26 @@ Scripts: `engine/experiments/defender-leads.ts`, `defender-no-trump-lead.ts` and
 
 ---
 
+## Finding 22: Playing it safe: calling cautiously for fear of being euchred
+
+**The question (Alex, 21 Dec 2026).** New players call cautiously because they're worried about being euchred. Alex did the same when starting out. Does it cost them, by letting the other side call more?
+
+**The test.** A "cautious" team of Regular bots, whose every calling threshold (ordering up, the dealer picking up, Up and Down, naming in round two) was raised, played the normal Regular bots over 20,000 games to 10, swapping sides every game. Thresholds are in strength points, where a trump is worth 1 (a 9) to 3.4 (the Benny); +2 is about a trump's worth more.
+
+| Caution | Cautious team's games won | Hands each side made trump (cautious / normal) | Euchred when calling (cautious / normal) | Points per hand (cautious / normal) |
+|---|---|---|---|---|
+| +1 | **49.4%** (±0.7) | 43.1% / 56.7% | 16.2% / 20.0% | 0.779 / 0.789 |
+| +2 | **46.4%** (±0.7) | 34.9% / 64.3% | 13.7% / 20.7% | 0.762 / 0.812 |
+| +3 | **43.6%** (±0.7) | 26.7% / 71.4% | 12.2% / 21.8% | 0.740 / 0.834 |
+
+**Conclusions**
+- **Caution costs games, and more caution costs more.** The cautious team is euchred less often when it calls, but it calls far fewer hands, and the other side calls the hands it passes.
+- **Being euchred about 1 call in 5 is normal** for a team calling by the guide's rules.
+
+Script: `engine/experiments/cautious-calling.ts`.
+
+---
+
 ## Testing a new strategy idea
 
 New ideas from league play can be tested at any time, the same way as Findings 4–7:

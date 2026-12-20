@@ -90,6 +90,15 @@ Go alone with **3 big trumps and one outside suit holding its Ace**, the league 
 
 ---
 
+## Don't be afraid of being euchred **(F22)**
+Most new players call cautiously, because being euchred feels bad and gives the other side 2 points. But a pass isn't safe: every hand you pass on, someone else may call instead, and score with it.
+
+- **Why:** two teams of computer players played 20,000 games. One called by this guide's rules; the other waited for a stronger hand before calling (about a trump's worth more). The cautious team was euchred less often when it called: 14% of its calls, against 21%. But it called far fewer hands. The other side made trump in 64% of hands, the cautious team in only 35%, and the cautious team won just **46% of games**. Waiting for an even stronger hand won 44%.
+- **Being euchred now and then is part of calling enough.** The guide's own calls are euchred about 1 time in 5, and that's already allowed for in every rule: they still score more over a game.
+- **Likely why (untested):** when you pass, the hand doesn't go away. With three other players still to speak, one of them often holds enough to call. Then the best your team can hope for is a euchre, and most of the time they make it.
+
+---
+
 ## 1. Round one: ordering up and picking up
 
 ### The big idea: ordering up hands the dealer a trump
@@ -517,6 +526,7 @@ Average net points per hand. Picking up beats passing in all three.
 
 ## 9. Surprises: what the tests overturned or sharpened
 
+- **Playing it safe loses games.** A team that waits for a stronger hand before calling is euchred less, but the other side calls the hands it passes, and wins 54% of games. **(F22)**
 - **Ordering up with 3 trumps is a mistake from the left or right of the dealer.** It feels strong, but it hands the dealer a trump and a discard.
 - **The opening lead is barely an advantage.** About 0.03 points per hand. The dealer's left gains from first say in round two, not from leading.
 - **"Make next" still needs 3 trumps** (or 2 and an off-suit Ace). Next is clearly better than the opposite colour, but 2 bare trumps rarely make 3 tricks.
