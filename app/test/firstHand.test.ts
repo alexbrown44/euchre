@@ -23,9 +23,9 @@ test('every step of the first hand is a legal move, and the hand ends as the coa
   assert.equal(end.play.turn, null, 'all 5 tricks are played');
   assert.equal(end.play.trump, 'H');
   assert.equal(end.play.contract.maker, 0);
-  assert.deepEqual(end.play.tricks.map((t) => t.winner), [1, 0, 0, 3, 0]);
-  assert.equal(makerTricks(end.play), 3);
-  assert.deepEqual(scoreHand(end.play.contract, 3), { outcome: 'made', team: 0, points: 1 });
+  assert.deepEqual(end.play.tricks.map((t) => t.winner), [1, 0, 2, 2, 0]);
+  assert.equal(makerTricks(end.play), 4);
+  assert.deepEqual(scoreHand(end.play.contract, 4), { outcome: 'made', team: 0, points: 1 });
 });
 
 test('you are asked to act exactly when it is your turn', () => {

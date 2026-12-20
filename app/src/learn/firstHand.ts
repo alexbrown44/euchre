@@ -16,8 +16,8 @@ export const FIRST_DEAL: Deal = {
   dealer: 3,
   hands: [
     cards('JD AH 9H AS 10C'), // You
-    cards('BENNY QH 9S JC 9C'), // West
-    cards('JH QS KC 9D AD'), // Partner
+    cards('BENNY QS 9S JC 9C'), // West
+    cards('JH QH KC 9D AD'), // Partner
     cards('10H KS 10S AC KD'), // East
   ],
   kitty: cards('10D JS KH QD QC'),
@@ -78,16 +78,16 @@ export const LESSONS: Lesson[] = [
     show: 'scoring',
   },
   {
-    say: 'The player on the dealer\'s left leads the first trick: you. Leading a trump makes the others play their trumps too. Lead your J♦, the Left Bower; remember, it counts as a heart now.',
-    you: { card: 'JD', wrong: 'That\'s allowed, but for this hand, lead the J♦.' },
+    say: 'The player on the dealer\'s left leads the first trick: you. As the makers, lead trumps: everyone who has a trump must play one, so you pull the opponents\' trumps out early. Lead your highest, the J♦, the Left Bower; remember, it counts as a heart now. It might not win this trick, because the Benny and the Right Bower are still out. That\'s fine: if an opponent has to spend one of them now, it can\'t beat your cards later. Some players would do it differently. You could go fishing: lead your low 9♥, hoping an opponent spends the Benny or the Right Bower on a cheap card, which keeps your J♦ and A♥ for later. Or you could cash your A♠ first, before an opponent runs out of spades and can trump it. In our simulations of this exact hand, leading the J♦ scored best on average: fishing was only a little behind, but cashing the A♠ early got you euchred more often.',
+    you: { card: 'JD', wrong: 'That\'s allowed, but as the makers, lead your highest trump: the J♦.' },
   },
   {
-    before: [play(1, 'BENNY'), play(2, 'JH'), play(3, '10H')],
+    before: [play(1, 'BENNY'), play(2, 'QH'), play(3, '10H')],
     review: true,
-    say: 'A heart was led, so everyone had to play a heart if they had one. West played the Benny, the highest card in the game, and wins the trick. Your partner had to play their J♥, the Right Bower: when you can follow suit, you must.',
+    say: 'A heart was led, so everyone had to play a heart if they had one. West played the Benny, the highest card in the game, and wins the trick. But look what your lead did: the Benny is gone, and East had to give up their trump too. You lost the trick, but the opponents\' trumps are spent.',
   },
   {
-    before: [play(1, '9S'), play(2, 'QS'), play(3, 'KS')],
+    before: [play(1, '9S'), play(2, '9D'), play(3, 'KS')],
     say: 'The winner of a trick leads the next one, so West led the 9♠. You must follow suit, and your only spade is the A♠. You play last, so you can see it wins.',
     you: { card: 'AS', wrong: 'That\'s allowed, but play the A♠ here.' },
   },
@@ -96,35 +96,36 @@ export const LESSONS: Lesson[] = [
     say: 'Your A♠ wins. Tricks: you 1, them 1. You won, so you lead next.',
   },
   {
-    say: 'The Benny and both Bowers have been played, so your A♥ is now the highest trump left. Lead it, and the opponents must play their trumps.',
-    you: { card: 'AH', wrong: 'That\'s allowed, but your A♥ is the best card in your hand right now. Lead it.' },
+    say: 'Keep drawing. Only the J♥, the Right Bower, can beat your A♥ now. Lead the A♥, and anyone with a trump must play it.',
+    you: { card: 'AH', wrong: 'That\'s allowed, but keep drawing trumps: lead the A♥.' },
   },
   {
-    before: [play(1, 'QH'), play(2, '9D'), play(3, '10S')],
+    before: [play(1, 'QS'), play(2, 'JH'), play(3, '10S')],
     review: true,
-    say: 'West had to play a heart. Your partner and East had none, so they could play any card, and threw away cards they didn\'t need. You win: 2 tricks to 1.',
+    say: 'Your partner held the Right Bower, and had to play it: when you can follow suit, you must. It wins the trick for your team. West and East had no trumps left, thanks to your first lead. 2 tricks to 1, and your partner leads next.',
   },
   {
-    say: 'One more trick wins the hand. Keep your last trump, the 9♥, for later, and lead the 10♣.',
-    you: { card: '10C', wrong: 'That\'s allowed, but if you keep the 9♥, you can use it to win a trick later. Lead the 10♣.' },
+    before: [play(2, 'AD'), play(3, 'KD')],
+    say: 'Your partner leads the A♦. You have no diamonds, so you may play any card. Your partner\'s Ace is winning, so throw away the card you need least, the 10♣, and keep your trump.',
+    you: { card: '10C', wrong: 'That\'s allowed, but your partner\'s A♦ is already winning. Keep your 9♥ and throw the 10♣.' },
   },
   {
-    before: [play(1, 'JC'), play(2, 'KC'), play(3, 'AC')],
+    before: [play(1, '9C')],
     review: true,
-    say: 'East wins with the A♣. Notice the J♣ was just an ordinary Jack: with hearts as trumps, only the red Jacks are Bowers.',
+    say: 'Your partner\'s A♦ wins: 3 tricks to 1. That\'s enough to score, and your team leads again.',
   },
   {
-    before: [play(3, 'KD')],
-    say: 'East leads the K♦. You have no diamonds, so you may play any card, including a trump. A trump beats every card of the other suits: trump in with your 9♥.',
+    before: [play(2, 'KC'), play(3, 'AC')],
+    say: 'Your partner leads the K♣, and East beats it with the A♣. You have no clubs, so you may play a trump. A trump beats every card of the other suits: trump in with your 9♥.',
     you: { card: '9H', wrong: 'Play your 9♥.' },
   },
   {
-    before: [play(1, '9C'), play(2, 'AD')],
+    before: [play(1, 'JC')],
     review: true,
-    say: 'Your little 9♥ beats even the A♦, because it\'s a trump. That\'s your third trick.',
+    say: 'Your little 9♥ beats even the A♣, because it\'s a trump, and nobody can over-trump you: the opponents\' trumps went on the first trick. Notice the J♣ was just an ordinary Jack: with hearts as trumps, only the red Jacks are Bowers.',
   },
   {
-    say: 'Your team made 3 tricks, so you score 1 point. Taking all 5 (a "march") would have scored 2. If the makers take fewer than 3, they\'re "euchred" and the other team scores 2. Players can also go alone, playing without their partner for a bigger prize; you\'ll meet that on the Going alone page. The first team to the agreed total, often 10, wins the game.',
+    say: 'Your team made 4 tricks, so you score 1 point. Taking all 5 (a "march") would have scored 2. If the makers take fewer than 3, they\'re "euchred" and the other team scores 2. Players can also go alone, playing without their partner for a bigger prize; you\'ll meet that on the Going alone page. The first team to the agreed total, often 10, wins the game.',
   },
 ];
 
