@@ -46,7 +46,7 @@ const play = (seat: Seat, card: string): Move => ({ seat, card });
 
 export const LESSONS: Lesson[] = [
   {
-    say: 'Welcome to your first hand. You\'ll play one real deal, and I\'ll explain each step as it happens. Euchre uses 25 cards: the 9, 10, Jack, Queen, King and Ace of each suit, plus one Joker, which we call the Benny.',
+    say: 'Welcome to your first hand. You\'ll play one real deal, and I\'ll explain each step as it happens. This hand keeps things simple: everyone plays with their partner, and our house specials, like going alone and Up and Down, come later. Euchre uses 25 cards: the 9, 10, Jack, Queen, King and Ace of each suit, plus one Joker, which we call the Benny.',
     show: 'pack',
   },
   {
