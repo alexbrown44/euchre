@@ -413,32 +413,36 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (20 Dec 2026)
+## Where we are now (21 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, Going alone, Your first hand, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
-- The strategy guide with 22 findings, as a document and a PDF.
+- The strategy guide with 22 findings, as a document and a PDF. The newest, Finding 22, came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
+
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.
 - Visitor counts with GoatCounter (no cookies), and the site verified and indexed in Google Search Console.
 - Pages of their own for search: the strategy guide (/guide/), the rules (/rules/), a beginner's walkthrough (/learn/) and going alone (/going-alone/), made from the same text as the app on every build, each with its own search title and description, linked from the front page's footer, and all in the sitemap.
 - First results from Search Console: all pages indexed with their own titles and the logo; the guide gets the most impressions. Searches so far are mostly about going alone, the Benny, scoring and "go under". "Go under" is now answered on /rules/ in a new last section, "Played differently elsewhere".
 - Your first hand re-dealt so its opening trump lead shows why drawing works, with the coach naming the other leads (fishing, cashing the side Ace), tested on that exact hand; the coach now also explains what ordering up gives the dealer and why next is a good call, says only what the cards have shown (and how you know, as when the partner's Ace is safe), says up front that the hand keeps things simple, and that East deals only this hand.
+- Checked at Alex's request: the deals are fair (2.4 million hands, every seat gets equally good cards). Where the bots and the guide disagree as dealer, the bots lose points, mostly by picking up with the Benny and one other trump.
+- Your last card plays itself on the fifth trick.
 
 **Waiting on Alex**
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
 
 ## Next steps
 
-1. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-2. **Search:** (all 5 pages indexed with titles and logo) check the Queries list every couple of weeks and strengthen what people search for (going alone leads so far); import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
-3. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
-4. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
-5. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
-6. **A second example hand (an idea, not started):** one that shows a loner, or Up and Down, after Your first hand.
-7. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
-8. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
+1. **The bots as dealer (from step 147, left for now):** stop them picking up with the Benny and one other trump, tested over whole games first; and test the Right Bower + 1 with three outside suits properly before changing the guide's "pass".
+2. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
+3. **Search:** (all 5 pages indexed with titles and logo) check the Queries list every couple of weeks and strengthen what people search for (going alone leads so far); import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
+4. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
+5. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
+6. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
+7. **A second example hand (an idea, not started):** one that shows a loner, or Up and Down, after Your first hand.
+8. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
+9. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
 
 ---
 
