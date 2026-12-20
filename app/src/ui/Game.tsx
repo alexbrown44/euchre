@@ -351,6 +351,16 @@ export function Game({ initial, settings, onSave, onHome, onSettings, onNewGame,
     }
   }, [s, bots, pace, dealing]);
 
+  // Your last card plays itself on the fifth trick: there's no choice to make (Alex, 21 Dec 2026).
+  // It isn't counted as a decision for the coach's tally.
+  const lastCard = s.stage === 'playing' && turnOf(s) === ME && !dealing && v.hand.length === 1 ? v.hand[0]! : null;
+  useEffect(() => {
+    if (!lastCard) return;
+    const t = setTimeout(() => setS(applyCard(s, lastCard)), pace.bot);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastCard && cardId(lastCard), s, pace]);
+
   const bid = (a: BidAction) => {
     if (recording) noteDecision(initial.seed, s, a);
     compare(actionKey(a), a.type === 'discard' ? `discarded the ${cardLabel(a.card)}` : `said “${sayBid(s.bidding, ME, a)}”`);
