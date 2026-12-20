@@ -60,7 +60,7 @@ export const LESSONS: Lesson[] = [
     show: 'ladder-diamonds',
   },
   {
-    say: 'Now the calling. Starting on the dealer\'s left (that\'s you), each player either orders up the 10♦, making diamonds trumps, or passes. Your J♦ would be the Right Bower, but it would be your only trump. That\'s not enough: pass.',
+    say: 'Now the calling. Starting on the dealer\'s left (that\'s you), each player either orders up the 10♦, making diamonds trumps, or passes. Ordering up gives the card to the dealer: they add the 10♦ to their hand and throw away the card they want least. So the dealer gains a trump and gets to shape their hand, perhaps dropping their only card in a suit so they can trump it later. Here the dealer is East, an opponent, so ordering up would hand them that help. Your J♦ would be the Right Bower, but it would be your only trump. That\'s not enough: pass.',
     you: { bid: { type: 'pass' }, label: 'Pass', wrong: 'With just one diamond, you\'d be relying on the others for most of the tricks. Pass this time.' },
   },
   {
