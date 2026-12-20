@@ -106,7 +106,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     before: [play(2, 'AD'), play(3, 'KD')],
-    say: 'Your partner leads the A♦. You have no diamonds, so you may play any card. Your partner\'s Ace is winning, so throw away the card you need least, the 10♣, and keep your trump.',
+    say: 'Your partner leads the A♦. You have no diamonds, so you may play any card. Only West plays after you, and you know West has no trumps left: they couldn\'t follow suit when you led the A♥. So your partner\'s Ace will win the trick. Throw away the card you need least, the 10♣, and keep your trump.',
     you: { card: '10C', wrong: 'That\'s allowed, but your partner\'s A♦ is already winning. Keep your 9♥ and throw the 10♣.' },
   },
   {
