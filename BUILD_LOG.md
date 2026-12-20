@@ -417,7 +417,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Visitor counts with GoatCounter (no cookies), and the site verified and indexed in Google Search Console.
 - Pages of their own for search: the strategy guide (/guide/), the rules (/rules/), a beginner's walkthrough (/learn/) and going alone (/going-alone/), made from the same text as the app on every build, each with its own search title and description, linked from the front page's footer, and all in the sitemap.
 - First results from Search Console: all three pages indexed with their own titles and the logo; the guide gets the most impressions. Searches so far are mostly about going alone, the Benny, scoring and "go under". "Go under" is now answered on /rules/ in a new last section, "Played differently elsewhere".
-- Your first hand re-dealt so its opening trump lead shows why drawing works, with the coach naming the other leads (fishing, cashing the side Ace), tested on that exact hand.
+- Your first hand re-dealt so its opening trump lead shows why drawing works, with the coach naming the other leads (fishing, cashing the side Ace), tested on that exact hand; the coach now also explains what ordering up gives the dealer and why next is a good call, says only what the cards have shown, and says up front that the hand keeps things simple.
 
 **Waiting on Alex**
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
@@ -429,8 +429,9 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 3. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
 4. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
 5. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
-6. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
-7. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
+6. **A second example hand (an idea, not started):** one that shows a loner, or Up and Down, after Your first hand.
+7. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
+8. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
 
 ---
 
