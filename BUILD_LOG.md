@@ -420,7 +420,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 ## Next steps
 
 1. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-2. **Search:** check Search Console's Queries list every couple of weeks and strengthen what people search for (going alone leads so far); import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
+2. **Search:** request indexing for /learn/ and /going-alone/ in Search Console and resubmit the sitemap; check the Queries list every couple of weeks and strengthen what people search for (going alone leads so far); import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
 3. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
 4. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
 5. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
