@@ -56,7 +56,7 @@ export const LESSONS: Lesson[] = [
     say: 'East is the dealer. Everyone gets 5 cards, and the 5 left over make the kitty. The top card of the kitty is turned face up: the 10♦. It\'s offered as the trump suit.',
   },
   {
-    say: 'Trumps beat every other suit. The Benny is always the highest card. Next come two Jacks: the Jack of trumps (the Right Bower), then the other Jack of the same colour (the Left Bower), which counts as a trump. Then the Ace, King, Queen, 10 and 9. If diamonds were trumps, it would go like this:',
+    say: 'Trumps beat every other suit. The Benny (the Joker) is always the highest card. Next come two Jacks: the Jack of trumps (the Right Bower), then the other Jack of the same colour (the Left Bower), which counts as a trump. Then the Ace, King, Queen, 10 and 9. If diamonds were trumps, it would go like this:',
     show: 'ladder-diamonds',
   },
   {

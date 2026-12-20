@@ -383,6 +383,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 140. **Two paragraphs for the opening lead** (20 Dec). The coach's opening-lead advice had grown long, so at Alex's request the alternatives (fishing, cashing the A♠, and how they did in the simulations) now start a second paragraph, "Some players would do it differently…". The coach's words can now hold paragraphs wherever a blank line is written, in the app and on /learn/.
 141. **Saying only what you can know** (20 Dec). After trick 1, the coach said East "had to give up their trump", which implies you know East held only one. Alex asked for "a trump"; for the same reason, "the opponents' trumps are spent" became "two of the opponents' trumps are spent".
 142. **Saying up front what the first hand leaves out** (20 Dec). Alex noted that "Your first hand" keeps things simple and never shows a loner. The welcome step now says so: "This hand keeps things simple: everyone plays with their partner, and our house specials, like going alone and Up and Down, come later." The last step already points to the Going alone page. A second example hand showing a loner was suggested as a later option, not built.
+143. **"The Benny (the Joker)"** (20 Dec). In the step that explains the trump order, the coach now says "The Benny (the Joker) is always the highest card", so newcomers who skipped the welcome step still know which card it is.
 
 ---
 
