@@ -49,21 +49,32 @@ export function Rules({ section, onBack, backLabel = 'Back', page = false }: { s
             ←
           </button>
         )}
-        <h1>{page ? 'How to play Euchre: our rules' : 'How to play: our rules'}</h1>
+        <h1>{page ? 'How to play Cornish Euchre' : 'How to play: our rules'}</h1>
       </header>
 
       <section className="learn-hero">
         <div>
           <h2>Euchre, the way we play it</h2>
-          <p>The Cornish pub-league rules, in plain language.</p>
+          <p>
+            {page
+              ? "Euchre as it's played in Cornwall's pubs: 25 cards, with the Joker, called the Benny, as the top trump."
+              : 'The Cornish pub-league rules, in plain language.'}
+          </p>
         </div>
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
       </section>
 
       <p className="rules-lead">
-        Euchre is a trick-taking game for <strong>4 players in 2 partnerships</strong>, with partners sitting opposite. This
-        app plays the pub-league version from Cornwall, with the Joker (the <strong>Benny</strong>) as the top trump. If
-        you know Euchre from elsewhere, start with what's different.
+        Euchre is a trick-taking game for <strong>4 players in 2 partnerships</strong>, with partners sitting opposite.{' '}
+        {page ? (
+          'These are the pub-league rules, in plain language.'
+        ) : (
+          <>
+            This app plays the pub-league version from Cornwall, with the Joker (the <strong>Benny</strong>) as the top
+            trump.
+          </>
+        )}{' '}
+        If you know Euchre from elsewhere, start with what's different.
       </p>
 
       <aside className="rules-key">
