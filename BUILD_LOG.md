@@ -391,6 +391,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 148. **Your last card plays itself** (21 Dec). On the fifth trick there's no choice to make, so, at Alex's request, your last card now plays itself after the usual short pause instead of waiting for a tap. It isn't counted as a decision in the practice game's coach tally. This applies to every game against the bots (including the guided practice game and "Play and review"); "Your first hand" is unchanged, because its last trick is the lesson on trumping in.
 149. **Finding 22: don't be afraid of being euchred** (21 Dec). Alex's observation from the table: new players call cautiously for fear of being euchred (Alex did too), which lets the other side call more. A new experiment (`engine/experiments/cautious-calling.ts`) set a cautious team of bots, needing about a trump's worth more strength before calling, against the normal bots over 20,000 games. The cautious team was euchred less when it called (14% of calls against 21%), but the other side made trump in 64% of hands to its 35%, and it won only 46% of games (44% if more cautious still). The strategy guide gained a section before round one, "Don't be afraid of being euchred", and a line in its Surprises; it appears in the app's guide and on propereuchre.com/guide/, which are built from the same text.
 150. **The rules page says "Cornish Euchre" first** (22 Dec). Search Console's positions showed most searches finding the site on Google's page 5 or lower, but "cornish card game" at 9 and "benny euchre" at 31, where fewer sites compete (very few searches so far, so only a hint). The page at /rules/ is now headed "How to play Cornish Euchre" and opens "Euchre as it's played in Cornwall's pubs: 25 cards, with the Joker, called the Benny, as the top trump." The rules inside the app keep their own heading.
+151. **Could it go in Apple's App Store?** (24 Dec, looked into; nothing built or decided). The view: good enough, but not yet. For it: the Cornish rules, tested strategy and the teaching. Against: many Euchre apps already there (at least one lists the Benny), and too few outside players have tried this one. Apple wants more than a repackaged website, so approval isn't certain. The route would be: league players test it from an iPhone's Home Screen, then the Apple Developer Program ($99 a year), a Capacitor wrapper working offline, a cloud Mac build, the store listing and privacy answers, a TestFlight beta, and review. Suggested first step: 5 to 10 league players for a few weeks.
 
 ---
 
@@ -414,7 +415,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (21 Dec 2026)
+## Where we are now (24 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
@@ -429,6 +430,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Your first hand re-dealt so its opening trump lead shows why drawing works, with the coach naming the other leads (fishing, cashing the side Ace), tested on that exact hand; the coach now also explains what ordering up gives the dealer and why next is a good call, says only what the cards have shown (and how you know, as when the partner's Ace is safe), says up front that the hand keeps things simple, and that East deals only this hand.
 - Checked at Alex's request: the deals are fair (2.4 million hands, every seat gets equally good cards). Where the bots and the guide disagree as dealer, the bots lose points, mostly by picking up with the Benny and one other trump.
 - Your last card plays itself on the fifth trick.
+- Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
 **Waiting on Alex**
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
@@ -437,13 +439,14 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 1. **The bots as dealer (from step 147, left for now):** stop them picking up with the Benny and one other trump, tested over whole games first; and test the Right Bower + 1 with three outside suits properly before changing the guide's "pass".
 2. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-3. **Search:** (all 5 pages indexed with titles and logo) check the Queries list every couple of weeks and strengthen what people search for (going alone leads so far); import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
+3. **Search:** (all 5 pages indexed with titles and logo) check the Queries list with positions in early to mid January, watching the Cornish and Benny searches; ask Cornish sites (the league, pubs) for links; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
 4. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
 5. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
 6. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
 7. **A second example hand (an idea, not started):** one that shows a loner, or Up and Down, after Your first hand.
 8. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
 9. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
+10. **Apple's App Store (an idea, not decided):** first, 5 to 10 league players try it for a few weeks; go further only if they keep playing or ask for an app (step 151).
 
 ---
 
