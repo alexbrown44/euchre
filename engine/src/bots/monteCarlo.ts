@@ -9,14 +9,14 @@
 // Bidding is delegated to the rule bot (with whatever settings are given); this bot improves
 // card play, which is where the rule bots are weakest.
 
-import { cardId, effectiveSuit, isTrump, sameCard, trumpRank, type Card, type Suit } from '../cards.ts';
+import { cardId, effectiveSuit, isTrump, plainRank, sameCard, trumpRank, type Card, type Suit, type SuitedCard } from '../cards.ts';
 import { teamOf, type Seat } from '../deal.ts';
 import type { Contract } from '../bidding.ts';
 import { playView, type Agent, type PlayView } from '../game.ts';
 import { applyPlay, makerTricks, type PlayState } from '../play.ts';
 import { scoreHand } from '../scoring.ts';
 import { createRng, shuffle, type Rng } from '../rng.ts';
-import { highestUnseenTrump, knowledgeOf, unseenTrumpCount } from './knowledge.ts';
+import { highestUnseenTrump, isBoss, knowledgeOf, unseenTrumpCount } from './knowledge.ts';
 import { DEFAULT_PARAMS, ruleBot, type RuleBotParams } from './ruleBot.ts';
 import { callsFitter } from './callFit.ts';
 
@@ -46,6 +46,13 @@ export interface MonteCarloOptions {
    * other cards. Not in loner hands, which have their own leads (Finding 13). Off by default.
    */
   defenderNoTrumpLead?: boolean;
+  /**
+   * A fixed rule (Alex's question, 26 Dec 2026): when the makers' side leads an outside card after
+   * the first trick, it's an Ace if they hold one (both makers playing, no lone defender); a loner
+   * leads a card that's sure to be the highest left in its suit, else their best. The imagined
+   * deals still decide between leading trump and going outside. Off by default.
+   */
+  bestOutsideLead?: boolean;
 }
 
 const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1, fitCalls: false, fitTries: 30 };
@@ -228,6 +235,23 @@ export function defenderLeadChoices(v: PlayView): Card[] {
   return other.length > 0 ? other : [...v.legal];
 }
 
+/** The outside cards the makers may lead under bestOutsideLead, or null if the rule doesn't apply. */
+export function outsideLeadChoices(v: PlayView): Card[] | null {
+  if (v.current.plays.length > 0 || v.tricks.length === 0 || teamOf(v.seat) !== v.makerTeam) return null;
+  const outside = v.legal.filter((c): c is SuitedCard => c.kind === 'suited' && !isTrump(c, v.trump));
+  if (outside.length === 0) return null;
+  if (v.makerLoner === v.seat) {
+    const k = knowledgeOf(v);
+    const sure = outside.filter((c) => isBoss(c, k, v.trump));
+    const from = sure.length > 0 ? sure : outside;
+    const top = Math.max(...from.map(plainRank));
+    return from.filter((c) => plainRank(c) === top);
+  }
+  if (v.makerLoner !== null || v.loneDefender !== null) return null;
+  const aces = outside.filter((c) => c.rank === 'A');
+  return aces.length > 0 ? aces : null;
+}
+
 function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent): Card {
   if (v.legal.length === 1) return v.legal[0]!;
   if (o.bossTrumpLead) {
@@ -251,5 +275,11 @@ function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent):
   let best = candidates.some((c) => sameCard(c, own)) ? own : candidates[0]!;
   if (worlds === 0) return best;
   for (const c of candidates) if (totals.get(cardId(c))! > totals.get(cardId(best))!) best = c;
+  if (o.bestOutsideLead && !isTrump(best, v.trump)) {
+    const outside = outsideLeadChoices(v);
+    if (outside && !outside.some((c) => sameCard(c, best))) {
+      best = outside.reduce((a, c) => (totals.get(cardId(c))! > totals.get(cardId(a))! ? c : a));
+    }
+  }
   return best;
 }

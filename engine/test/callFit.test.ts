@@ -7,7 +7,7 @@ import { applyBidAction, contractOf, startBidding } from '../src/bidding.ts';
 import { applyPlay, startPlay } from '../src/play.ts';
 import { DEFAULT_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
 import { callsFitter } from '../src/bots/callFit.ts';
-import { bossTrumpToLead, defenderLeadChoices, fitStats, monteCarloBot } from '../src/bots/monteCarlo.ts';
+import { bossTrumpToLead, defenderLeadChoices, fitStats, monteCarloBot, outsideLeadChoices } from '../src/bots/monteCarlo.ts';
 import { cardId, isTrump } from '../src/cards.ts';
 import { playGame } from '../src/game.ts';
 
@@ -101,4 +101,32 @@ test('with defenderNoTrumpLead, a defender never opens with a trump while holdin
     }
   }
   assert.ok(applied > 50, `only ${applied} defenders' opening leads`);
+});
+
+test('with bestOutsideLead, makers going outside lead an Ace they hold, and a loner leads their best', () => {
+  const params = { ...DEFAULT_PARAMS, lonerBestOutside: true };
+  const league = monteCarloBot({ worlds: 4, params, seed: 5, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true, bestOutsideLead: true });
+  for (const [bot, hands] of [[league, 500], [ruleBot(params), 5000]] as const) {
+    const rng = createRng(31);
+    let aces = 0, loners = 0;
+    for (let h = 0; h < hands; h++) {
+      const deal = dealHand((h % 4) as Seat, rng);
+      let b = startBidding(deal);
+      while (b.turn !== null) b = applyBidAction(b, bot.bid(bidView(b, b.turn, [0, 0], 10)));
+      if (b.phase !== 'done') continue;
+      let p = startPlay(contractOf(b), deal.dealer);
+      while (p.turn !== null) {
+        const v = playView(p, p.turn, [0, 0], 10, deal.upcard, b.history);
+        const card = bot.play(v);
+        const choices = outsideLeadChoices(v);
+        if (choices && !isTrump(card, v.trump)) {
+          if (v.makerLoner === v.seat) loners++;
+          else aces++;
+          assert.ok(choices.some((c) => cardId(c) === cardId(card)), `${bot.name} led ${cardId(card)}`);
+        }
+        p = applyPlay(p, card);
+      }
+    }
+    assert.ok(aces > 50 && loners > 10, `${aces} Aces, ${loners} loners`);
+  }
 });

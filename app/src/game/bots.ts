@@ -46,6 +46,10 @@ export function makeBot(level: Difficulty, seed: number): Agent {
       // trump still out (3 Dec 2026, Alex's rule: 50.2% ±0.7 of 20,400 games, so no cost, and predictable).
       // A defender on the opening lead doesn't lead trump while holding another suit (9 Dec 2026,
       // Finding 21: its trump leads cost 0.07 a hand, 0.15 with the Benny or the Right Bower).
-      return monteCarloBot({ worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true }, 'League');
+      // The makers going outside with an Ace lead it, and a loner leads their best outside card
+      // (26 Dec 2026, Alex's question: 49.9% ±0.7 of 20,000 games, so no cost; the Ace is +0.07 a time).
+      return monteCarloBot({
+        worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true, bestOutsideLead: true,
+      }, 'League');
   }
 }

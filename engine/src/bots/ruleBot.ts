@@ -112,6 +112,12 @@ export interface RuleBotParams {
    * rather than by strength score.
    */
   finding20?: boolean;
+  /**
+   * A loner leading an outside card after the first trick, with none that's sure to be the highest
+   * left in its suit, leads their best rather than their lowest (Alex's question, 26 Dec 2026).
+   * Defaults to false.
+   */
+  lonerBestOutside?: boolean;
 }
 
 export type SeatRole = 'left' | 'dealersPartner' | 'right' | 'dealer';
@@ -270,6 +276,9 @@ export const DEFAULT_PARAMS: RuleBotParams = {
   // Finding 20 (Alex's quiz review, 2 Dec 2026): Up and Down with 4+ trumps or 3 and an off-suit Ace;
   // round-two loners by hand shape (50.4% ±0.2 over 200,000 games).
   finding20: true,
+  // Outside leads (26 Dec 2026): a loner without a sure outside card leads their best, not their
+  // lowest: +0.30 a time, too rare to show over whole games (49.98% ±0.13 of 600,000).
+  lonerBestOutside: true,
 };
 
 /**
@@ -312,6 +321,7 @@ export const PARAM_SETS: Record<string, RuleBotParams> = {
   'best-lead-draw': { ...DEFAULT_PARAMS, finding8Rules: { lead: 'draw', takeIt: true, weakLow: false } },
   'best-without-guide-leads': { ...DEFAULT_PARAMS, guideLeads: false },
   coach: COACH_PARAMS,
+  'best-loner-outside-off': { ...DEFAULT_PARAMS, lonerBestOutside: false },
   /** For testing the colour rule on its own: round-two tuned, but ignoring colour. */
   'round2-no-colour': { ...ROUND2_TUNED_PARAMS, colourBonus: 0 },
 };
@@ -569,6 +579,7 @@ function play(v: PlayView, p: RuleBotParams): Card {
     }
     const bossOff = nonTrumps.filter((c) => isBoss(c, k, trump));
     if (bossOff.length > 0) return highest(bossOff, trump);
+    if (p.lonerBestOutside && v.makerLoner === v.seat && v.tricks.length > 0 && nonTrumps.length > 0) return highest(nonTrumps, trump);
     if (nonTrumps.length > 0) return lowest(nonTrumps, trump);
     return onMakers ? highest(trumps, trump) : lowest(trumps, trump);
   }
