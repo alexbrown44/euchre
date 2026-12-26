@@ -417,7 +417,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (24 Dec 2026)
+## Where we are now (26 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
@@ -432,6 +432,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Your first hand re-dealt so its opening trump lead shows why drawing works, with the coach naming the other leads (fishing, cashing the side Ace), tested on that exact hand; the coach now also explains what ordering up gives the dealer and why next is a good call, says only what the cards have shown (and how you know, as when the partner's Ace is safe), says up front that the hand keeps things simple, and that East deals only this hand.
 - Checked at Alex's request: the deals are fair (2.4 million hands, every seat gets equally good cards). Where the bots and the guide disagree as dealer, the bots lose points, mostly by picking up with the Benny and one other trump.
 - Your last card plays itself on the fifth trick.
+- The bots' outside leads, from Alex's question: League bots lead an Ace when the makers go outside holding one, and a loner (Regular and League) leads their best outside card. Each lead scores slightly better; whole games are unchanged.
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
 **Waiting on Alex**
@@ -439,13 +440,13 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ## Next steps
 
-1. **The bots as dealer (from step 147, left for now):** stop them picking up with the Benny and one other trump, tested over whole games first; and test the Right Bower + 1 with three outside suits properly before changing the guide's "pass".
-2. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-3. **Search:** (all 5 pages indexed with titles and logo) check the Queries list with positions in early to mid January, watching the Cornish and Benny searches; ask Cornish sites (the league, pubs) for links; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
-4. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
-5. **Play with friends (on hold):** online games with a room code (a small server on Render holding each game; each player sees only their own cards).
-6. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
-7. **A second example hand (an idea, not started):** one that shows a loner, or Up and Down, after Your first hand.
+1. **More coached hands in Learn (agreed 24 Dec, next up):** short walkthroughs like Your first hand, starting with a loner and a defending hand, then perhaps the Benny turned up and Up and Down. Each hand is found and tested first, and Alex sees the coach's wording before it's built. Other ideas for later: practise your own mistakes, and a hand of the day.
+2. **Play with others online (after that):** private rooms with a code or link, nicknames, no accounts, and bots in empty seats; then covering for players who drop out; then extras such as rematches and league nights. Needs a small server that shows each player only their own cards; hosting prices to check first.
+3. **The bots as dealer (from step 147, left for now):** stop them picking up with the Benny and one other trump, tested over whole games first; and test the Right Bower + 1 with three outside suits properly before changing the guide's "pass".
+4. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
+5. **Search:** (all 5 pages indexed with titles and logo) check the Queries list with positions in early to mid January, watching the Cornish and Benny searches; ask Cornish sites (the league, pubs) for links; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
+6. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
+7. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
 8. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
 9. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
 10. **Apple's App Store (an idea, not decided):** first, 5 to 10 league players try it for a few weeks; go further only if they keep playing or ask for an app (step 151).
