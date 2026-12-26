@@ -10,13 +10,13 @@
 // card play, which is where the rule bots are weakest.
 
 import { cardId, effectiveSuit, isTrump, plainRank, sameCard, trumpRank, type Card, type Suit, type SuitedCard } from '../cards.ts';
-import { teamOf, type Seat } from '../deal.ts';
+import { partnerOf, teamOf, type Seat } from '../deal.ts';
 import type { Contract } from '../bidding.ts';
 import { playView, type Agent, type PlayView } from '../game.ts';
 import { applyPlay, makerTricks, type PlayState } from '../play.ts';
 import { scoreHand } from '../scoring.ts';
 import { createRng, shuffle, type Rng } from '../rng.ts';
-import { highestUnseenTrump, isBoss, knowledgeOf, unseenTrumpCount } from './knowledge.ts';
+import { highestUnseenTrump, isBoss, knowledgeOf, partnerIsWinning, unseenTrumpCount } from './knowledge.ts';
 import { DEFAULT_PARAMS, ruleBot, type RuleBotParams } from './ruleBot.ts';
 import { callsFitter } from './callFit.ts';
 
@@ -53,6 +53,12 @@ export interface MonteCarloOptions {
    * deals still decide between leading trump and going outside. Off by default.
    */
   bestOutsideLead?: boolean;
+  /**
+   * A fixed rule (Alex's, 26 Dec 2026): never trump your partner's outside Ace while it's winning,
+   * unless you hold only trumps. When an opponent still to play is known to be out of the suit, the
+   * imagined deals decide. Off by default.
+   */
+  leavePartnersAce?: boolean;
 }
 
 const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1, fitCalls: false, fitTries: 30 };
@@ -252,13 +258,25 @@ export function outsideLeadChoices(v: PlayView): Card[] | null {
   return aces.length > 0 ? aces : null;
 }
 
+/** The cards that leave partner's winning outside Ace alone, or null if leavePartnersAce doesn't apply. */
+export function leaveAceChoices(v: PlayView): Card[] | null {
+  const partner = v.current.plays.find((p) => p.seat === partnerOf(v.seat))?.card;
+  if (partner?.kind !== 'suited' || partner.rank !== 'A' || isTrump(partner, v.trump) || !partnerIsWinning(v)) return null;
+  const others = v.legal.filter((c) => !isTrump(c, v.trump));
+  if (others.length === 0 || others.length === v.legal.length) return null;
+  const led = effectiveSuit(v.current.plays[0]!.card, v.trump)!;
+  const voids = knownVoids(v);
+  const toPlay = ([0, 1, 2, 3] as Seat[]).filter((s) => s !== v.seat && !v.sittingOut.includes(s) && !v.current.plays.some((p) => p.seat === s));
+  return toPlay.some((s) => voids.get(s)?.has(led)) ? null : others;
+}
+
 function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent): Card {
   if (v.legal.length === 1) return v.legal[0]!;
   if (o.bossTrumpLead) {
     const boss = bossTrumpToLead(v);
     if (boss) return boss;
   }
-  const candidates = o.defenderNoTrumpLead ? defenderLeadChoices(v) : v.legal;
+  const candidates = (o.leavePartnersAce ? leaveAceChoices(v) : null) ?? (o.defenderNoTrumpLead ? defenderLeadChoices(v) : v.legal);
   if (candidates.length === 1) return candidates[0]!;
   const totals = new Map<string, number>(candidates.map((c) => [cardId(c), 0]));
   let worlds = 0;

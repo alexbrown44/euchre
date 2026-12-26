@@ -48,8 +48,12 @@ export function makeBot(level: Difficulty, seed: number): Agent {
       // Finding 21: its trump leads cost 0.07 a hand, 0.15 with the Benny or the Right Bower).
       // The makers going outside with an Ace lead it, and a loner leads their best outside card
       // (26 Dec 2026, Alex's question: 49.9% ±0.7 of 20,000 games, so no cost; the Ace is +0.07 a time).
+      // It never trumps its partner's winning outside Ace, unless it holds only trumps or an opponent
+      // still to play is known to be out of the suit (26 Dec 2026, Alex's rule: 50.2% ±0.7 of 20,000
+      // games; trumping it cost 0.12 a time).
       return monteCarloBot({
         worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true, bestOutsideLead: true,
+        leavePartnersAce: true,
       }, 'League');
   }
 }
