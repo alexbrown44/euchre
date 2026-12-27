@@ -247,6 +247,16 @@ export function CoachedHand({ hand: script, onBack, onGo }: { hand: Hand; onBack
             )}
           </>
         )}
+        {wantBid && t.bidding.phase === 'afterCall' && (
+          <>
+            <button type="button" className="btn btn-alone tut-suggest-btn" onClick={() => onBid({ type: 'goAlone' })}>
+              Defend alone
+            </button>
+            <button type="button" className="btn" onClick={() => onBid({ type: 'pass' })}>
+              Pass
+            </button>
+          </>
+        )}
         {wantBid && t.bidding.phase === 'round2' && (
           <div className="suit-buttons">
             {SUITS.filter((s) => s !== turnedDownSuit(t.bidding)).map((suit) => (

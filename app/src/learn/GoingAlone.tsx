@@ -34,8 +34,8 @@ function TableDiagram({ alone, out, dealer, caller, caption }: { alone: Seat[]; 
 
 /**
  * `page`: rendered as propereuchre.com/going-alone/, a page of its own for search engines
- * (scripts/going-alone-page.tsx), with links in place of the app's buttons and the two
- * coached loner hands written out (`walkthrough`).
+ * (scripts/going-alone-page.tsx), with links in place of the app's buttons and the three
+ * coached hands written out (`walkthrough`).
  */
 export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack: () => void; onGo: (route: string) => void; page?: boolean; walkthrough?: ReactNode }) {
   return (

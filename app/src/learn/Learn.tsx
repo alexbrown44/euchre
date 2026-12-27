@@ -32,6 +32,7 @@ export const TRACKS: Record<Track, { label: string; pitch: string; suit: string;
       { title: 'Going alone', blurb: 'Dropping your partner: the four times you can, and why it can be worth 4 points.', route: 'going-alone' },
       { title: 'Your first loner: as the dealer', blurb: "Going alone in action: you're the dealer, so you pick up a card and throw one away before you play alone.", route: 'first-loner', lesson: 'first-loner' },
       { title: 'Your second loner: not the dealer', blurb: 'Name a suit and go alone with the five cards you were dealt, counting trumps as you go.', route: 'second-loner', lesson: 'second-loner' },
+      { title: 'Defending alone', blurb: 'The other side calls trumps: drop your partner and euchre them by yourself, for 4 points.', route: 'defending-alone', lesson: 'defending-alone' },
       { title: 'Rules quiz', blurb: '10 quick questions a round on the cards, the calling and the scoring.', route: 'quiz/rules', quiz: 'rules' },
       { stage: 'Play with a coach', title: 'Guided practice game', blurb: "A real game to 5 against Beginner bots, with the coach's hint on every turn.", route: 'practice' },
       { stage: 'Make better calls', title: 'Would you call? (starter)', blurb: 'Real hands with a clear right answer: order it up, name a suit, pass, or go alone?', route: 'quiz/bidding-beginner', quiz: 'bidding-beginner' },

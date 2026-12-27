@@ -1,11 +1,12 @@
 /** @jsxRuntime automatic */
 // Going alone as a page of its own, propereuchre.com/going-alone/: the topic people search for most
 // (Search Console, Dec 2026). It's the app's own Going alone page (src/learn/GoingAlone.tsx)
-// rendered to plain HTML at build time (see vite.config.ts), with the two coached loner hands written
-// out from their scripts (src/learn/firstLoner.ts, secondLoner.ts), so the two can't drift apart.
+// rendered to plain HTML at build time (see vite.config.ts), with the three coached hands written out
+// from their scripts (src/learn/firstLoner.ts, secondLoner.ts, defendingAlone.ts), so the two can't drift apart.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { GoingAlone } from '../src/learn/GoingAlone.tsx';
 import { FIRST_LONER } from '../src/learn/firstLoner.ts';
+import { DEFENDING_ALONE } from '../src/learn/defendingAlone.ts';
 import { SECOND_LONER } from '../src/learn/secondLoner.ts';
 import { PAGE_FOOTER, pageShell } from './page-shell.ts';
 import { Walkthrough } from './walkthrough.tsx';
@@ -15,7 +16,7 @@ export const ALONE_TITLE = 'Going Alone in Euchre: When to Drop Your Partner';
 export const ALONE_DESCRIPTION =
   'Going alone in Euchre: the four times you can drop your partner, what a loner scores, and when it pays, tested over thousands of hands.';
 
-/** The two coached loner hands, written out. `parts`: each section, with the lesson it starts at. */
+/** The three coached hands on going alone, written out. `parts`: each section, with the lesson it starts at. */
 function LonerHands() {
   const hands = [
     {
@@ -30,6 +31,13 @@ function LonerHands() {
       id: 'a-loner-hand-not-the-dealer',
       heading: "A loner hand when you're not the dealer, step by step",
       seats: "East, on your right, is the dealer, so you speak and lead first. Your partner sits opposite; West and East are your opponents.",
+      parts: [[0, 'The deal'], [2, 'The call'], [5, 'The play']] as [number, string][],
+    },
+    {
+      hand: DEFENDING_ALONE,
+      id: 'defending-alone-hand',
+      heading: 'Defending alone, step by step',
+      seats: "You're the dealer, and West, on your left, calls trumps. Your partner sits opposite; West and East are your opponents.",
       parts: [[0, 'The deal'], [2, 'The call'], [5, 'The play']] as [number, string][],
     },
   ];
