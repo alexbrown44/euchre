@@ -51,9 +51,12 @@ export function makeBot(level: Difficulty, seed: number): Agent {
       // It never trumps its partner's winning outside Ace, unless it holds only trumps or an opponent
       // still to play is known to be out of the suit (26 Dec 2026, Alex's rule: 50.2% ±0.7 of 20,000
       // games; trumping it cost 0.12 a time).
+      // Out of the suit led, it never throws an outside Ace while it holds a lower outside card (27 Dec
+      // 2026, Alex's rule: throwing it cost 0.07 a time with four players, nothing measurable in loner
+      // hands), except with somebody alone and an opponent known to be out of the Ace's suit.
       return monteCarloBot({
         worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true, bestOutsideLead: true,
-        leavePartnersAce: true,
+        leavePartnersAce: true, keepOutsideAce: true,
       }, 'League');
   }
 }

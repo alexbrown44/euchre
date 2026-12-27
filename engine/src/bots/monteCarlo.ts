@@ -59,6 +59,12 @@ export interface MonteCarloOptions {
    * imagined deals decide. Off by default.
    */
   leavePartnersAce?: boolean;
+  /**
+   * A fixed rule (Alex's, 27 Dec 2026): out of the suit led, never throw an outside Ace while holding
+   * a lower outside card. The one exception is a hand with somebody alone, when an opponent is known to
+   * be out of the Ace's suit (throwing it scored 0.11 better there). Off by default.
+   */
+  keepOutsideAce?: boolean;
 }
 
 const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1, fitCalls: false, fitTries: 30 };
@@ -270,6 +276,23 @@ export function leaveAceChoices(v: PlayView): Card[] | null {
   return toPlay.some((s) => voids.get(s)?.has(led)) ? null : others;
 }
 
+/** The lower outside cards to throw instead of `card`, lowest first, or null if keepOutsideAce doesn't apply. */
+export function throwInstead(v: PlayView, card: Card): Card[] | null {
+  const lead = v.current.plays[0];
+  if (!lead || card.kind !== 'suited' || card.rank !== 'A' || isTrump(card, v.trump)) return null;
+  if (card.suit === effectiveSuit(lead.card, v.trump)) return null; // following suit
+  const lower = v.legal
+    .filter((c): c is SuitedCard => c.kind === 'suited' && c.rank !== 'A' && !isTrump(c, v.trump))
+    .sort((a, b) => plainRank(a) - plainRank(b));
+  if (lower.length === 0) return null;
+  if (v.makerLoner !== null || v.loneDefender !== null) {
+    const voids = knownVoids(v);
+    const opponents = ([0, 1, 2, 3] as Seat[]).filter((s) => teamOf(s) !== teamOf(v.seat) && !v.sittingOut.includes(s));
+    if (opponents.some((s) => voids.get(s)?.has(card.suit))) return null;
+  }
+  return lower;
+}
+
 function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent): Card {
   if (v.legal.length === 1) return v.legal[0]!;
   if (o.bossTrumpLead) {
@@ -299,5 +322,7 @@ function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent):
       best = outside.reduce((a, c) => (totals.get(cardId(c))! > totals.get(cardId(a))! ? c : a));
     }
   }
+  const lower = o.keepOutsideAce ? throwInstead(v, best) : null;
+  if (lower) best = lower.reduce((a, c) => (totals.get(cardId(c))! > totals.get(cardId(a))! ? c : a));
   return best;
 }

@@ -13,11 +13,11 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 221, on 29 different days (to 27 Dec) |
+| **Commits** | 224, on 29 different days (to 27 Dec) |
 | **Code** | About 18,900 lines: game engine 2,230, experiments and scripts 6,530, app 8,330, tests 1,810 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
-| **Tests** | 98 engine tests and 49 app tests, all passing |
-| **Experiments** | 23 strategy findings; 56 experiment scripts; over 25 million simulated hands |
+| **Tests** | 99 engine tests and 49 app tests, all passing |
+| **Experiments** | 23 strategy findings; 57 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
 ## The tools
@@ -408,6 +408,10 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The quiz held up.** No question had to come out. Only 1 has a best answer that used to be marked wrong (taking over Up and Down with the Benny and A♠ 9♠ A♦ 9♦). In 26 more, an answer that was accepted no longer is; in 20, an extra answer is accepted or near-equal answers swap places; in 19, only the level (Starter or Seasoned) changes.
    - **The guide against the simulator:** they now differ on 14 more questions, and still differ on all 8 where Alex backed the guide, whose answer still counts as right there.
    - **A pattern to test:** the guide tells the dealer's partner to pass with 2 trumps in round two, but on 5 of the quiz's 7 such hands the simulator prefers to call, by 0.2 to 0.8 points. The dealer, last to speak with 2 trumps including a Bower, shows the same on 3 hands. Quiz hands aren't a fair sample, so this needs a test on random hands before the guide changes.
+165. **League bots keep their outside Aces** (27 Dec). Alex saw a bot partner throw an outside Ace on the first trick when it couldn't follow suit, with lower cards in hand. A new experiment (`engine/experiments/throw-ace.ts`) found the cause: the League bot picks its throw from 40 imagined deals, the scores are often nearly level, and chance tipped it to the Ace about 1 time in 12 (6,712 times in 121,000 such turns, counting those where it trumped instead). With four players each one lost 0.07 (±0.03) points, 0.11 on the first trick; with somebody alone it cost nothing measurable. Regular bots already throw their lowest card.
+   - **The rule:** out of the suit led, a League bot never throws an outside Ace while it holds a lower outside card. The one exception is a hand with somebody alone, when an opponent is known to be out of the Ace's suit: throwing it scored 0.11 better there.
+   - **Alex's principle:** the bots shouldn't make plays that look wrong at the table, even when they cost nothing. So the rule also covers loner hands, and it went in without a whole-games test, at Alex's request.
+   - **Checked** with an automatic test, and on 1,689 fresh hands with the app's own bot: 2,617 chances, no Ace thrown with four players, and 8 with somebody alone, where the exception allows it.
 
 ---
 
@@ -448,6 +452,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Your last card plays itself on the fifth trick.
 - The bots' outside leads, from Alex's question: League bots lead an Ace when the makers go outside holding one, and a loner (Regular and League) leads their best outside card. Each lead scores slightly better; whole games are unchanged.
 - League bots follow Alex's rule: never trump your partner's winning outside Ace, unless you hold only trumps (or an opponent still to play is known to be out of the suit, when the bot judges for itself). They used to trump it 17% of the time, losing about 0.12 points each time.
+- League bots keep their outside Aces: when they can't follow suit, they throw a lower outside card (Alex's rule, step 165).
 - Your record warns that deleting the Home Screen icon deletes the record, and that the app always opens the latest version (Alex lost an iPhone record this way).
 - Four new coached hands in one day (27 Dec, steps 157 to 162), each found and tested on its exact cards, with Alex approving the wording first: two loners, Defending alone, and Defending with your partner (never trump their winning outside Ace). All share one screen and one replay engine, so a new hand needs little more than a script. /going-alone/ shows three of them written out, /learn/ the other new one, and both pages' search descriptions now mention their hands.
 - A testing mistake, caught the same day: a helper bug meant one piece of advice in Defending alone hadn't really been tested, and it was second best. Corrected live, and the test now checks that its script is followed (step 161).
