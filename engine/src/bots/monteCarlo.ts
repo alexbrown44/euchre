@@ -17,7 +17,7 @@ import { applyPlay, makerTricks, type PlayState } from '../play.ts';
 import { scoreHand } from '../scoring.ts';
 import { createRng, shuffle, type Rng } from '../rng.ts';
 import { highestUnseenTrump, isBoss, knowledgeOf, partnerIsWinning, unseenTrumpCount } from './knowledge.ts';
-import { DEFAULT_PARAMS, ruleBot, type RuleBotParams } from './ruleBot.ts';
+import { DEFAULT_PARAMS, lastTrumpToLead, ruleBot, type RuleBotParams } from './ruleBot.ts';
 import { callsFitter } from './callFit.ts';
 
 export interface MonteCarloOptions {
@@ -65,6 +65,11 @@ export interface MonteCarloOptions {
    * be out of the Ace's suit (throwing it scored 0.11 better there). Off by default.
    */
   keepOutsideAce?: boolean;
+  /**
+   * A fixed rule (Alex's, 27 Dec 2026, Finding 26): a maker on lead when nobody else can hold a trump leads
+   * their own remaining trumps before going outside. Off by default.
+   */
+  lastTrumpsFirst?: boolean;
 }
 
 const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1, fitCalls: false, fitTries: 30 };
@@ -295,6 +300,10 @@ export function throwInstead(v: PlayView, card: Card): Card[] | null {
 
 function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent): Card {
   if (v.legal.length === 1) return v.legal[0]!;
+  if (o.lastTrumpsFirst) {
+    const last = lastTrumpToLead(v);
+    if (last) return last;
+  }
   if (o.bossTrumpLead) {
     const boss = bossTrumpToLead(v);
     if (boss) return boss;

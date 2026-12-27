@@ -1331,6 +1331,28 @@ Scripts: `engine/experiments/round2-two-trumps.ts` (the test), `round2-two-trump
 
 ---
 
+## Finding 26: Lead your last trumps before going outside
+
+**The question (Alex, 27 Dec 2026).** A maker is on lead and nobody else can have a trump. If they still hold trumps, should they lead them all before going outside, to make the others throw cards away? Regular bots always went outside; League bots led the trump about 4 times in 10.
+
+**The test.** The app's bots called on random deals, and Regular bots played until a maker on lead held trumps and outside cards with every other trump seen. The hand was then finished both ways on the same cards: trumps first, or outside first (a sure winner if there was one, else the best card). League bots 8,600 hands with two makers and 4,410 loners; Regular 7,729 and 3,844. Figures are the gain from trumps first, with 95% margins.
+
+| On lead | League | Regular |
+|---|---:|---:|
+| Loner, no outside card sure to win | **+0.25** (±0.03) | **+0.31** (±0.03) |
+| Loner, every outside card sure to win | 0 | 0 |
+| Two makers | +0.02 (±0.01) | +0.01 (±0.01) |
+
+- **For a loner it matters.** Without a sure outside card, League loners took all five tricks 33% of the time, against 25%.
+- **For two makers it's level overall.** It helps a little with one trump and one outside card at three tricks won (+0.07), and makes no difference with one trump and two outside cards at two tricks won (League +0.01, Regular −0.02).
+- **The condition: only when those trumps bring the makers to three tricks.** One of the card-play puzzles (play-12-3) has the makers on one trick with one trump and two low outside cards. There the trump first is worse by 0.53 (±0.18): it uses up the way back in. Such hands are about 1 deal in 39,000, and the 118 found showed no difference either way, so this rests on that one hand and on the reasoning.
+- **How often:** the position comes up in about 1 deal in 210.
+- **The bots:** Regular and League now follow it (`lastTrumpsFirst`), and so does the coach. Over 93,000 games Regular bots with the rule won 50.1% (±0.3) against those without: too rare to show, and no cost.
+
+Script: `engine/experiments/last-trumps-first.ts`.
+
+---
+
 ## Testing a new strategy idea
 
 New ideas from league play can be tested at any time, the same way as Findings 4–7:

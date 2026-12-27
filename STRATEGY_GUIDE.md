@@ -81,7 +81,7 @@ Go alone with **3 big trumps and one outside suit holding its Ace**, the league 
 - **Throwing off:** throw your lowest outside card, and keep your Aces.
 - **Let it go, partner already winning:** if their card is the highest still out in that suit, including their off-suit Ace. If an opponent still to play could hold a higher card (one that isn't in your hand and hasn't been played), take the trick.
 - **Let it go, partner still to play** (going low to save your best cards): only with a weak hand, such as a defender with 1 trump. With 2+ trumps, win it now.
-- **Loner: draw with your highest trump until the defenders' trumps are gone.**
+- **Loner: draw with your highest trump until the defenders' trumps are gone.** Then lead any trumps you have left, and your outside cards last.
 - **Against a lone defender: don't draw.** Lead off-suit.
 
 ### By the score
@@ -357,7 +357,12 @@ These situations sound alike at the table but are very different:
 ### Later leads **(F14)**
 - **Makers holding the top trump: keep drawing with it.**
   - **Likely why (untested):** the same as the opening lead: it's a sure trick that strips the defenders' trumps.
-- **Makers without it: cash an off-suit winner** (an Ace, or a King once the Ace has gone). Don't lead a trump that can be beaten.
+- **Makers, once nobody else has a trump: lead your own remaining trumps before your outside cards,** as long as they bring your side to three tricks. **(F26)**
+  - **How to tell:** there are 8 trumps, counting the Benny. If you've seen all 8, including your own, nobody else has one.
+  - **How much it matters:** a lot for a loner (see *Loner hands*). With your partner playing, it makes almost no difference.
+  - **Likely why (untested):** each trump you lead makes the others throw a card away, and they may throw the one that would have beaten your outside card.
+  - **If your trumps won't get you to three tricks,** think twice: a trump kept back can win you the lead again.
+- **Makers without the top trump: cash an off-suit winner** (an Ace, or a King once the Ace has gone). Don't lead a trump that can be beaten.
   - **Likely why (untested):** a trump that can be beaten may hand the lead to an opponent holding the higher one.
 - **No off-suit winner either: lead a low off-suit card**, even with trumps left. With one trump that can be beaten, it's 0.09 better than leading that trump; with two or more, it's a toss-up.
   - **Likely why (untested):** a defender who wants the trick has to spend their higher trump on your low card. Then your trump is the best one left, or your partner wins the trick.
@@ -404,6 +409,8 @@ These situations sound alike at the table but are very different:
 ### When you're the loner **(F13)**
 - **Draw with your highest trump on every lead until the defenders' trumps are gone**, even when you don't hold the top trump. It was best in all 17 situations tested, usually by 0.3–0.7.
   - **Likely why (untested):** you need every trick, and any defender who runs out of a suit will trump your side cards. Drawing removes those trumps first.
+- **Then lead any trumps you have left, before your outside cards.** If none of your outside cards is sure to win, this is worth about 0.25–0.3, and you take all five tricks about 33% of the time instead of 25%. **(F26)**
+  - **Likely why (untested):** the defenders have to throw a card on each one, and may throw the card that would have beaten yours.
 - **Then cash your off-suit Ace.** Leading it early costs 0.3–0.6.
   - **Likely why (untested):** with your partner out, one of only two defenders just has to be void in that suit to trump your Ace and end the march.
 - **Don't go fishing.**

@@ -16,8 +16,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | **Commits** | 224, on 29 different days (to 27 Dec) |
 | **Code** | About 18,900 lines: game engine 2,230, experiments and scripts 6,530, app 8,330, tests 1,810 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
-| **Tests** | 100 engine tests and 50 app tests, all passing |
-| **Experiments** | 25 strategy findings; 61 experiment scripts; over 25 million simulated hands |
+| **Tests** | 101 engine tests and 50 app tests, all passing |
+| **Experiments** | 26 strategy findings; 62 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
 ## The tools
@@ -421,6 +421,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Found on the way:** the bots also name on 2 trumps on about half the dealing-team hands where the guide says pass. The dealer loses about 0.6 a time doing it. Not changed yet.
 169. **The bot dealer passes on weak 2-trump hands** (27 Dec). In round two, Regular and League dealers now need 3 trumps, or the Right Bower exception from Finding 25, as the guide says. The changed calls (about 1 deal in 470) gained +0.6 points each with both kinds of bot. Passing also won more games when the dealer's side needs 1 or 2 points. When the other side needs 1, the dealer still calls. No other call changed.
    - **Left alone:** the dealer's partner, where the results are mixed and a longer League test is needed.
+170. **Lead your last trumps before going outside (Finding 26)** (27 Dec). Alex asked whether a maker with trumps left should play them all before going outside once nobody else has one. They should: a loner without a sure outside card gains about 0.25 points (League) to 0.31 (Regular), and takes all five tricks 33% of the time instead of 25%. With two makers it's level. Regular and League bots now do it, the coach explains it, and the guide says so on the one-page card, in later leads and in the loner section.
+   - **A condition, found by a puzzle:** as a blanket rule it made the coach give a wrong answer to one card-play puzzle, where the makers had one trick and one trump. So it applies only when those trumps bring the makers to three tricks.
 
 ---
 
@@ -449,7 +451,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, five coached hands (Your first hand, Defending with your partner, and going alone three ways: as the dealer, not the dealer, and defending alone), Going alone, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
-- The strategy guide with 25 findings, as a document and a PDF. The newest, Finding 25, lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
+- The strategy guide with 26 findings, as a document and a PDF. The newest, Finding 26, says to lead your last trumps before going outside. Finding 25 lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
 
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.

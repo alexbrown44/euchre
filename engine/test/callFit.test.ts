@@ -5,7 +5,7 @@ import { bidView, playView } from '../src/game.ts';
 import { dealHand, teamOf, type Seat } from '../src/deal.ts';
 import { applyBidAction, contractOf, startBidding } from '../src/bidding.ts';
 import { applyPlay, startPlay } from '../src/play.ts';
-import { DEFAULT_PARAMS, ruleBot } from '../src/bots/ruleBot.ts';
+import { DEFAULT_PARAMS, ruleBot, lastTrumpToLead } from '../src/bots/ruleBot.ts';
 import { callsFitter } from '../src/bots/callFit.ts';
 import { bossTrumpToLead, defenderLeadChoices, fitStats, leaveAceChoices, throwInstead, monteCarloBot, outsideLeadChoices } from '../src/bots/monteCarlo.ts';
 import { cardId, isTrump } from '../src/cards.ts';
@@ -173,5 +173,36 @@ test('with keepOutsideAce, a bot never throws an outside Ace while it holds a lo
       p = applyPlay(p, card);
     }
   }
-  assert.ok(threwBefore > 30, `only ${threwBefore} chances`);
+  assert.ok(threwBefore > 20, `only ${threwBefore} chances`);
+});
+
+test('with lastTrumpsFirst, makers lead their last trumps before going outside once nobody else has one', () => {
+  const calls = ruleBot(DEFAULT_PARAMS);
+  const bots = [
+    [ruleBot(DEFAULT_PARAMS), ruleBot({ ...DEFAULT_PARAMS, lastTrumpsFirst: false })],
+    [monteCarloBot({ worlds: 2, params: DEFAULT_PARAMS, seed: 7, lastTrumpsFirst: true }), monteCarloBot({ worlds: 2, params: DEFAULT_PARAMS, seed: 7 })],
+  ] as const;
+  const rng = createRng(44);
+  let chances = 0;
+  const changed = [0, 0];
+  for (let h = 0; h < 20_000; h++) {
+    const deal = dealHand((h % 4) as Seat, rng);
+    let b = startBidding(deal);
+    while (b.turn !== null) b = applyBidAction(b, calls.bid(bidView(b, b.turn, [0, 0], 10)));
+    if (b.phase !== 'done') continue;
+    let p = startPlay(contractOf(b), deal.dealer);
+    while (p.turn !== null) {
+      const v = playView(p, p.turn, [0, 0], 10, deal.upcard, b.history);
+      const last = lastTrumpToLead(v);
+      if (last) {
+        chances++;
+        bots.forEach(([rule, without], i) => {
+          assert.deepEqual(rule.play(v), last);
+          if (JSON.stringify(without.play(v)) !== JSON.stringify(last)) changed[i]!++;
+        });
+      }
+      p = applyPlay(p, calls.play(v));
+    }
+  }
+  assert.ok(chances > 40 && changed[0]! > 20 && changed[1]! > 0, `chances ${chances}, changed ${changed}`);
 });

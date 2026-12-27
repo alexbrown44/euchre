@@ -129,6 +129,11 @@ export interface RuleBotParams {
    * (Finding 6). Defaults to false.
    */
   dealerRound2Rule?: boolean;
+  /**
+   * Makers on lead when nobody else can hold a trump lead their own remaining trumps before going outside
+   * (Finding 26, Alex's question, 27 Dec 2026; see lastTrumpToLead). Defaults to false.
+   */
+  lastTrumpsFirst?: boolean;
 }
 
 export type SeatRole = 'left' | 'dealersPartner' | 'right' | 'dealer';
@@ -301,6 +306,9 @@ export const DEFAULT_PARAMS: RuleBotParams = {
   finding25: true,
   // Findings 12 and 25 (27 Dec 2026): otherwise the dealer passes on 2 trumps in round two. Naming lost 0.6 a time.
   dealerRound2Rule: true,
+  // Finding 26 (27 Dec 2026): with everyone else's trumps gone, lead your own before going outside. +0.3 for a
+  // loner without a sure outside card; about level with two makers playing.
+  lastTrumpsFirst: true,
 };
 
 /**
@@ -548,6 +556,21 @@ function bid(v: BidView, p: RuleBotParams): BidAction {
 const lowest = (cards: Card[], trump: Suit) => [...cards].sort((a, b) => keepValue(a, trump) - keepValue(b, trump))[0]!;
 const highest = (cards: Card[], trump: Suit) => [...cards].sort((a, b) => keepValue(b, trump) - keepValue(a, trump))[0]!;
 
+/**
+ * Finding 26: the trump to lead when the makers are on lead, nobody else can hold one (every trump has been
+ * played or is in your hand) and you have outside cards too. Only if those trumps bring your side to three
+ * tricks: otherwise the trump is worth keeping, to get the lead back. Null if that's not the position. Not
+ * against a lone defender, where the makers don't draw (Finding 13).
+ */
+export function lastTrumpToLead(v: PlayView): Card | null {
+  if (v.current.plays.length > 0 || teamOf(v.seat) !== v.makerTeam || v.loneDefender !== null) return null;
+  const trumps = v.legal.filter((c) => isTrump(c, v.trump));
+  if (trumps.length === 0 || trumps.length === v.legal.length) return null;
+  const won = v.tricks.filter((t) => t.winner !== null && teamOf(t.winner) === v.makerTeam).length;
+  if (won + trumps.length < 3) return null;
+  return unseenTrumpCount(knowledgeOf(v), v.trump) === 0 ? highest(trumps, v.trump) : null;
+}
+
 function play(v: PlayView, p: RuleBotParams): Card {
   const legal = v.legal;
   if (legal.length === 1) return legal[0]!;
@@ -558,6 +581,11 @@ function play(v: PlayView, p: RuleBotParams): Card {
   const nonTrumps = legal.filter((c) => !isTrump(c, trump));
   const f8 = p.cardPlay === 'finding8';
   const r8 = { lead: true, takeIt: true, weakLow: true, ...p.finding8Rules };
+
+  if (p.lastTrumpsFirst) {
+    const last = lastTrumpToLead(v);
+    if (last) return last;
+  }
 
   // Opening lead by the makers (Finding 8): draw with the top trump; otherwise lead a low trump
   // (gone fishing). Never open with an off-suit Ace. Four-handed hands only, as Finding 8 tested;

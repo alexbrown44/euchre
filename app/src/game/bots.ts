@@ -32,6 +32,7 @@ export function makeBot(level: Difficulty, seed: number): Agent {
         round2TrumpRule: false,
         finding25: false,
         dealerRound2Rule: false,
+        lastTrumpsFirst: false,
       }, 'Beginner');
       const rng = createRng(seed);
       return {
@@ -56,9 +57,11 @@ export function makeBot(level: Difficulty, seed: number): Agent {
       // Out of the suit led, it never throws an outside Ace while it holds a lower outside card (27 Dec
       // 2026, Alex's rule: throwing it cost 0.07 a time with four players, nothing measurable in loner
       // hands), except with somebody alone and an opponent known to be out of the Ace's suit.
+      // A maker on lead when nobody else can hold a trump leads their own last trumps before going outside
+      // (27 Dec 2026, Alex's rule, Finding 26: +0.28 for a loner without a sure outside card, never a cost).
       return monteCarloBot({
         worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true, bestOutsideLead: true,
-        leavePartnersAce: true, keepOutsideAce: true,
+        leavePartnersAce: true, keepOutsideAce: true, lastTrumpsFirst: true,
       }, 'League');
   }
 }

@@ -192,6 +192,7 @@ export function playHint(p: PlayState, me: Seat, score: Score, target: number, u
     const heldTrumps = legal.filter((c) => isTrump(c, trump));
     if (isTrump(card, trump)) {
       if (!makers || heldTrumps.length === legal.length) why.push(heldTrumps.length === legal.length ? 'You only have trumps left, so you must lead one.' : 'Leading a trump here takes out the makers\' trumps.');
+      else if (unseenTrumps.length === 0) why.push('Nobody else can have a trump left, so every trump you hold is a sure trick. Lead them before you go outside: each one makes the others throw a card away, and they may throw the one that would have beaten your outside card.');
       else if (topTrumpLeft) why.push(`Your team made trumps, so draw out the defenders' trumps. The ${cardLabel(card)} is the highest trump still out, so it can't be beaten.`);
       else if (firstLead && heldTrumps.length > 1) why.push('Your team made trumps, so lead a trump to draw out the defenders\' trumps. Without the top trump, a low one ("going fishing") does as well as your highest, and keeps your high trumps for later.');
       else why.push('Your team made trumps, so lead a trump to draw out the defenders\' trumps.');
