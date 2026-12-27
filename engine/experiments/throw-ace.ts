@@ -65,7 +65,7 @@ for (; Date.now() < end; hands++) {
       const opponents = ([0, 1, 2, 3] as const).filter((x) => teamOf(x) !== teamOf(v.seat) && !v.sittingOut.includes(x));
       const dead = aces.every((a) => opponents.some((x) => knownVoids(v).get(x)?.has(a.suit)));
       const ace = dead ? 'an opponent is known to be out of the Ace\'s suit' : 'nobody known to be out of the Ace\'s suit';
-      const tags = [ace, `${ace} | ${alone}`, `${alone} | ${aces.length > 1 ? 'two or more Aces' : 'one Ace'}`, `${alone} | ${trick}`,
+      const tags = [ace, `${ace} | ${alone}`, `${ace} | ${alone} | ${side}`, `${alone} | ${aces.length > 1 ? 'two or more Aces' : 'one Ace'}`, `${alone} | ${trick}`,
         'all', trick, `${alone}`, `${alone} | ${side} | ${trick}`, trumpLed ? 'trump led' : 'another suit led',
         currentWinner(v) === partnerOf(v.seat) ? 'partner winning' : 'partner not winning', hasTrump ? 'could have trumped' : 'no trumps'];
       if (MODE !== 'hard') {

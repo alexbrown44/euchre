@@ -17,7 +17,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | **Code** | About 18,900 lines: game engine 2,230, experiments and scripts 6,530, app 8,330, tests 1,810 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 99 engine tests and 49 app tests, all passing |
-| **Experiments** | 23 strategy findings; 57 experiment scripts; over 25 million simulated hands |
+| **Experiments** | 24 strategy findings; 57 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
 ## The tools
@@ -412,6 +412,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **The rule:** out of the suit led, a League bot never throws an outside Ace while it holds a lower outside card. The one exception is a hand with somebody alone, when an opponent is known to be out of the Ace's suit: throwing it scored 0.11 better there.
    - **Alex's principle:** the bots shouldn't make plays that look wrong at the table, even when they cost nothing. So the rule also covers loner hands, and it went in without a whole-games test, at Alex's request.
    - **Checked** with an automatic test, and on 1,689 fresh hands with the app's own bot: 2,617 chances, no Ace thrown with four players, and 8 with somebody alone, where the exception allows it.
+166. **Throwing off, in the guide (Finding 24)** (27 Dec). The guide had nothing on what to throw off in ordinary hands, and said it "hardly matters" against a loner. The test behind the bots' new Ace rule gave an answer: throw your lowest outside card and keep your Aces, worth 0.14 points a time with four players (0.22 on the first trick) and about 0.2 against a loner. The older loner test (Finding 14) had never looked at Aces separately, so its line was too broad. Alex approved the wording. It's on the one-page card, in a new part of Card play, and in the loner section, with the exception when the loner is known to be out of the Ace's suit. The PDF was rebuilt to match.
 
 ---
 
@@ -440,7 +441,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, five coached hands (Your first hand, Defending with your partner, and going alone three ways: as the dealer, not the dealer, and defending alone), Going alone, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
-- The strategy guide with 23 findings, as a document and a PDF. The newest, Finding 23, tightens the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
+- The strategy guide with 24 findings, as a document and a PDF. The newest, Finding 24, says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
 
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.

@@ -78,6 +78,7 @@ Go alone with **3 big trumps and one outside suit holding its Ace**, the league 
 - **Makers without it, later in the hand: cash an off-suit winner, otherwise lead low off-suit.** Don't lead a trump that can be beaten.
 - **Defenders: lead an off-suit Ace, otherwise a low off-suit card. Don't lead trump.**
 - **Trump in** whenever an opponent is winning and you can't follow.
+- **Throwing off:** throw your lowest outside card, and keep your Aces.
 - **Let it go, partner already winning:** if their card is the highest still out in that suit, including their off-suit Ace. If an opponent still to play could hold a higher card (one that isn't in your hand and hasn't been played), take the trick.
 - **Let it go, partner still to play** (going low to save your best cards): only with a weak hand, such as a defender with 1 trump. With 2+ trumps, win it now.
 - **Loner: draw with your highest trump until the defenders' trumps are gone.**
@@ -366,6 +367,12 @@ These situations sound alike at the table but are very different:
 **Trump in when you can't follow and an opponent is winning.** It beat throwing off in every situation tested: by +0.4 to +1.0 when you're last or one opponent is still to play, and by +0.1 to +0.2 when two players are still to play.
 - **Likely why (untested):** a trick you can win now is worth taking. The gain is smaller with two players still to play, because one of them may over-trump you.
 
+### Throwing off **(F24)**
+**When you can't follow suit and aren't trumping in, throw your lowest outside card. Don't throw an outside Ace if you have a lower card to throw instead.** Keeping the Ace is worth about 0.14 points: 0.22 on the first trick, falling to almost nothing by the fourth.
+- **Why:** a card you throw off can't win the trick, so throwing an Ace gives up a likely winner for nothing. A 9 or 10 would rarely have won a trick anyway.
+- **Likely why (untested) it matters most early:** the more tricks there are to come, the more chances your Ace has to win one.
+- **If an opponent has already shown they're out of your Ace's suit,** the Ace is worth less, because they can trump it. With four players, it then makes almost no difference which you throw.
+
 ### Let it go
 **When your partner is already winning the trick:** **(F8)**
 - **If their card is the highest still out in that suit** (you're last, or every higher card of that suit, and every higher trump, is in your hand or already played): **let it go.**
@@ -406,7 +413,8 @@ These situations sound alike at the table but are very different:
   - **Why:** one trick for your team stops the march, so the loner scores 1 point instead of 4.
 - **Partner winning:** let it go if their card is safe; take it if the loner, still to play, could beat it.
   - **Why:** the same reasoning as in ordinary play.
-- **When you can't follow suit and aren't trumping in, which card should you throw away?** It hardly matters: every choice scored within about 0.03 points of the others. So **throw your lowest card.**
+- **When you can't follow suit and aren't trumping in, keep your Aces and throw your lowest outside card.** Throwing an Ace instead costs about 0.2 points. Among your lower cards, it hardly matters which you throw: every choice scored within about 0.03 points of the others. **(F14, F24)**
+  - **The exception:** if the loner has already shown they're out of your Ace's suit, they can trump it, so throw the Ace.
 - **One small exception, near the end of the hand (the 3rd or 4th trick):** if your partner led a suit earlier in the hand, **throw away a card of that suit**, and keep your cards in the other suits. It's worth about 0.1 points when it applies.
   - **Likely why (untested):** you only need to win **one** trick to stop the loner's march. To win it, one of you needs a card that can beat the loner's card in whatever suit they lead. Your partner leading a suit suggests they're strong in it, so your cards in that suit are spare. Keep your cards in the other suits. Then, whichever suit the loner leads, one of you is more likely to have a card that can win it.
 

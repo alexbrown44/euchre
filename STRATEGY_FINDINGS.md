@@ -918,6 +918,8 @@ Whoever wins a trick leads the next. Options: an **off-suit winner** (an Ace, or
 - **Leading back your partner's suit was never better than the plain choices.** It's fine, but not a special play.
 
 ### 2. Throwing off against a loner: it hardly matters
+> **Narrowed 27 Dec 2026.** This didn't look at Aces separately. Keep an outside Ace and throw a lower card: see Finding 24.
+
 When a defender can't follow suit against a loner, the options tried were: the lowest card, making a void (a lone card), a card from a longer suit (keeping something in every suit), and a card from, or away from, the suit their partner led.
 
 - **In almost every situation, all the options were within about 0.03 points of each other.** Which card you throw off barely matters, so **throw your lowest card**.
@@ -1249,6 +1251,37 @@ Script: `engine/experiments/cautious-calling.ts`.
 - **The calling quiz was out of date.** Its 41 defending-alone questions were made with an earlier bot that didn't use the calls to work out who holds what. Re-run with today's League bots (300 redeals each), 7 were too close to call and were taken out, and 2 changed answer. The new rule agrees with 32 of the 34 left. The two exceptions are the Benny, Ace and Queen of trumps with no outside Ace, and the Benny and Right Bower with an outside Ace but only 2 trumps; defending alone was better with both.
 
 Scripts: `engine/experiments/defend-alone-three.ts` (the test), `defend-alone-three-sum.ts` and `defend-alone-three-how.ts` (grouping); `quiz-defend-recheck.ts` and `quiz-defend-update.ts` (the quiz).
+
+---
+
+## Finding 24: Throwing off, keep your outside Aces
+
+**The question (27 Dec 2026).** Alex saw a bot partner throw an outside Ace on the first trick, when it couldn't follow suit and held lower cards. Is that ever right?
+
+**The test.** Random deals, bid and played by Regular bots. Whenever a player couldn't follow suit and held an outside Ace and a lower outside card, the hand was played out both ways on the same cards: throw the lowest outside card, or throw the Ace. Regular bots: 890,560 decisions. League bots: 7,365. Figures are net points gained by keeping the Ace, with 95% margins.
+
+| | League | Regular |
+|---|---:|---:|
+| **Four players** | **+0.14** (±0.02) | **+0.11** (±0.00) |
+| Trick 1 | +0.22 (±0.05) | +0.17 (±0.00) |
+| Trick 2 | +0.12 (±0.04) | +0.11 (±0.00) |
+| Trick 3 | +0.09 (±0.04) | +0.07 (±0.00) |
+| Trick 4 | +0.03 (±0.02) | +0.03 (±0.00) |
+| Four players, an opponent known to be out of the Ace's suit | −0.02 (±0.06) | +0.02 (±0.00) |
+| **Defending against a loner,** trick 1 | +0.10 (±0.12) | +0.17 (±0.01) |
+| Tricks 2 to 4 | +0.22 to +0.28 (±0.11) | +0.19 to +0.25 (±0.01) |
+| Defending against a loner known to be out of the Ace's suit | +0.04 (±0.18) | **−0.13** (±0.01) |
+
+**What the League bot was doing.** It picks its throw from 40 imagined deals, where the scores are often nearly level. In 121,130 more such turns it threw the Ace 6,712 times, about 1 in 12 of the times it threw off rather than trumped. On those hands, throwing the lowest card would have scored 0.07 (±0.03) more with four players and 0.11 (±0.06) more on trick 1; with somebody going alone, about the same (+0.02 ±0.04).
+
+**Conclusions**
+- **Throw your lowest outside card and keep the Ace,** with four players or against a loner. It matters most early in the hand.
+- **An opponent known to be out of the Ace's suit** can trump it. With four players it then hardly matters; against a loner, throw the Ace. That last point rests on Regular play (9,109 decisions, in a separate run); League bots had only 74.
+- **This narrows Finding 14,** which said it hardly matters which card you throw off against a loner. It compared low cards, lone cards and cards from the partner's suit, and never looked at Aces separately.
+- **Not tested:** which of your lower cards to throw with four players, for example a lone King to make a void.
+- **The League bot now follows this** (`keepOutsideAce`): it never throws an outside Ace while it holds a lower outside card, except with somebody alone and an opponent known to be out of the Ace's suit. Regular bots already threw their lowest.
+
+Script: `engine/experiments/throw-ace.ts`.
 
 ---
 
