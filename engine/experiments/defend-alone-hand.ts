@@ -9,7 +9,7 @@
 // Usage: node experiments/defend-alone-hand.ts [deals=2000] [level=medium|hard] [shard=0] [hands=A,B,C,D | script | trick3] [show=0] [nolead]
 // show: print this many deals where you euchre them alone.
 
-import { cardLabel, parseCard, sameCard } from '../src/cards.ts';
+import { cardId, cardLabel, parseCard, sameCard } from '../src/cards.ts';
 import { newDeck } from '../src/deck.ts';
 import type { Deal } from '../src/deal.ts';
 import { applyBidAction, startBidding, type BidAction, type BiddingState } from '../src/bidding.ts';
@@ -79,7 +79,10 @@ function planned(bot: Agent, lead?: string): Agent {
 /** Plays the given cards in order while it can, then as the bot likes. */
 function scripted(bot: Agent, plan: string[]): Agent {
   let i = 0;
-  return { name: 'scripted', bid: (v) => bot.bid(v), play: (v) => (i < plan.length ? v.legal.find((c) => sameCard(c, parseCard(plan[i++]!))) : undefined) ?? bot.play(v) };
+  return { name: 'scripted', bid: (v) => bot.bid(v), play: (v) => {
+    const want = plan[i++];
+    return (want ? v.legal.find((c) => sameCard(c, parseCard(want))) : undefined) ?? bot.play(v);
+  } };
 }
 
 // Trick 3 of the script: West has led the Benny (East Q♥, you 9♥) and Q♦ (East 9♦, your A♦ wins). What
@@ -103,6 +106,10 @@ if (WHICH[0] === 'trick3') {
       bots[1] = scripted(bots[1]!, ['BENNY', 'QD']);
       bots[3] = scripted(bots[3]!, ['QH', '9D']);
       const h = finishHand(applyBidAction(b, { type: 'goAlone' }), bots, score, 10);
+      // Make sure the script really was followed.
+      const yours = h.tricks.map((t) => cardId(t.plays.find((x) => x.seat === 0)!.card));
+      const want = ['9H', 'AD', plan[0]!];
+      if (want.some((c, k) => yours[k] !== c)) throw new Error(`script not followed: ${yours}`);
       if (h.makerTricks < 3) wins[name] = (wins[name] ?? 0) + 1;
       pts[name] = (pts[name] ?? 0) + (h.result!.team === 0 ? 1 : -1) * h.result!.points;
     }

@@ -3,7 +3,7 @@
 // outside Aces. Tested on this exact hand by re-dealing the other cards
 // (engine/experiments/defend-alone-hand.ts, hand J, 27 Dec 2026): alone +3.1 to +3.3 points a hand,
 // against +1.7 with a partner; the makers euchred 82-86% of the time alone, 91% with a partner. At trick
-// 3, every lead euchred them in all 4,500 re-deals. The script is checked by app/test/coachedHands.test.ts.
+// 3, leading the J♥ euchred them in all 6,600 re-deals; the A♠ first, 88-96%. The script is checked by app/test/coachedHands.test.ts.
 
 import { parseCard } from '../../../engine/src/cards.ts';
 import { cards, pass, play, type CoachedHand } from './coachedHand.ts';
@@ -65,20 +65,20 @@ export const DEFENDING_ALONE: CoachedHand = {
     },
     {
       review: true,
-      say: 'One trick each. You need two more, and you hold the J♥, A♥ and A♠. Your J♥ is certain, so you need one of the other two.\n\nLead the A♠ now, while West and East may still have spades. The more tricks that go by, the more likely one of them runs out and can trump it. Leading a trump works here too: in our simulations from this point, you euchred them whichever you led.',
-      you: { card: 'AS', wrong: 'That would work here too, but lead the A♠ while West and East may still have spades.' },
-    },
-    {
-      before: [play(1, 'QS'), play(3, '10S')],
-      review: true,
-      say: 'Both of them followed, so your A♠ wins. That\'s two tricks, and your J♥ will be the third.',
-    },
-    {
-      say: 'Lead the J♥. Nothing left can beat it.',
+      say: 'One trick each. You need two more, and you hold the J♥, A♥ and A♠. Lead the J♥ now: nothing left can beat it, and it makes anyone with a trump play one, so there are fewer left to trump your A♠.\n\nYou could cash the A♠ first, but one of them might be out of spades and trump it. In our simulations from this point, leading the J♥ euchred them every time. Leading the A♠ first did it about 9 times in 10.',
       you: { card: 'JH', wrong: 'That\'s allowed, but lead the card that can\'t be beaten: the J♥.' },
     },
     {
       before: [play(1, '10H'), play(3, '10C')],
+      review: true,
+      say: 'West played the 10♥, but East threw a club, so East has no trumps left. That\'s two tricks to you, and you need one more.',
+    },
+    {
+      say: 'Now lead the A♠. It\'s the highest spade, so only a trump can beat it, and only West can have one.',
+      you: { card: 'AS', wrong: 'That would work here too, but lead the A♠ now.' },
+    },
+    {
+      before: [play(1, 'QS'), play(3, '10S')],
       review: true,
       say: 'Three tricks: West and East are euchred. Your last card is the A♥, and only the J♦, the Left Bower, could beat it.',
       you: { card: 'AH', wrong: 'Lead your A♥.' },
