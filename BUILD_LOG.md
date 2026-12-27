@@ -13,9 +13,9 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 224, on 29 different days (to 27 Dec) |
-| **Code** | About 18,900 lines: game engine 2,230, experiments and scripts 6,530, app 8,330, tests 1,810 |
-| **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
+| **Commits** | 230, on 29 different days (to 27 Dec) |
+| **Code** | About 20,050 lines: game engine 2,350, experiments and scripts 7,420, app 8,350, tests 1,940 |
+| **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
 | **Tests** | 101 engine tests and 50 app tests, all passing |
 | **Experiments** | 26 strategy findings; 62 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
@@ -463,14 +463,21 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Your last card plays itself on the fifth trick.
 - The bots' outside leads, from Alex's question: League bots lead an Ace when the makers go outside holding one, and a loner (Regular and League) leads their best outside card. Each lead scores slightly better; whole games are unchanged.
 - League bots follow Alex's rule: never trump your partner's winning outside Ace, unless you hold only trumps (or an opponent still to play is known to be out of the suit, when the bot judges for itself). They used to trump it 17% of the time, losing about 0.12 points each time.
-- League bots keep their outside Aces: when they can't follow suit, they throw a lower outside card (Alex's rule, step 165).
+- League bots keep their outside Aces: when they can't follow suit, they throw a lower outside card (Alex's rule, step 165). They judge for themselves only when somebody is alone and an opponent is known to be out of the Ace's suit.
+- Regular and League bots call round two on 2 trumps as the guide says: they name with the Right Bower (step 168), and the dealer otherwise passes unless the other side needs 1 point (step 169).
+- Regular and League bots lead their last trumps before going outside, once nobody else has one, if that brings the makers to three tricks (Alex's question, step 170). It helps loners most.
+- All 263 other calling questions measured again with today's League bots (step 164).
 - Your record warns that deleting the Home Screen icon deletes the record, and that the app always opens the latest version (Alex lost an iPhone record this way).
 - Four new coached hands in one day (27 Dec, steps 157 to 162), each found and tested on its exact cards, with Alex approving the wording first: two loners, Defending alone, and Defending with your partner (never trump their winning outside Ace). All share one screen and one replay engine, so a new hand needs little more than a script. /going-alone/ shows three of them written out, /learn/ the other new one, and both pages' search descriptions now mention their hands.
 - A testing mistake, caught the same day: a helper bug meant one piece of advice in Defending alone hadn't really been tested, and it was second best. Corrected live, and the test now checks that its script is followed (step 161).
 - Search impressions have doubled: 263 by about 27 Dec, from 132 on 22 Dec. /learn/ (74) and the guide (71) lead; /going-alone/ rose from 2 to 34, at about position 14.
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
+**Paused from 27 Dec:** Alex is playing the live app for a few days to see where things stand before any more building.
+
 **Waiting on Alex**
+- What they notice while playing, especially any bot play that looks wrong.
+- A look at the guide PDF's page breaks (rebuilt 27 Dec).
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
 
 ## Next steps
