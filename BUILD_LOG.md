@@ -419,7 +419,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (26 Dec 2026)
+## Where we are now (27 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
@@ -435,6 +435,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Checked at Alex's request: the deals are fair (2.4 million hands, every seat gets equally good cards). Where the bots and the guide disagree as dealer, the bots lose points, mostly by picking up with the Benny and one other trump.
 - Your last card plays itself on the fifth trick.
 - The bots' outside leads, from Alex's question: League bots lead an Ace when the makers go outside holding one, and a loner (Regular and League) leads their best outside card. Each lead scores slightly better; whole games are unchanged.
+- League bots follow Alex's rule: never trump your partner's winning outside Ace, unless you hold only trumps (or an opponent still to play is known to be out of the suit, when the bot judges for itself). They used to trump it 17% of the time, losing about 0.12 points each time.
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
 **Waiting on Alex**
