@@ -437,6 +437,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Your last card plays itself on the fifth trick.
 - The bots' outside leads, from Alex's question: League bots lead an Ace when the makers go outside holding one, and a loner (Regular and League) leads their best outside card. Each lead scores slightly better; whole games are unchanged.
 - League bots follow Alex's rule: never trump your partner's winning outside Ace, unless you hold only trumps (or an opponent still to play is known to be out of the suit, when the bot judges for itself). They used to trump it 17% of the time, losing about 0.12 points each time.
+- Your record warns that deleting the Home Screen icon deletes the record, and that the app always opens the latest version (Alex lost an iPhone record this way).
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
 **Waiting on Alex**
