@@ -65,21 +65,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.057,
+    "mean": -0.35,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.873,
-    "margin": 0.396
+    "mean": -3.85,
+    "margin": 0.482
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 158,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -148,21 +148,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.9,
+    "mean": -1.2,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.926,
-    "margin": 0.3
+    "mean": -3.85,
+    "margin": 0.502
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 269,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -238,21 +238,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.522,
+    "mean": -1.15,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.888,
-    "margin": 0.393
+    "mean": -3.9,
+    "margin": 0.5
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 178,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -321,21 +321,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.716,
+    "mean": -0.15,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.882,
-    "margin": 0.381
+    "mean": -3.8,
+    "margin": 0.446
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 169,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -404,21 +404,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.273,
+    "mean": -0.5,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.909,
-    "margin": 0.39
+    "mean": -4,
+    "margin": 0.461
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 165,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -487,21 +487,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.888,
+    "mean": -0.15,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.92,
-    "margin": 0.357
+    "mean": -3.7,
+    "margin": 0.456
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 188,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -570,21 +570,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.467,
+    "mean": -1.1,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.967,
-    "margin": 0.289
+    "mean": -4,
+    "margin": 0.496
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -653,21 +653,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -2.604,
+    "mean": -1.85,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.887,
-    "margin": 0.269
+    "mean": -3.9,
+    "margin": 0.514
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 265,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -736,21 +736,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.038,
+    "mean": -0.45,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.906,
-    "margin": 0.333
+    "mean": -3.75,
+    "margin": 0.476
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 159,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -819,21 +819,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.519,
+    "mean": -0.3,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.778,
-    "margin": 0.401
+    "mean": -3.55,
+    "margin": 0.479
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 158,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -902,21 +902,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.583,
+    "mean": -0.3,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.472,
-    "margin": 0.394
+    "mean": -3.65,
+    "margin": 0.473
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 180,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -985,21 +985,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.135,
+    "mean": -1.3,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.844,
-    "margin": 0.368
+    "mean": -3.7,
+    "margin": 0.502
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 192,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -1068,21 +1068,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.051,
+    "mean": -0.85,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.897,
-    "margin": 0.363
+    "mean": -3.35,
+    "margin": 0.522
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 195,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -3651,21 +3651,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.25,
+    "mean": 1.23,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.07,
-    "margin": 0.158
+    "mean": -0.17,
+    "margin": 0.281
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -3734,21 +3734,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.247,
+    "mean": 1.26,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.15,
-    "margin": 0.165
+    "mean": 0.1,
+    "margin": 0.274
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -3824,21 +3824,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.873,
+    "mean": 0.98,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.17,
-    "margin": 0.166
+    "mean": -1.16,
+    "margin": 0.267
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -3914,7 +3914,7 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.343,
+    "mean": 1.37,
     "margin": 0
    },
    {
@@ -3922,13 +3922,13 @@
      "type": "goAlone"
     },
     "mean": 0.55,
-    "margin": 0.148
+    "margin": 0.238
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4004,14 +4004,14 @@
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.5,
-    "margin": 0.164
+    "mean": 0.46,
+    "margin": 0.277
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4087,21 +4087,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.047,
+    "mean": 1.1,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.26,
-    "margin": 0.174
+    "mean": -0.2,
+    "margin": 0.297
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4170,21 +4170,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.637,
-    "margin": 0.175
+    "mean": 1.6,
+    "margin": 0.261
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.93,
+    "mean": 2.224,
     "margin": 0
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 125,
   "level": "seasoned"
  },
  {
@@ -4260,21 +4260,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.08,
+    "mean": 1.05,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.14,
-    "margin": 0.17
+    "mean": -0.08,
+    "margin": 0.277
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4350,21 +4350,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.39,
+    "mean": 1.5,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.84,
-    "margin": 0.138
+    "mean": 0.94,
+    "margin": 0.198
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4440,21 +4440,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.223,
+    "mean": 1.18,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.25,
-    "margin": 0.147
+    "mean": 0.31,
+    "margin": 0.246
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4523,21 +4523,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.218,
+    "mean": 1.29,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.333,
-    "margin": 0.165
+    "mean": 0.1,
+    "margin": 0.3
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 216,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4613,21 +4613,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.28,
+    "mean": 1.26,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.54,
-    "margin": 0.13
+    "mean": 0.43,
+    "margin": 0.233
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4703,21 +4703,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.873,
+    "mean": 0.9,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.22,
-    "margin": 0.17
+    "mean": -1.19,
+    "margin": 0.3
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4786,21 +4786,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.7,
-    "margin": 0.159
+    "mean": 1.77,
+    "margin": 0.26
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.5,
+    "mean": 2.92,
     "margin": 0
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "seasoned"
  },
  {
@@ -4876,21 +4876,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.29,
+    "mean": 1.25,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.57,
-    "margin": 0.14
+    "mean": 0.46,
+    "margin": 0.235
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -4966,14 +4966,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.56,
+    "mean": 1.633,
     "margin": 0.149
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.06,
+    "mean": 1.97,
     "margin": 0
    }
   ],
@@ -5049,21 +5049,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.597,
-    "margin": 0.154
+    "mean": 1.65,
+    "margin": 0.218
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.11,
+    "mean": 2.155,
     "margin": 0
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 200,
   "level": "seasoned"
  },
  {
@@ -5132,21 +5132,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.253,
+    "mean": 1.27,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.48,
-    "margin": 0.15
+    "mean": 0.7,
+    "margin": 0.251
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5215,21 +5215,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.146,
+    "mean": 1.1,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.522,
-    "margin": 0.199
+    "mean": -0.53,
+    "margin": 0.291
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 205,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5298,21 +5298,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.21,
+    "mean": 1.01,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.53,
-    "margin": 0.132
+    "mean": 0.34,
+    "margin": 0.314
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5388,21 +5388,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.152,
+    "mean": 1.9,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.061,
-    "margin": 0.544
+    "mean": 0.35,
+    "margin": 0.598
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 165,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5478,21 +5478,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.617,
+    "mean": 2.3,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.17,
-    "margin": 0.314
+    "mean": -0.3,
+    "margin": 0.559
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5568,21 +5568,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.687,
+    "mean": 2.45,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.158,
-    "margin": 0.356
+    "mean": -0.35,
+    "margin": 0.556
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 259,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5658,21 +5658,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.55,
+    "mean": 1.9,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.35,
-    "margin": 0.301
+    "mean": -0.56,
+    "margin": 0.521
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5748,21 +5748,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.694,
+    "mean": 2.95,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.367,
-    "margin": 0.377
+    "mean": 0.1,
+    "margin": 0.573
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 245,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5838,21 +5838,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.65,
+    "mean": 2.4,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.807,
-    "margin": 0.284
+    "mean": -0.75,
+    "margin": 0.485
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -5928,21 +5928,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.287,
+    "mean": 1.55,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.97,
-    "margin": 0.397
+    "mean": -1.05,
+    "margin": 0.494
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 164,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6018,21 +6018,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.433,
+    "mean": 2.35,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.233,
-    "margin": 0.314
+    "mean": -0.48,
+    "margin": 0.517
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6108,21 +6108,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.619,
+    "mean": 2.75,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.571,
-    "margin": 0.326
+    "mean": -0.7,
+    "margin": 0.465
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 268,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6198,21 +6198,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.317,
+    "mean": 1.45,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.11,
-    "margin": 0.315
+    "mean": -0.65,
+    "margin": 0.554
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6288,21 +6288,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.669,
+    "mean": 2.7,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.514,
-    "margin": 0.298
+    "mean": -0.55,
+    "margin": 0.479
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 278,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6378,21 +6378,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.217,
+    "mean": 2.2,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.693,
-    "margin": 0.312
+    "mean": -0.6,
+    "margin": 0.53
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6461,21 +6461,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.77,
+    "mean": 2.35,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.42,
-    "margin": 0.2
+    "mean": -1.37,
+    "margin": 0.353
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6544,21 +6544,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.89,
+    "mean": 2.32,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.57,
-    "margin": 0.185
+    "mean": -1.46,
+    "margin": 0.348
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6627,21 +6627,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.72,
+    "mean": 2.95,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.774,
-    "margin": 0.333
+    "mean": -0.5,
+    "margin": 0.43
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 164,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6710,21 +6710,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.89,
+    "mean": 2.11,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.31,
-    "margin": 0.213
+    "mean": -1.13,
+    "margin": 0.359
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6793,21 +6793,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.99,
+    "mean": 2.44,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.31,
-    "margin": 0.197
+    "mean": 1.33,
+    "margin": 0.348
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6883,21 +6883,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.13,
+    "mean": 2.11,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.09,
-    "margin": 0.238
+    "mean": 0.01,
+    "margin": 0.386
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -6966,21 +6966,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.97,
+    "mean": 2.47,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.2,
-    "margin": 0.221
+    "mean": 0.22,
+    "margin": 0.366
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7049,21 +7049,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.73,
+    "mean": 2.26,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.66,
-    "margin": 0.207
+    "mean": 0.4,
+    "margin": 0.328
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7132,21 +7132,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.05,
+    "mean": 2.29,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.84,
-    "margin": 0.182
+    "mean": -1.73,
+    "margin": 0.354
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7215,21 +7215,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.65,
+    "mean": 2.35,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.61,
-    "margin": 0.212
+    "mean": 0.22,
+    "margin": 0.412
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7298,21 +7298,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.62,
+    "mean": 1.96,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.28,
-    "margin": 0.242
+    "mean": 0.01,
+    "margin": 0.43
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7388,21 +7388,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.15,
+    "mean": 1.96,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.607,
-    "margin": 0.239
+    "mean": -1.37,
+    "margin": 0.39
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 206,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7471,21 +7471,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.17,
+    "mean": 2.23,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.39,
-    "margin": 0.2
+    "mean": -1.28,
+    "margin": 0.362
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7532,21 +7532,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.98,
+    "mean": 1.377,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.75,
-    "margin": 0.234
+    "mean": 0.64,
+    "margin": 0.297
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 175,
   "level": "beginner"
  },
  {
@@ -7593,21 +7593,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.01,
+    "mean": 1.504,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.1,
-    "margin": 0.219
+    "mean": 0.832,
+    "margin": 0.333
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 125,
   "level": "beginner"
  },
  {
@@ -7654,21 +7654,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.14,
+    "mean": 0.79,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.62,
-    "margin": 0.211
+    "mean": -1.73,
+    "margin": 0.388
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7715,22 +7715,22 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.148,
-    "margin": 0
+    "mean": 1.455,
+    "margin": 0.157
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.746,
-    "margin": 0.264
+    "mean": 1.725,
+    "margin": 0
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 209,
-  "level": "beginner"
+  "samples": 600,
+  "level": "seasoned"
  },
  {
   "id": "ac-updown-1-2",
@@ -7776,21 +7776,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.99,
+    "mean": 1.03,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.54,
-    "margin": 0.214
+    "mean": -1.7,
+    "margin": 0.363
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7837,21 +7837,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.07,
+    "mean": 1.15,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.49,
-    "margin": 0.228
+    "mean": -1.07,
+    "margin": 0.358
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7898,21 +7898,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.976,
-    "margin": 0.238
+    "mean": 2.02,
+    "margin": 0.36
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 3.054,
+    "mean": 2.83,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 295,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -7959,21 +7959,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.272,
+    "mean": 1.21,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.543,
-    "margin": 0.206
+    "mean": -0.17,
+    "margin": 0.346
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 276,
+  "samples": 100,
   "level": "beginner"
  },
  {
@@ -8020,21 +8020,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 2.17,
+    "mean": 1.24,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.4,
-    "margin": 0.222
+    "mean": -0.62,
+    "margin": 0.407
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300,
+  "samples": 100,
   "level": "beginner"
  }
 ]

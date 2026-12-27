@@ -1,7 +1,7 @@
 [
  {
   "id": "benny-100-1",
-  "level": "beginner",
+  "level": "seasoned",
   "dealer": 0,
   "seat": 0,
   "phase": "bennyAlone",
@@ -30,7 +30,7 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.58,
+    "mean": -0.89,
     "margin": 0
    },
    {
@@ -38,17 +38,17 @@
      "type": "goAlone"
     },
     "mean": -2,
-    "margin": 0.178
+    "margin": 0.299
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-101-3",
-  "level": "beginner",
+  "level": "seasoned",
   "dealer": 0,
   "seat": 0,
   "phase": "bennyAlone",
@@ -77,21 +77,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.31,
+    "mean": -0.64,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.81,
-    "margin": 0.187
+    "mean": -1.85,
+    "margin": 0.31
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-200-5",
@@ -124,21 +124,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.203,
+    "mean": -0.08,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.33,
-    "margin": 0.197
+    "mean": -1.4,
+    "margin": 0.33
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-201-7",
@@ -171,21 +171,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.38,
+    "mean": 0.448,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.34,
-    "margin": 0.206
+    "mean": -0.152,
+    "margin": 0.278
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 125
  },
  {
   "id": "benny-201-8",
@@ -218,15 +218,15 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.223,
+    "mean": 0.52,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.4,
-    "margin": 0.211
+    "mean": 0.24,
+    "margin": 0.204
    }
   ],
   "guide": {
@@ -265,21 +265,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.337,
+    "mean": 0.43,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.63,
-    "margin": 0.21
+    "mean": -0.83,
+    "margin": 0.396
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-210-10",
@@ -312,21 +312,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.323,
+    "mean": 0.18,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.24,
-    "margin": 0.212
+    "mean": -1.31,
+    "margin": 0.365
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-211-11",
@@ -359,21 +359,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.563,
+    "mean": 0.42,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.17,
-    "margin": 0.179
+    "mean": -0.29,
+    "margin": 0.317
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-300-13",
@@ -406,21 +406,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.61,
+    "mean": 0.535,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.02,
-    "margin": 0.171
+    "mean": 0.13,
+    "margin": 0.185
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 200
  },
  {
   "id": "benny-300-14",
@@ -453,21 +453,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.323,
+    "mean": 0.307,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.45,
-    "margin": 0.18
+    "mean": -0.26,
+    "margin": 0.276
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 150
  },
  {
   "id": "benny-301-16",
@@ -500,21 +500,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.213,
-    "margin": 0.188
+    "mean": 1.138,
+    "margin": 0.215
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.62,
+    "mean": 1.6,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 225
  },
  {
   "id": "benny-310-18",
@@ -547,21 +547,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.19,
-    "margin": 0.146
+    "mean": 1.32,
+    "margin": 0.238
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.49,
+    "mean": 1.816,
     "margin": 0
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 300
+  "samples": 125
  },
  {
   "id": "benny-311-19",
@@ -594,21 +594,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.263,
-    "margin": 0.201
+    "mean": 1.37,
+    "margin": 0.278
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.9,
+    "mean": 2.26,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-311-20",
@@ -641,8 +641,8 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.46,
-    "margin": 0.18
+    "mean": 1.33,
+    "margin": 0.334
    },
    {
     "action": {
@@ -655,7 +655,7 @@
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-320-22",
@@ -688,21 +688,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.267,
-    "margin": 0.119
+    "mean": 1.26,
+    "margin": 0.245
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.49,
+    "mean": 1.81,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-321-23",
@@ -735,21 +735,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.747,
-    "margin": 0.117
+    "mean": 1.8,
+    "margin": 0.224
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 3.44,
+    "mean": 3.37,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-321-24",
@@ -782,21 +782,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.75,
-    "margin": 0.155
+    "mean": 1.66,
+    "margin": 0.252
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.81,
+    "mean": 2.65,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-400-25",
@@ -829,14 +829,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.267,
-    "margin": 0.142
+    "mean": 1.24,
+    "margin": 0.147
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.68,
+    "mean": 1.58,
     "margin": 0
    }
   ],
@@ -876,21 +876,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.44,
-    "margin": 0.146
+    "mean": 1.47,
+    "margin": 0.241
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.28,
+    "mean": 2.38,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-401-28",
@@ -923,21 +923,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.51,
-    "margin": 0.136
+    "mean": 1.64,
+    "margin": 0.237
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.46,
+    "mean": 2.89,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-410-30",
@@ -970,21 +970,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.52,
-    "margin": 0.157
+    "mean": 1.47,
+    "margin": 0.248
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.52,
+    "mean": 2.35,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-411-31",
@@ -1017,21 +1017,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.717,
-    "margin": 0.119
+    "mean": 1.77,
+    "margin": 0.183
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 3.07,
+    "mean": 3.31,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-420-33",
@@ -1064,14 +1064,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.563,
-    "margin": 0.153
+    "mean": 1.56,
+    "margin": 0.151
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.84,
+    "mean": 1.81,
     "margin": 0
    }
   ],
@@ -1111,21 +1111,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.937,
-    "margin": 0.098
+    "mean": 1.95,
+    "margin": 0.152
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 3.67,
+    "mean": 3.82,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-500-37",
@@ -1158,21 +1158,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.64,
-    "margin": 0.118
+    "mean": 1.73,
+    "margin": 0.192
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.91,
+    "mean": 3.19,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-510-39",
@@ -1205,21 +1205,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.99,
-    "margin": 0.028
+    "mean": 1.98,
+    "margin": 0.056
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 3.97,
+    "mean": 3.94,
     "margin": 0
    }
   ],
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  },
  {
   "id": "benny-520-41",
@@ -1266,6 +1266,6 @@
   "guide": {
    "type": "goAlone"
   },
-  "samples": 300
+  "samples": 100
  }
 ]
