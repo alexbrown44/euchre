@@ -1,9 +1,9 @@
-// A coached hand on the table ("Your first hand", "Your first loner"). The coach explains each step;
+// A coached hand on the table ("Your first hand", "Your first loner"…). The coach explains each step;
 // you make your own calls and play your own cards, and the coach steers you if you try something else.
 import { useEffect, useMemo, useState } from 'react';
-import { cardId, sortHand, SUIT_NAME, SUIT_SYMBOL, type Card, type Suit } from '../../../engine/src/cards.ts';
+import { cardId, sortHand, SUITS, SUIT_NAME, SUIT_SYMBOL, type Card, type Suit } from '../../../engine/src/cards.ts';
 import type { Seat } from '../../../engine/src/deal.ts';
-import { sittingOut as sittingOutOf, type BidAction } from '../../../engine/src/bidding.ts';
+import { sittingOut as sittingOutOf, turnedDownSuit, type BidAction } from '../../../engine/src/bidding.ts';
 import { isLegalPlay, ledSuit } from '../../../engine/src/play.ts';
 import { CardView } from '../ui/CardView.tsx';
 import { actionKey } from './bidding.ts';
@@ -94,7 +94,7 @@ export function CoachedHand({ hand: script, onBack, onGo }: { hand: Hand; onBack
     if (!ev) return null;
     const a = ev.action;
     if (a.type === 'pass') return 'Pass';
-    if (a.type === 'name') return SUIT_NAME[a.suit];
+    if (a.type === 'name') return `${SUIT_NAME[a.suit]}${a.alone ? ', alone' : ''}`;
     if (a.type === 'orderUp') return a.alone ? 'Order it up, alone' : 'Order it up';
     return null;
   };
@@ -249,7 +249,7 @@ export function CoachedHand({ hand: script, onBack, onGo }: { hand: Hand; onBack
         )}
         {wantBid && t.bidding.phase === 'round2' && (
           <div className="suit-buttons">
-            {(['S', 'H', 'C'] as Suit[]).map((suit) => (
+            {SUITS.filter((s) => s !== turnedDownSuit(t.bidding)).map((suit) => (
               <button
                 key={suit}
                 type="button"
@@ -263,6 +263,11 @@ export function CoachedHand({ hand: script, onBack, onGo }: { hand: Hand; onBack
             <button type="button" className="btn" onClick={() => onBid({ type: 'pass' })}>
               Pass
             </button>
+            {wantBid.bid.type === 'name' && wantBid.bid.alone && (
+              <button type="button" className="btn btn-alone tut-suggest-btn tut-alone-btn" onClick={() => onBid(wantBid.bid)}>
+                {SUIT_NAME[wantBid.bid.suit]}, alone
+              </button>
+            )}
           </div>
         )}
       </div>

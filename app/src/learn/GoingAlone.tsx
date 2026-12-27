@@ -34,8 +34,8 @@ function TableDiagram({ alone, out, dealer, caller, caption }: { alone: Seat[]; 
 
 /**
  * `page`: rendered as propereuchre.com/going-alone/, a page of its own for search engines
- * (scripts/going-alone-page.tsx), with links in place of the app's buttons and "Your first loner"
- * written out (`walkthrough`).
+ * (scripts/going-alone-page.tsx), with links in place of the app's buttons and the two
+ * coached loner hands written out (`walkthrough`).
  */
 export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack: () => void; onGo: (route: string) => void; page?: boolean; walkthrough?: ReactNode }) {
   return (
@@ -206,21 +206,7 @@ export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack
         </ul>
       </section>
 
-      {walkthrough && (
-        <section id="a-loner-hand">
-          <h2>A loner hand, step by step</h2>
-          <p>
-            One real deal, played out with a coach&apos;s notes. You&apos;re the dealer. Your partner sits opposite; West, on your left,
-            and East are your opponents.
-          </p>
-          <div className="guide-page-actions">
-            <a className="btn btn-primary" href="/#first-loner">
-              Play this hand yourself
-            </a>
-          </div>
-          {walkthrough}
-        </section>
-      )}
+      {walkthrough}
 
       {page ? (
         <section className="rules-key guide-intro">

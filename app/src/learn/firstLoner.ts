@@ -9,7 +9,7 @@ import { cards, pass, play, type CoachedHand } from './coachedHand.ts';
 
 export const FIRST_LONER: CoachedHand = {
   id: 'first-loner',
-  title: 'Your first loner',
+  title: 'Your first loner: as the dealer',
   deal: {
     dealer: 0,
     hands: [
@@ -24,13 +24,14 @@ export const FIRST_LONER: CoachedHand = {
   dealtFrom: 1,
   result: { big: '+4', text: 'points to your team' },
   next: [
+    { title: 'Your second loner: not the dealer', blurb: 'Name a suit and go alone with the five cards you were dealt.', route: 'second-loner' },
     { title: 'Would you call?', blurb: 'Real hands: order it up, name a suit, pass, or go alone?', route: 'quiz/bidding-beginner' },
     { title: 'Play a practice game', blurb: 'A real game to 5 against Beginner bots, with my hint on every turn.', route: 'practice' },
     { title: 'More on loners', blurb: 'The strategy guide: which hands to play alone, and how to play them.', route: 'guide/6-loner-hands' },
   ],
   lessons: [
     {
-      say: 'This hand shows you how to go alone: you\'ll drop your partner and play both opponents by yourself. Why do it? Win all five tricks with your partner and you score 2 points. Win all five alone and you score 4.',
+      say: 'This hand shows you how to go alone when you\'re the dealer: you\'ll drop your partner and play both opponents by yourself. Why do it? Win all five tricks with your partner and you score 2 points. Win all five alone and you score 4.',
     },
     {
       before: [pass(1), pass(2), pass(3)],
@@ -40,7 +41,7 @@ export const FIRST_LONER: CoachedHand = {
       say: 'Count what you\'d have. The Benny (the Joker) is the highest card. The J♠ is the Right Bower, the next highest. Add the A♠ and that\'s three big trumps. You also hold the A♥ and K♥.',
     },
     {
-      say: 'With three big trumps, and an Ace in your only other suit, go alone. You\'d have hearts and one stray diamond, and you\'re about to throw a card away.\n\nIn our simulations of this exact hand, going alone won all five tricks nearly 8 times in 10, and was euchred less than 2 times in 100. It scored about 3.3 points on average, against 1.7 with a partner.',
+      say: 'With three big trumps, and an Ace in your only other suit, go alone. You\'d have hearts and one stray diamond, and you\'re about to throw a card away.\n\nIn our simulations of this exact hand, going alone won all five tricks nearly 8 times in 10, and was euchred less than 2 times in 100. It scored about 3.3 points on average, against 1.7 with a partner.\n\nBeing the dealer helps: you add the A♠ to your hand and throw away your worst card. The other players must go alone with the five cards they were dealt.',
       you: { bid: { type: 'orderUp', alone: true }, wrong: 'That\'s allowed, but this hand is strong enough to play by yourself. Pick it up, alone.' },
     },
     {

@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 // A coached hand (src/learn/coachedHand.ts) written out move by move, for the pages of their own:
-// "Your first hand" on propereuchre.com/learn/ and "Your first loner" on /going-alone/. Made from the
+// "Your first hand" on propereuchre.com/learn/ and the two loners on /going-alone/. Made from the
 // same script the app plays, so the two can't drift apart.
 import { cardLabel, parseCard, SUIT_NAME } from '../../engine/src/cards.ts';
 import type { Trick } from '../../engine/src/play.ts';
@@ -31,7 +31,7 @@ function yourText(l: Lesson): string | null {
   const b = l.you.bid;
   switch (b.type) {
     case 'pass': return 'You pass.';
-    case 'name': return `You name ${SUIT_NAME[b.suit].toLowerCase()} as trumps.`;
+    case 'name': return `You name ${SUIT_NAME[b.suit].toLowerCase()} as trumps${b.alone ? ' and go alone' : ''}.`;
     case 'orderUp': return `You pick it up${b.alone ? ' and go alone' : ''}.`;
     case 'discard': return `You throw away the ${cardLabel(b.card)}.`;
     default: return null;

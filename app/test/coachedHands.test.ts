@@ -1,16 +1,17 @@
-// The coached hands ("Your first hand", "Your first loner"): each scripted deal is legal from start
+// The coached hands ("Your first hand" and the two loners): each scripted deal is legal from start
 // to finish, and the coach's words match what happens on the table.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { newDeck } from '../../engine/src/deck.ts';
-import { cardId } from '../../engine/src/cards.ts';
+import { cardId, isTrump } from '../../engine/src/cards.ts';
 import { makerTricks } from '../../engine/src/play.ts';
 import { scoreHand } from '../../engine/src/scoring.ts';
 import { tableAt } from '../src/learn/coachedHand.ts';
 import { FIRST_HAND } from '../src/learn/firstHand.ts';
 import { FIRST_LONER } from '../src/learn/firstLoner.ts';
+import { SECOND_LONER } from '../src/learn/secondLoner.ts';
 
-for (const hand of [FIRST_HAND, FIRST_LONER]) {
+for (const hand of [FIRST_HAND, FIRST_LONER, SECOND_LONER]) {
   const { deal, lessons } = hand;
 
   test(`${hand.title}: the deal uses the 25-card pack exactly once`, () => {
@@ -49,4 +50,17 @@ test('Your first loner ends as the coach says: all 5 tricks alone, for 4 points'
   assert.deepEqual(end.play.contract.sittingOut, [2]);
   assert.deepEqual(end.play.tricks.map((t) => t.winner), [0, 0, 0, 0, 0]);
   assert.deepEqual(scoreHand(end.play.contract, makerTricks(end.play)), { outcome: 'lonerMarch', team: 0, points: 4 });
+});
+
+test('Your second loner ends as the coach says: all 5 tricks alone, no trumps left after two rounds', () => {
+  const end = tableAt(SECOND_LONER, SECOND_LONER.lessons.length, 0);
+  assert.ok(end.play, 'the hand is played');
+  assert.equal(end.play.trump, 'H');
+  assert.equal(end.play.contract.makerLoner, 0);
+  assert.equal(end.play.contract.dealerPickedUp, false);
+  assert.deepEqual(end.play.tricks.map((t) => t.winner), [0, 0, 0, 0, 0]);
+  assert.deepEqual(scoreHand(end.play.contract, makerTricks(end.play)), { outcome: 'lonerMarch', team: 0, points: 4 });
+  // "All 8 trumps accounted for": the first two tricks took the opponents' four.
+  const gone = end.play.tricks.slice(0, 2).flatMap((t) => t.plays).filter((p) => p.seat !== 0 && isTrump(p.card, 'H'));
+  assert.equal(gone.length, 4);
 });

@@ -569,6 +569,8 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .tut .hand-six > div + div { margin-left: -14px; }
 .tut-suggest .card { box-shadow: 0 0 0 3px var(--gold), 0 4px 10px rgba(0,0,0,.35); transform: translateY(-6px); }
 .tut-suggest-btn { box-shadow: 0 0 0 3px var(--gold); }
+.tut .suit-buttons { flex-wrap: wrap; }
+.tut-alone-btn { flex-basis: 100%; }
 .tut-result { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-weight: 700; text-align: center; }
 .tut-result-big { font-size: 48px; line-height: 1; color: var(--gold); text-shadow: 0 2px 6px rgba(0,0,0,.4); }
 .card.card-suggest { transform: translateY(-20px); box-shadow: 0 0 0 4px #ffd34d, 0 0 16px 4px rgba(255,211,77,.75), 0 6px 12px rgba(0,0,0,.35); }
