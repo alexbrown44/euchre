@@ -2,17 +2,14 @@
 // comes up. The cards were chosen so the hand shows, in order: the pack and the Benny, the trump
 // order and both Bowers, passing in round one, naming "next" in round two, following suit, the
 // Benny winning, trumping in, and the score. Every move goes through the engine, so the hand is
-// played by exactly the house rules (app/test/firstHand.test.ts checks the whole script).
+// played by exactly the house rules (app/test/coachedHands.test.ts checks the whole script).
 
-import { parseCard, type Card } from '../../../engine/src/cards.ts';
-import type { Deal, Seat } from '../../../engine/src/deal.ts';
-import { applyBidAction, contractOf, startBidding, type BidAction, type BiddingState } from '../../../engine/src/bidding.ts';
-import { applyPlay, startPlay, type PlayState } from '../../../engine/src/play.ts';
-
-const cards = (s: string): Card[] => s.split(' ').map(parseCard);
+import { parseCard } from '../../../engine/src/cards.ts';
+import type { Deal } from '../../../engine/src/deal.ts';
+import { cards, pass, play, type CoachedHand, type Lesson } from './coachedHand.ts';
 
 /** You are seat 0, West (your left) 1, Partner 2, East (your right) 3. East deals, so you speak and lead first. */
-export const FIRST_DEAL: Deal = {
+const FIRST_DEAL: Deal = {
   dealer: 3,
   hands: [
     cards('JD AH 9H AS 10C'), // You
@@ -24,27 +21,7 @@ export const FIRST_DEAL: Deal = {
   upcard: parseCard('10D'),
 };
 
-export type Move = { seat: Seat; bid: BidAction } | { seat: Seat; card: string };
-
-/** A picture shown with the coach's words. */
-export type Show = 'pack' | 'ladder-diamonds' | 'ladder-hearts' | 'scoring';
-
-export interface Lesson {
-  /** The other players' moves, made one at a time before the coach speaks. */
-  before?: Move[];
-  /** What the coach says. A blank line (\n\n) starts a new paragraph. */
-  say: string;
-  show?: Show;
-  /** Show the trick that has just finished. */
-  review?: boolean;
-  /** What you're asked to do to go on (otherwise a Next button). */
-  you?: { bid: BidAction; label: string; wrong: string } | { card: string; wrong: string };
-}
-
-const pass = (seat: Seat): Move => ({ seat, bid: { type: 'pass' } });
-const play = (seat: Seat, card: string): Move => ({ seat, card });
-
-export const LESSONS: Lesson[] = [
+const LESSONS: Lesson[] = [
   {
     say: 'Welcome to your first hand. You\'ll play one real deal, and I\'ll explain each step as it happens. This hand keeps things simple: everyone plays with their partner, and our house specials, like going alone and Up and Down, come later. Euchre uses 25 cards: the 9, 10, Jack, Queen, King and Ace of each suit, plus one Joker, which we call the Benny.',
     show: 'pack',
@@ -61,7 +38,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     say: 'Now the calling. Starting on the dealer\'s left (that\'s you), each player either orders up the 10♦, making diamonds trumps, or passes. Ordering up gives the card to the dealer: they add the 10♦ to their hand and throw away the card they want least. So the dealer gains a trump and gets to shape their hand, perhaps dropping their only card in a suit so they can trump it later. Here the dealer is East, an opponent, so ordering up would hand them that help. Your J♦ would be the Right Bower, but it would be your only trump. That\'s not enough: pass.',
-    you: { bid: { type: 'pass' }, label: 'Pass', wrong: 'With just one diamond, you\'d be relying on the others for most of the tricks. Pass this time.' },
+    you: { bid: { type: 'pass' }, wrong: 'With just one diamond, you\'d be relying on the others for most of the tricks. Pass this time.' },
   },
   {
     before: [pass(1), pass(2), pass(3)],
@@ -70,7 +47,7 @@ export const LESSONS: Lesson[] = [
   {
     say: 'Look at hearts. You hold the A♥ and 9♥, and with hearts as trumps your J♦ becomes the Left Bower, because it\'s the same colour. That\'s 3 trumps. Hearts is also "next" (the same colour as the turned-down card), a good call for your team. Why? East could have picked up the 10♦ and chose not to, which hints that their team is short of red cards, so they\'re less likely to hold good hearts either. In our simulations, naming next was worth about 0.4 points more than the same cards in a suit of the other colour. Name hearts.',
     show: 'ladder-hearts',
-    you: { bid: { type: 'name', suit: 'H', alone: false }, label: 'Hearts', wrong: 'You\'d have only one or two trumps in that suit. Hearts gives you three: name hearts.' },
+    you: { bid: { type: 'name', suit: 'H', alone: false }, wrong: 'You\'d have only one or two trumps in that suit. Hearts gives you three: name hearts.' },
   },
   {
     before: [pass(1), pass(2), pass(3)],
@@ -129,39 +106,17 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-/** The table after the first `step` lessons, plus `applied` of the next lesson's moves before the coach speaks. */
-export interface TutorialTable {
-  bidding: BiddingState;
-  play: PlayState | null;
-}
-
-export function applyMove(t: TutorialTable, m: Move): TutorialTable {
-  if ('bid' in m) {
-    if (t.bidding.turn !== m.seat) throw new Error(`firstHand: seat ${m.seat} bid out of turn`);
-    const bidding = applyBidAction(t.bidding, m.bid);
-    const play = bidding.phase === 'done' ? startPlay(contractOf(bidding), bidding.deal.dealer) : null;
-    return { bidding, play };
-  }
-  if (!t.play || t.play.turn !== m.seat) throw new Error(`firstHand: seat ${m.seat} played out of turn`);
-  return { ...t, play: applyPlay(t.play, parseCard(m.card)) };
-}
-
-/** Your move in a lesson, as a Move. */
-export function yourMove(l: Lesson): Move | null {
-  if (!l.you) return null;
-  return 'bid' in l.you ? { seat: 0, bid: l.you.bid } : { seat: 0, card: l.you.card };
-}
-
-/** Replay the script up to lesson `step`, with `applied` of its `before` moves made. */
-export function tableAt(step: number, applied: number): TutorialTable {
-  let t: TutorialTable = { bidding: startBidding(FIRST_DEAL), play: null };
-  for (let i = 0; i <= step && i < LESSONS.length; i++) {
-    const l = LESSONS[i]!;
-    const moves = l.before ?? [];
-    for (const m of i < step ? moves : moves.slice(0, applied)) t = applyMove(t, m);
-    const mine = yourMove(l);
-    if (i < step && mine) t = applyMove(t, mine);
-  }
-  return t;
-}
-
+export const FIRST_HAND: CoachedHand = {
+  id: 'first-hand',
+  title: 'Your first hand',
+  deal: FIRST_DEAL,
+  lessons: LESSONS,
+  dealtFrom: 2,
+  result: { big: '+1', text: 'point to your team' },
+  next: [
+    { title: 'Rules quiz', blurb: '10 quick questions on the cards, the calling and the scoring.', route: 'quiz/rules' },
+    { title: 'Play a practice game', blurb: 'A real game to 5 against Beginner bots, with my hint on every turn.', route: 'practice' },
+    { title: 'Would you call?', blurb: 'Real hands: order it up, name a suit, or pass?', route: 'quiz/bidding-beginner' },
+    { title: 'Read the rules', blurb: 'Everything in plain language, including going alone.', route: 'rules' },
+  ],
+};

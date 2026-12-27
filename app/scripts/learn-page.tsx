@@ -5,25 +5,17 @@
 // script (src/learn/firstHand.ts), and the "New to Euchre" track (src/learn/Learn.tsx) as links
 // into the app.
 import { renderToStaticMarkup } from 'react-dom/server';
-import { cardLabel, parseCard, SUIT_NAME } from '../../engine/src/cards.ts';
-import type { Trick } from '../../engine/src/play.ts';
-import { FIRST_DEAL, LESSONS, tableAt, type Lesson, type Move } from '../src/learn/firstHand.ts';
-import { Picture } from '../src/learn/FirstHandPicture.tsx';
-import { SuitText } from '../src/learn/SuitText.tsx';
+import { FIRST_HAND } from '../src/learn/firstHand.ts';
 import { WhyEuchreContent } from '../src/learn/WhyEuchre.tsx';
 import { TRACKS } from '../src/learn/Learn.tsx';
 import { PAGE_FOOTER, pageShell } from './page-shell.ts';
+import { Walkthrough } from './walkthrough.tsx';
 
 export const LEARN_URL = 'https://propereuchre.com/learn/';
 export const LEARN_TITLE = "Learn Euchre: A Beginner's Guide, Step by Step";
 export const LEARN_DESCRIPTION =
   'New to Euchre? Why it’s worth learning, a real hand played trick by trick with a coach’s notes, then quizzes and a practice game.';
 
-const NAMES = ['You', 'West', 'Partner', 'East'] as const;
-const label = (id: string) => {
-  const c = cardLabel(parseCard(id));
-  return c === 'Benny' ? 'the Benny' : c;
-};
 /** An app route as a link from this page: pages of their own where there is one, else into the app. */
 const href = (route: string) =>
   route === 'rules' ? '/rules/' : route === 'going-alone' ? '/going-alone/' : route === 'guide' ? '/guide/' : `/#${route}`;
@@ -33,100 +25,8 @@ const PARTS: [number, string][] = [
   [0, 'The cards'],
   [4, 'The calling'],
   [8, 'The play'],
-  [LESSONS.length - 1, 'The score'],
+  [FIRST_HAND.lessons.length - 1, 'The score'],
 ];
-
-function list(names: string[]): string {
-  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
-}
-
-/** What the other players did before the coach speaks, in words. */
-function movesText(moves: Move[]): string | null {
-  if (moves.length === 0) return null;
-  if (moves.every((m) => 'bid' in m && m.bid.type === 'pass')) return `${list(moves.map((m) => NAMES[m.seat]))} ${moves.length === 1 ? 'passes' : 'pass'}.`;
-  return moves.map((m) => ('card' in m ? `${NAMES[m.seat]} plays ${label(m.card)}` : `${NAMES[m.seat]} passes`)).join('. ') + '.';
-}
-
-function yourText(l: Lesson): string | null {
-  if (!l.you) return null;
-  if ('card' in l.you) return `You play ${label(l.you.card)}.`;
-  const b = l.you.bid;
-  return b.type === 'pass' ? 'You pass.' : b.type === 'name' ? `You name ${SUIT_NAME[b.suit].toLowerCase()} as trumps.` : null;
-}
-
-function trickText(t: Trick, n: number): string {
-  const plays = t.plays.map((p) => `${NAMES[p.seat]} ${cardLabel(p.card)}`).join(' · ');
-  return `Trick ${n}: ${plays}. ${t.winner === 0 ? 'You win' : `${NAMES[t.winner!]} wins`}.`;
-}
-
-function Walkthrough() {
-  return (
-    <>
-      {LESSONS.map((l, i) => {
-        const part = PARTS.find(([at]) => at === i);
-        const before = movesText(l.before ?? []);
-        const mine = yourText(l);
-        const done = l.review ? tableAt(i, (l.before ?? []).length).play : null;
-        const trick = done && done.tricks.length > 0 ? done.tricks[done.tricks.length - 1]! : null;
-        return (
-          <div key={i} className="fh-step">
-            {part && <h3>{part[1]}</h3>}
-            {i === 2 && (
-              <p className="fh-hand">
-                <strong>Your cards:</strong> <SuitText text={FIRST_DEAL.hands[0]!.map(cardLabel).join(' ')} />
-              </p>
-            )}
-            {before && !trick && (
-              <p className="fh-moves">
-                <SuitText text={before} />
-              </p>
-            )}
-            {trick && (
-              <p className="fh-trick">
-                <SuitText text={trickText(trick, done!.tricks.length)} />
-              </p>
-            )}
-            {l.say
-              .replace(' Your trumps are now sorted to the left of your hand.', '')
-              .split('\n\n')
-              .map((para, k) => (
-                <p key={k}>
-                  <SuitText text={para} />
-                </p>
-              ))}
-            {l.show && <Picture show={l.show} />}
-            {mine && (
-              <p className="fh-you">
-                <SuitText text={mine} />
-              </p>
-            )}
-          </div>
-        );
-      })}
-      <div className="rules-table-wrap">
-        <table className="rules-table why-table">
-          <caption>All four hands, and the kitty</caption>
-          <tbody>
-            {FIRST_DEAL.hands.map((h, s) => (
-              <tr key={s}>
-                <th scope="row">{NAMES[s]}</th>
-                <td>
-                  <SuitText text={h.map(cardLabel).join(' ')} />
-                </td>
-              </tr>
-            ))}
-            <tr>
-              <th scope="row">Kitty</th>
-              <td>
-                <SuitText text={FIRST_DEAL.kitty.map(cardLabel).join(' ')} /> (the {cardLabel(FIRST_DEAL.upcard)} turned up)
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </>
-  );
-}
 
 const TOC: [string, string][] = [
   ['l-why', 'Why Euchre?'],
@@ -182,7 +82,7 @@ function LearnPage() {
             Play this hand yourself
           </a>
         </div>
-        <Walkthrough />
+        <Walkthrough hand={FIRST_HAND} parts={PARTS} />
       </section>
 
       <section id="l-practise" className="rules-section">

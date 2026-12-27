@@ -566,6 +566,7 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .coach-score td { padding: 2px 10px 2px 0; }
 .coach-score td:last-child { font-weight: 700; white-space: nowrap; }
 .tut .hand > div + div { margin-left: -6px; }
+.tut .hand-six > div + div { margin-left: -14px; }
 .tut-suggest .card { box-shadow: 0 0 0 3px var(--gold), 0 4px 10px rgba(0,0,0,.35); transform: translateY(-6px); }
 .tut-suggest-btn { box-shadow: 0 0 0 3px var(--gold); }
 .tut-result { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-weight: 700; text-align: center; }

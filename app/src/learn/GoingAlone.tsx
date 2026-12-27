@@ -4,6 +4,8 @@
 // Every rule here follows EUCHRE_RULES.md ("Going alone", "Making trump", "Scoring"); the advice
 // follows the strategy guide's one-page card.
 
+import type { ReactNode } from 'react';
+
 type Seat = 'You' | 'Partner' | 'Left' | 'Right';
 
 /** A small picture of the table: who plays alone, who sits out. */
@@ -32,9 +34,10 @@ function TableDiagram({ alone, out, dealer, caller, caption }: { alone: Seat[]; 
 
 /**
  * `page`: rendered as propereuchre.com/going-alone/, a page of its own for search engines
- * (scripts/going-alone-page.tsx), with links in place of the app's buttons.
+ * (scripts/going-alone-page.tsx), with links in place of the app's buttons and "Your first loner"
+ * written out (`walkthrough`).
  */
-export function GoingAlone({ onBack, onGo, page = false }: { onBack: () => void; onGo: (route: string) => void; page?: boolean }) {
+export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack: () => void; onGo: (route: string) => void; page?: boolean; walkthrough?: ReactNode }) {
   return (
     <main className="rules why going-alone">
       <header className="rules-bar">
@@ -202,6 +205,22 @@ export function GoingAlone({ onBack, onGo, page = false }: { onBack: () => void;
           </li>
         </ul>
       </section>
+
+      {walkthrough && (
+        <section id="a-loner-hand">
+          <h2>A loner hand, step by step</h2>
+          <p>
+            One real deal, played out with a coach&apos;s notes. You&apos;re the dealer. Your partner sits opposite; West, on your left,
+            and East are your opponents.
+          </p>
+          <div className="guide-page-actions">
+            <a className="btn btn-primary" href="/#first-loner">
+              Play this hand yourself
+            </a>
+          </div>
+          {walkthrough}
+        </section>
+      )}
 
       {page ? (
         <section className="rules-key guide-intro">

@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 // (The note above: the build config also compiles this file, for propereuchre.com/learn/, and needs telling.)
 // The pictures the coach shows in "Your first hand": the pack, the trump ladders and the scoring.
-import type { Show } from './firstHand.ts';
+import type { Show } from './coachedHand.ts';
 import { SuitText } from './SuitText.tsx';
 
 function Mini({ text, note, mine }: { text: string; note?: string; mine?: boolean }) {

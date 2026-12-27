@@ -1,13 +1,13 @@
-// "Your first hand": a guided deal. The coach explains each step; you make your own calls and
-// play your own cards, and the coach steers you if you try something else.
+// A coached hand on the table ("Your first hand", "Your first loner"). The coach explains each step;
+// you make your own calls and play your own cards, and the coach steers you if you try something else.
 import { useEffect, useMemo, useState } from 'react';
 import { cardId, sortHand, SUIT_NAME, SUIT_SYMBOL, type Card, type Suit } from '../../../engine/src/cards.ts';
 import type { Seat } from '../../../engine/src/deal.ts';
-import type { BidAction } from '../../../engine/src/bidding.ts';
+import { sittingOut as sittingOutOf, type BidAction } from '../../../engine/src/bidding.ts';
 import { isLegalPlay, ledSuit } from '../../../engine/src/play.ts';
 import { CardView } from '../ui/CardView.tsx';
 import { actionKey } from './bidding.ts';
-import { FIRST_DEAL, LESSONS, tableAt } from './firstHand.ts';
+import { tableAt, type CoachedHand as Hand } from './coachedHand.ts';
 import { markDone } from './progress.ts';
 import { SuitText } from './SuitText.tsx';
 import { Picture } from './FirstHandPicture.tsx';
@@ -15,26 +15,20 @@ import { Picture } from './FirstHandPicture.tsx';
 const NAMES = ['You', 'West', 'Partner', 'East'] as const;
 const POS = ['bottom', 'left', 'top', 'right'] as const;
 const ONE: Record<Suit, string> = { S: 'spade', H: 'heart', D: 'diamond', C: 'club' };
-/** Where to go after the hand. */
-const NEXT = [
-  { title: 'Rules quiz', blurb: '10 quick questions on the cards, the calling and the scoring.', route: 'quiz/rules' },
-  { title: 'Play a practice game', blurb: 'A real game to 5 against Beginner bots, with my hint on every turn.', route: 'practice' },
-  { title: 'Would you call?', blurb: 'Real hands: order it up, name a suit, or pass?', route: 'quiz/bidding-beginner' },
-  { title: 'Read the rules', blurb: 'Everything in plain language, including going alone.', route: 'rules' },
-];
 /** How long each other player takes, so you can follow the moves. */
 const MOVE_MS = 850;
 
-export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: string) => void }) {
+export function CoachedHand({ hand: script, onBack, onGo }: { hand: Hand; onBack: () => void; onGo: (route: string) => void }) {
+  const { deal, lessons } = script;
   const [step, setStep] = useState(0);
   const [applied, setApplied] = useState(0);
   const [wrong, setWrong] = useState<string | null>(null);
-  const lesson = LESSONS[step]!;
+  const lesson = lessons[step]!;
   const before = lesson.before ?? [];
-  const t = useMemo(() => tableAt(step, applied), [step, applied]);
+  const t = useMemo(() => tableAt(script, step, applied), [script, step, applied]);
   const busy = applied < before.length;
-  const last = step === LESSONS.length - 1;
-  const dealt = step >= 2;
+  const last = step === lessons.length - 1;
+  const dealt = step >= script.dealtFrom;
 
   // The other players move one at a time, then the coach speaks.
   useEffect(() => {
@@ -44,8 +38,8 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
   }, [busy, applied]);
 
   useEffect(() => {
-    if (last) markDone('first-hand');
-  }, [last]);
+    if (last) markDone(script.id);
+  }, [last, script.id]);
 
   const next = () => {
     if (last) return;
@@ -61,7 +55,9 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
 
   const you = busy ? undefined : lesson.you;
   const wantBid = you && 'bid' in you ? you : null;
-  const wantCard = you && 'card' in you ? you : null;
+  // The card to tap: to play, or to throw away after picking up.
+  const discarding = wantBid?.bid.type === 'discard';
+  const wantCard = you && 'card' in you ? you : wantBid?.bid.type === 'discard' ? { card: cardId(wantBid.bid.card), wrong: wantBid.wrong } : null;
 
   const onBid = (a: BidAction) => {
     if (!wantBid) return;
@@ -69,9 +65,9 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
     else setWrong(wantBid.wrong);
   };
   const onCard = (c: Card) => {
-    if (!wantCard || !t.play) return;
+    if (!wantCard) return;
     if (cardId(c) === wantCard.card) return next();
-    if (!isLegalPlay(t.play, c)) {
+    if (t.play && !isLegalPlay(t.play, c)) {
       const led = ledSuit(t.play)!;
       setWrong(`You have a ${ONE[led]}, so you must play one. That's the golden rule: follow suit whenever you can.`);
     } else setWrong(wantCard.wrong);
@@ -88,6 +84,9 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
         : null
     : null;
 
+  const sittingOut = sittingOutOf(t.bidding);
+  const isDealer = deal.dealer === 0;
+
   // What each player last said, shown until the cards are played.
   const said = (seat: Seat): string | null => {
     if (t.play && (t.play.tricks.length > 0 || t.play.current.plays.length > 0)) return null;
@@ -96,7 +95,7 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
     const a = ev.action;
     if (a.type === 'pass') return 'Pass';
     if (a.type === 'name') return SUIT_NAME[a.suit];
-    if (a.type === 'orderUp') return 'Order it up';
+    if (a.type === 'orderUp') return a.alone ? 'Order it up, alone' : 'Order it up';
     return null;
   };
 
@@ -107,9 +106,9 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
           ←
         </button>
         <div className="tut-title">
-          <h1 className="tut-heading">Your first hand</h1>
+          <h1 className="tut-heading">{script.title}</h1>
           <span className="tut-progress">
-            Step {step + 1} of {LESSONS.length}
+            Step {step + 1} of {lessons.length}
           </span>
         </div>
         <div className={`score trump-box ${trump ? '' : 'trump-box-empty'}`} aria-label={trump ? `${SUIT_NAME[trump]} are trumps` : 'No trumps yet'}>
@@ -120,10 +119,11 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
 
       <div className="felt">
         {([1, 2, 3] as Seat[]).map((seat) => (
-          <div key={seat} className={`seat seat-${POS[seat]} ${seat === FIRST_DEAL.dealer ? 'seat-dealer' : ''} ${(t.play ? t.play.turn : t.bidding.turn) === seat && busy ? 'seat-active' : ''}`}>
+          <div key={seat} className={`seat seat-${POS[seat]} ${seat === deal.dealer ? 'seat-dealer' : ''} ${(t.play ? t.play.turn : t.bidding.turn) === seat && busy ? 'seat-active' : ''} ${sittingOut.includes(seat) ? 'seat-out' : ''}`}>
             <div className="seat-name">
               {NAMES[seat]}
-              {seat === FIRST_DEAL.dealer && <span className="chip chip-dealer">Dealer</span>}
+              {seat === deal.dealer && <span className="chip chip-dealer">Dealer</span>}
+              {sittingOut.includes(seat) && <span className="chip chip-out">Sitting out</span>}
             </div>
             <div className="seat-cards">
               {dealt && Array.from({ length: cardsHeld(seat) }, (_, i) => <CardView key={i} faceDown size="small" />)}
@@ -144,8 +144,8 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
               )}
               {last && (
                 <div className="tut-result">
-                  <span className="tut-result-big">+1</span>
-                  <span>point to your team</span>
+                  <span className="tut-result-big">{script.result.big}</span>
+                  <span>{script.result.text}</span>
                 </div>
               )}
               <div className="tricks-count">
@@ -153,13 +153,13 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
               </div>
             </div>
           ) : (
-            dealt && (
+            dealt && !discarding && (
               <div className="kitty">
                 {t.bidding.phase === 'round1' ? (
-                  <CardView card={FIRST_DEAL.upcard} size="table" />
+                  <CardView card={deal.upcard} size="table" />
                 ) : (
                   <div className="turned-down">
-                    <CardView card={FIRST_DEAL.upcard} size="table" dimmed />
+                    <CardView card={deal.upcard} size="table" dimmed />
                     <span>turned down</span>
                   </div>
                 )}
@@ -196,7 +196,7 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
                 <div className="coach-end">
                   <p className="coach-end-title">Where next?</p>
                   <div className="next-list">
-                    {NEXT.map((n, i) => (
+                    {script.next.map((n, i) => (
                       <button key={n.route} type="button" className={`next-item ${i === 0 ? 'next-item-main' : ''}`} onClick={() => onGo(n.route)}>
                         <span className="next-item-title">{n.title}</span>
                         <span className="next-item-blurb">{n.blurb}</span>
@@ -218,11 +218,11 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
         </div>
       </section>
 
-      <div className="hand">
+      <div className={`hand ${hand.length > 5 ? 'hand-six' : ''}`}>
         {dealt &&
           hand.map((c) => {
             const id = cardId(c);
-            const legal = !!wantCard && !!t.play && isLegalPlay(t.play, c);
+            const legal = !!wantCard && (discarding || (!!t.play && isLegalPlay(t.play, c)));
             return (
               <div key={id} className={wantCard?.card === id ? 'tut-suggest' : ''}>
                 <CardView card={c} size="hand" playable={legal} dimmed={!!wantCard && !legal} tapAlways={!!wantCard} onClick={() => onCard(c)} />
@@ -238,8 +238,13 @@ export function FirstHand({ onBack, onGo }: { onBack: () => void; onGo: (route: 
               Pass
             </button>
             <button type="button" className="btn" onClick={() => onBid({ type: 'orderUp', alone: false })}>
-              Order it up
+              {isDealer ? 'Pick it up' : 'Order it up'}
             </button>
+            {actionKey(wantBid.bid) === 'orderUp-alone' && (
+              <button type="button" className="btn btn-alone tut-suggest-btn" onClick={() => onBid({ type: 'orderUp', alone: true })}>
+                {isDealer ? 'Pick it up, alone' : 'Order it up, alone'}
+              </button>
+            )}
           </>
         )}
         {wantBid && t.bidding.phase === 'round2' && (
