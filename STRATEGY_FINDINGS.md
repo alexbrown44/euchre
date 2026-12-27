@@ -795,6 +795,8 @@ The non-dealing team was rechecked in Finding 10.
 
 - **Confirmed: the dealing team should prefer the opposite colour.** That's "against colour" for the dealing team. Next is worse in every row.
 - ✱ **The dealing team needs 3 trumps too.** With 2 trumps, pass in either colour. With 3 in next and no top trump, pass.
+> **Narrowed 27 Dec 2026.** 2 trumps including the Right Bower can be worth naming: see Finding 25.
+
 - **The dealer, last to speak in round two, should pass with 2 trumps** and let the hand be thrown in. A throw-in scores nothing; naming on 2 trumps loses about 0.25–0.9.
 
 The bots were also tested with this round-two rule for the dealing team: 49.8% (±0.2%) over 200,000 games, no gain. They already call close to it, so it's left off.
@@ -1282,6 +1284,48 @@ Scripts: `engine/experiments/defend-alone-three.ts` (the test), `defend-alone-th
 - **The League bot now follows this** (`keepOutsideAce`): it never throws an outside Ace while it holds a lower outside card, except with somebody alone and an opponent known to be out of the Ace's suit. Regular bots already threw their lowest.
 
 Script: `engine/experiments/throw-ace.ts`.
+
+---
+
+## Finding 25: Round two with 2 trumps, for the dealing team
+
+**The question (27 Dec 2026).** Finding 12 says the dealing team should pass in round two with 2 trumps. When the calling quiz was measured again, the simulator preferred to name on 5 of its 7 such hands for the dealer's partner, and on 3 for the dealer. Finding 12 averaged all 2-trump hands together. Are some worth calling?
+
+**The test.** Random deals, called as the league calls. Whenever the dealer's partner or the dealer had a turn in round two with no nameable suit of 3 trumps, each suit holding exactly 2 was played out against passing, on the same cards. Regular bots: 456,000 suits from 4.9 million deals, and as many again with the app's own calls, which agreed. League bots: 10,838, shared evenly over the 19 closest or most promising kinds. Figures are the gain from naming, keeping your partner, with 95% margins.
+
+**The Right Bower and a low trump**
+
+| Seat | Colour | Outside Aces | League | Regular |
+|---|---|---|---:|---:|
+| Dealer's partner | Opposite | none | +0.11 (±0.17) | +0.08 (±0.02) |
+| | | one | **+0.30** (±0.16) | **+0.39** (±0.02) |
+| | | two or more | **+0.38** (±0.16) | **+0.48** (±0.05) |
+| | Next | none | −0.20 (±0.18) | −0.16 (±0.03) |
+| | | one | −0.12 (±0.21) | +0.13 (±0.03) |
+| Dealer | Next | none | **+0.30** (±0.11) | **+0.31** (±0.10) |
+| | | one | **+0.66** (±0.10) | **+0.74** (±0.14) |
+| | Opposite | one | +0.10 (±0.12) | +0.09 (±0.06) |
+| | | two or more | **+0.59** (±0.10) | **+0.57** (±0.10) |
+
+**Other holdings, with one outside Ace unless stated**
+
+| Holding | Dealer's partner, opposite: League | Regular | Dealer, opposite: League | Regular |
+|---|---:|---:|---:|---:|
+| Two top trumps | +0.15 (±0.15) | +0.39 (±0.06) | +0.51 (±0.12) | +0.63 (±0.15) |
+| Left Bower and a low trump | +0.01 (±0.20) | +0.11 (±0.03) | −0.39 (±0.14) | −0.30 (±0.06) |
+| Benny and a low trump | −0.19 (±0.15) | −0.16 (±0.03) | not tested | too few |
+| Two low trumps (no Ace of trumps) | not tested | −0.07 (±0.03) | not tested | −0.99 (±0.07) |
+
+**Conclusions**
+- **Dealer's partner: name the opposite colour with the Right Bower, one more trump and an outside Ace.** Next still needs 3.
+- **Dealer: with the Right Bower and one more, name next,** Ace or not. In the opposite colour it needs an outside Ace. With only one Ace and outside cards in three suits, pass (League −0.11 ±0.22, Regular −0.18 ±0.11).
+- **The Benny and a low trump should pass.** Passing scores well with it, because it wins a trick in defence too.
+- **Finding 12 still holds for the rest:** 2 trumps lose on average, and by a lot with low ones.
+- **Rare hands:** about 1 deal in 170 for the dealer's partner and 1 in 1,300 for the dealer.
+- **The quiz:** the rule fits 2 of the 3 dealer hands that raised the question (the third has one Ace and outside cards in three suits), but only 1 of the 5 for the dealer's partner. The other 4 have no Right Bower, so the guide still says pass there.
+- **The bots are unchanged.** Whether they'd win more games calling this way hasn't been tested.
+
+Scripts: `engine/experiments/round2-two-trumps.ts` (the test), `round2-two-trumps-sum.ts` (grouping).
 
 ---
 

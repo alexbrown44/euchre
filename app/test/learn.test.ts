@@ -189,3 +189,23 @@ test('the after-call bank records the written guide\'s choice', () => {
   const bank = JSON.parse(readFileSync(new URL('../src/learn/data/after-call-bank.json', import.meta.url), 'utf8')) as BankQuestion[];
   for (const q of bank) assert.equal(actionKey(q.guide), actionKey(guideChoice(q)), q.id);
 });
+
+test('round two with 2 trumps (Finding 25): the dealing team names with the Right Bower', () => {
+  const says = (role: 'partner' | 'dealer', hand: string) => actionKey(guideChoice({
+    id: 't', level: 'seasoned', dealer: 0, seat: role === 'dealer' ? 0 : 2, phase: 'round2', hand: hand.split(' '), upcard: '9S',
+    history: [], guide: { type: 'pass' }, samples: 0, options: [],
+  } as BankQuestion));
+  const cases: [string, string, string][] = [ // spades turned down: clubs is next, hearts and diamonds the opposite colour
+    ['JH 9H AC KS 10S', 'name-H', 'name-H'], // Right + 1 in the opposite colour, with an Ace
+    ['JH 9H KC KS 10S', 'pass', 'pass'], // no Ace
+    ['JH 9H AC KS 10D', 'name-H', 'pass'], // one Ace, outside cards in three suits
+    ['JH 9H AC AS 10D', 'name-H', 'name-H'], // two Aces, three suits
+    ['JC 9C KH QH 10D', 'pass', 'name-C'], // Right + 1 in next, no Ace: only the dealer
+    ['JD 9H AC KS 10S', 'pass', 'pass'], // the Left Bower isn't enough
+    ['BENNY 9H AC KS 10S', 'pass', 'pass'], // nor is the Benny
+  ];
+  for (const [hand, partner, dealer] of cases) {
+    assert.equal(says('partner', hand), partner, `${hand}, dealer's partner`);
+    assert.equal(says('dealer', hand), dealer, `${hand}, dealer`);
+  }
+});

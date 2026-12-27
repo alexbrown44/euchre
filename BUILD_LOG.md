@@ -16,8 +16,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | **Commits** | 224, on 29 different days (to 27 Dec) |
 | **Code** | About 18,900 lines: game engine 2,230, experiments and scripts 6,530, app 8,330, tests 1,810 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
-| **Tests** | 99 engine tests and 49 app tests, all passing |
-| **Experiments** | 24 strategy findings; 57 experiment scripts; over 25 million simulated hands |
+| **Tests** | 99 engine tests and 50 app tests, all passing |
+| **Experiments** | 25 strategy findings; 59 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
 ## The tools
@@ -413,6 +413,9 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Alex's principle:** the bots shouldn't make plays that look wrong at the table, even when they cost nothing. So the rule also covers loner hands, and it went in without a whole-games test, at Alex's request.
    - **Checked** with an automatic test, and on 1,689 fresh hands with the app's own bot: 2,617 chances, no Ace thrown with four players, and 8 with somebody alone, where the exception allows it.
 166. **Throwing off, in the guide (Finding 24)** (27 Dec). The guide had nothing on what to throw off in ordinary hands, and said it "hardly matters" against a loner. The test behind the bots' new Ace rule gave an answer: throw your lowest outside card and keep your Aces, worth 0.14 points a time with four players (0.22 on the first trick) and about 0.2 against a loner. The older loner test (Finding 14) had never looked at Aces separately, so its line was too broad. Alex approved the wording. It's on the one-page card, in a new part of Card play, and in the loner section, with the exception when the loner is known to be out of the Ace's suit. The PDF was rebuilt to match.
+167. **Two trumps in round two (Finding 25)** (27 Dec). Following up the pattern from step 164, a new experiment (`round2-two-trumps.ts`) tested every 2-trump hand for the dealer's partner and the dealer: 456,000 with Regular bots and 10,838 with League bots, shared evenly over the 19 closest or most promising kinds. "Pass with 2" holds for most, but not with the Right Bower. The dealer's partner should name the opposite colour with the Right Bower, one more trump and an outside Ace (about +0.3); the dealer should name next with the Right Bower and one more (+0.3, or +0.7 with an Ace), or the opposite colour with an Ace as well, unless it's a single Ace and three outside suits. The Benny with a low trump should pass: it's worth more in defence.
+   - **In the app:** Alex approved the wording. The guide, the quiz's "guide says" and the practice game's coach follow the new rule; 4 more quiz hands now agree with the simulator. The PDF was rebuilt.
+   - **Not changed:** the bots still call as before, so Your record's comparison with the League bot does too.
 
 ---
 
@@ -441,7 +444,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, five coached hands (Your first hand, Defending with your partner, and going alone three ways: as the dealer, not the dealer, and defending alone), Going alone, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
-- The strategy guide with 24 findings, as a document and a PDF. The newest, Finding 24, says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
+- The strategy guide with 25 findings, as a document and a PDF. The newest, Finding 25, lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
 
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.
@@ -469,13 +472,14 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 2. **Play with others online (after that):** private rooms with a code or link, nicknames, no accounts, and bots in empty seats; then covering for players who drop out; then extras such as rematches and league nights. Needs a small server that shows each player only their own cards; hosting prices to check first.
 3. **The bots as dealer (from step 147, left for now):** stop them picking up with the Benny and one other trump, tested over whole games first; and test the Right Bower + 1 with three outside suits properly before changing the guide's "pass".
 4. **The bots defending alone (from step 163):** they decide by a points score, not the guide's new rule. Test whether the rule wins more games.
-5. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-6. **Search:** (all 5 pages indexed with titles and logo) check the Queries list with positions in early to mid January, watching the Cornish and Benny searches, and whether the hands on /going-alone/ and /learn/ bring more clicks; ask Cornish sites (the league, pubs) for links; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
-7. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
-8. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
-9. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
-10. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
-11. **Apple's App Store (an idea, not decided):** first, 5 to 10 league players try it for a few weeks; go further only if they keep playing or ask for an app (step 151).
+5. **The bots naming on 2 trumps (from step 167):** test whether they win more games calling round two by Finding 25.
+6. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
+7. **Search:** (all 5 pages indexed with titles and logo) check the Queries list with positions in early to mid January, watching the Cornish and Benny searches, and whether the hands on /going-alone/ and /learn/ bring more clicks; ask Cornish sites (the league, pubs) for links; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
+8. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
+9. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
+10. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
+11. **The book (on hold, 2 Dec):** the outline and a finished sample chapter (Chapter 4, The rules) are done, in a private repository. When it restarts: Alex reviews the chapter's wording, then the page breaks are tightened, then the next chapters are written.
+12. **Apple's App Store (an idea, not decided):** first, 5 to 10 league players try it for a few weeks; go further only if they keep playing or ask for an app (step 151).
 
 ---
 

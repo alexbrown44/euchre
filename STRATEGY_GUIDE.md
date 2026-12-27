@@ -53,8 +53,8 @@ Every number in this guide is an **average** over many hands that share the feat
 | Who | Name a suit with… |
 |---|---|
 | **Non-dealing team** | **3 trumps in next**, or **2 in next plus an off-suit Ace**. The opposite colour needs 3 including a top trump. |
-| **Dealer's partner** | **3 trumps, preferably the opposite colour.** Next only with 3 including a top trump. Pass with 2. |
-| **Dealer, last to speak** | 3 trumps: next with an off-suit Ace; the opposite colour with a top trump, or with one outside suit and its Ace. **Pass with 2** and let it be thrown in. |
+| **Dealer's partner** | **3 trumps, preferably the opposite colour.** Next only with 3 including a top trump. Pass with 2, unless you have the Right Bower and one more in the opposite colour, plus an off-suit Ace. |
+| **Dealer, last to speak** | 3 trumps: next with an off-suit Ace; the opposite colour with a top trump, or with one outside suit and its Ace. **Pass with 2**, unless one is the Right Bower: then name next, or the opposite colour if you also have an off-suit Ace. |
 
 **Go alone in round two** with **4+ trumps including a top trump**, or **3 trumps including two top trumps plus an off-suit Ace**. Otherwise keep your partner. **(F20)**
 
@@ -230,15 +230,18 @@ The dealer names trumps before seeing their cards, then picks up their hand and 
 ### Dealing team, dealer's partner: against colour (avoid next)
 - **Prefer the opposite colour.** Next is worse in every hand tested. That's "against colour" for the dealing team, and the data backs the league wisdom. **(F2, F12)**
   - **Likely why (untested):** this is the mirror image of the non-dealing team. Your partner turned that colour down, which hints your team is short in it, and the opponents may be strong in it.
-- **2 trumps: pass** in either colour.
+- **2 trumps: pass,** with one exception. **Name the opposite colour with the Right Bower, one more trump and an off-suit Ace** (about +0.3). **(F12, F25)**
+  - **Likely why (untested):** the Right Bower and the Ace are two likely tricks, so your side needs only one more.
 - **3 trumps in the opposite colour: name it** (+0.29 with no top trump, +0.44 to +0.48 with one).
 - **3 trumps in next: only with a top trump** (+0.12 to +0.32). With no top trump, pass.
 - **4+ trumps: name it** in either colour.
 
 ### The dealer, last to speak
 If it's come all the way round, passing means a **throw-in** (no score).
-- **2 trumps: pass** and let it be thrown in. Naming on 2 loses about 0.25–0.9. **(F12)**
+- **2 trumps: usually pass** and let it be thrown in. Naming on 2 loses about 0.25–0.9 on average. **(F12)**
   - **Why:** a throw-in scores 0 for both teams, while naming on 2 trumps loses on average. Zero is the better result.
+- **The exception is the Right Bower and one more:** name next (+0.3, or +0.7 with an off-suit Ace), or the opposite colour with an off-suit Ace (+0.1 with one Ace, +0.6 with two). **(F25)**
+  - With only one Ace and your outside cards in three different suits, pass in the opposite colour.
 - **3 trumps with a top trump: name it** (+0.32 in the opposite colour). **(F12)**
 - **3 weak trumps (like Q-10-9):** **(F15)**
   - **Next:** name it if you hold an **off-suit Ace** (+0.23 to +0.61). Otherwise pass.

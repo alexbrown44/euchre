@@ -9,13 +9,13 @@ A choice counts as right if it is the best, or within 0.05 points a hand of it (
 | Questions | 61 | 108 |
 | Answer is a call | 34 | 71 |
 | Answer is alone | 17 | 22 |
-| The guide's rule of thumb gets it wrong | 0 | 30 |
+| The guide's rule of thumb gets it wrong | 0 | 26 |
 
 All the questions were measured again on 27 December 2026 with the current League bots, on 100 to 600 deals each.
 
 If an answer looks wrong for our league, note its number and I'll look at it.
 
-**Where the guide's rule of thumb and the simulator disagree** (worth a look, both for the quiz and for the guide): Q6, Q7, Q8, Q11, Q12, Q17, Q20, Q36, Q37, Q42, Q44, Q46, Q47, Q50, Q51, Q52, Q55, Q57, Q58, Q59, Q61, Q65, Q73, Q77, Q79, Q82, Q83, Q84, Q87, Q89, Q91, Q93, Q94, Q96, Q99, Q106, Q107.
+**Where the guide's rule of thumb and the simulator disagree** (worth a look, both for the quiz and for the guide): Q6, Q7, Q8, Q11, Q12, Q17, Q20, Q36, Q37, Q42, Q44, Q46, Q47, Q50, Q52, Q55, Q57, Q58, Q59, Q61, Q65, Q73, Q77, Q79, Q82, Q83, Q87, Q89, Q93, Q94, Q99, Q106, Q107.
 
 ## Starter questions
 
@@ -1109,7 +1109,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With diamonds as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
 - **Answer:** Spades ♠ · guide's rule: Pass (**differs**) · guide section: Dealing team, dealer's partner: against colour (avoid next)
 
-> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Spades ♠**.
+> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2, unless you have the Right Bower and one more in the opposite colour, plus an off-suit Ace. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Spades ♠**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -1163,7 +1163,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With clubs as trumps you'd have 2 trumps, and an off-suit Ace.
 - **Answer:** Clubs ♣ · guide's rule: Pass (**differs**) · guide section: Dealing team, dealer's partner: against colour (avoid next)
 
-> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Clubs ♣**.
+> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2, unless you have the Right Bower and one more in the opposite colour, plus an off-suit Ace. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Clubs ♣**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -1659,7 +1659,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With hearts as trumps you'd have 2 trumps, and an off-suit Ace.
 - **Answer:** Hearts ♥ · guide's rule: Pass (**differs**) · guide section: Dealing team, dealer's partner: against colour (avoid next)
 
-> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Hearts ♥**.
+> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2, unless you have the Right Bower and one more in the opposite colour, plus an off-suit Ace. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Hearts ♥**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -1683,16 +1683,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - **Your hand:** 9♥ A♦ Q♦ A♣ J♣ · **Turned down:** K♥ · **Calls so far:** East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
 - With diamonds as trumps you'd have 2 trumps, and an off-suit Ace.
 - With clubs as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
-- **Answer:** Clubs ♣ · guide's rule: Pass (**differs**) · guide section: Dealing team, dealer's partner: against colour (avoid next)
-
-> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Clubs ♣**.
->
-> **Why they can differ:**
-> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
-> - Your off-suit Ace is likely a trick of its own on top of your trumps.
-> - You're void in spades, so you can trump in early when it is led.
-> - The calls so far are evidence. 5 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
-> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+- **Answer:** Clubs ♣ · guide's rule: Clubs ♣ · guide section: Dealing team, dealer's partner: against colour (avoid next)
 
 | Choice | Points a hand | |
 |---|---:|---|
@@ -1835,7 +1826,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With diamonds as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
 - **Answer:** Diamonds ♦ · guide's rule: Pass (**differs**) · guide section: Dealing team, dealer's partner: against colour (avoid next)
 
-> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Diamonds ♦**.
+> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2, unless you have the Right Bower and one more in the opposite colour, plus an off-suit Ace. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Diamonds ♦**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -1961,7 +1952,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With spades as trumps you'd have 2 trumps (including the Benny and the Right Bower), and no off-suit Ace.
 - **Answer:** Pass · guide's rule: Diamonds ♦ (**differs**; league players back the guide, so it counts as right) · guide section: Dealing team, dealer's partner: against colour (avoid next)
 
-> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Diamonds ♦**. *Simulator, for this exact hand:* **Pass**.
+> **Two views.** *Guide's rule of thumb:* Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2, unless you have the Right Bower and one more in the opposite colour, plus an off-suit Ace. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Diamonds ♦**. *Simulator, for this exact hand:* **Pass**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -2136,7 +2127,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - **Your hand:** Q♠ J♥ J♦ A♣ J♣ · **Turned down:** 9♣ · **Calls so far:** East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
 - With spades as trumps you'd have 2 trumps (including the Left Bower), and an off-suit Ace.
 - With hearts as trumps you'd have 2 trumps (including the Right Bower and the Left Bower), and an off-suit Ace.
-- **Answer:** Diamonds ♦ · guide's rule: Pass · guide section: Dealing team, dealer's partner: against colour (avoid next)
+- **Answer:** Diamonds ♦ · guide's rule: Hearts ♥ · guide section: Dealing team, dealer's partner: against colour (avoid next)
 
 | Choice | Points a hand | |
 |---|---:|---|
@@ -2291,15 +2282,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - **Your hand:** A♠ 10♠ 9♠ Q♥ J♥ · **Turned down:** Q♣ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
 - With spades as trumps you'd have 3 trumps, and no off-suit Ace.
 - With hearts as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
-- **Answer:** Spades ♠ · guide's rule: Pass (**differs**) · guide section: The dealer, last to speak
-
-> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Spades ♠**.
->
-> **Why they can differ:**
-> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
-> - You're void in diamonds and clubs, so you can trump in early when they are led.
-> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
-> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+- **Answer:** Spades ♠ · guide's rule: Hearts ♥ · guide section: The dealer, last to speak
 
 | Choice | Points a hand | |
 |---|---:|---|
@@ -2351,7 +2334,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With clubs as trumps you'd have 2 trumps (including the Right Bower and the Left Bower), and an off-suit Ace.
 - **Answer:** Spades ♠ · guide's rule: Spades ♠, alone (**differs**) · guide section: The dealer, last to speak
 
-> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Spades ♠, alone**. *Simulator, for this exact hand:* **Spades ♠**.
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2, unless one is the Right Bower: then name next, or the opposite colour if you also have an off-suit Ace (but pass with only one Ace and your outside cards in three suits). Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Spades ♠, alone**. *Simulator, for this exact hand:* **Spades ♠**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -2392,7 +2375,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With spades as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
 - **Answer:** Pass · guide's rule: Clubs ♣ (**differs**) · guide section: The dealer, last to speak
 
-> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Clubs ♣**. *Simulator, for this exact hand:* **Pass**.
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2, unless one is the Right Bower: then name next, or the opposite colour if you also have an off-suit Ace (but pass with only one Ace and your outside cards in three suits). Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Clubs ♣**. *Simulator, for this exact hand:* **Pass**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -2433,16 +2416,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - **Your hand:** Q♠ K♥ J♥ A♣ 9♣ · **Turned down:** K♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
 - With hearts as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
 - With clubs as trumps you'd have 2 trumps, and no off-suit Ace.
-- **Answer:** Hearts ♥ · guide's rule: Pass (**differs**) · guide section: The dealer, last to speak
-
-> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Hearts ♥**.
->
-> **Why they can differ:**
-> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
-> - Your off-suit Ace is likely a trick of its own on top of your trumps.
-> - You're void in diamonds, so you can trump in early when it is led.
-> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
-> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+- **Answer:** Hearts ♥ · guide's rule: Hearts ♥ · guide section: The dealer, last to speak
 
 | Choice | Points a hand | |
 |---|---:|---|
@@ -2478,7 +2452,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With clubs as trumps you'd have 2 trumps (including the Right Bower), and an off-suit Ace.
 - **Answer:** Clubs ♣ · guide's rule: Pass (**differs**) · guide section: The dealer, last to speak
 
-> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Clubs ♣**.
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2, unless one is the Right Bower: then name next, or the opposite colour if you also have an off-suit Ace (but pass with only one Ace and your outside cards in three suits). Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Clubs ♣**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -2503,7 +2477,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With hearts as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
 - **Answer:** Pass · guide's rule: Spades ♠ (**differs**) · guide section: The dealer, last to speak
 
-> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Spades ♠**. *Simulator, for this exact hand:* **Pass**.
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2, unless one is the Right Bower: then name next, or the opposite colour if you also have an off-suit Ace (but pass with only one Ace and your outside cards in three suits). Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Spades ♠**. *Simulator, for this exact hand:* **Pass**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
@@ -2543,15 +2517,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - **Your hand:** Q♥ J♥ 9♦ K♣ J♣ · **Turned down:** A♠ · **Calls so far:** West: Pass, Partner: Pass, East: Pass, You: Pass, West: Pass, Partner: Pass, East: Pass
 - With hearts as trumps you'd have 2 trumps (including the Right Bower), and no off-suit Ace.
 - With diamonds as trumps you'd have 2 trumps (including the Left Bower), and no off-suit Ace.
-- **Answer:** Clubs ♣ · guide's rule: Pass (**differs**) · guide section: The dealer, last to speak
-
-> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Pass**. *Simulator, for this exact hand:* **Clubs ♣**.
->
-> **Why they can differ:**
-> - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.
-> - You're void in spades, so you can trump in early when it is led.
-> - The calls so far are evidence. 7 players have already spoken, and the simulator only deals the hidden cards in ways that fit what they did; the rule of thumb ignores what the others said.
-> - The simulator's bots play the hand out well but not perfectly, so a small edge may partly reflect how they play.
+- **Answer:** Clubs ♣ · guide's rule: Clubs ♣ · guide section: The dealer, last to speak
 
 | Choice | Points a hand | |
 |---|---:|---|
@@ -2604,7 +2570,7 @@ If an answer looks wrong for our league, note its number and I'll look at it.
 - With spades as trumps you'd have 2 trumps (including the Left Bower and the Right Bower), and an off-suit Ace.
 - **Answer:** Clubs ♣ · guide's rule: Clubs ♣, alone (**differs**) · guide section: The dealer, last to speak
 
-> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in. Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Clubs ♣, alone**. *Simulator, for this exact hand:* **Clubs ♣**.
+> **Two views.** *Guide's rule of thumb:* With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2, unless one is the Right Bower: then name next, or the opposite colour if you also have an off-suit Ace (but pass with only one Ace and your outside cards in three suits). Go alone in round two with 4+ trumps including a top trump (the Benny or a Bower), or 3 trumps including two top trumps plus an off-suit Ace. Otherwise keep your partner. It points to **Clubs ♣, alone**. *Simulator, for this exact hand:* **Clubs ♣**.
 >
 > **Why they can differ:**
 > - A rule of thumb sorts hands by a few things you can count at a glance (trumps, top trumps, off-suit Aces) and gives the answer that pays best on average for that kind of hand. The simulator answers for this exact hand, so a hand with something unusual about it can land on the other side of the line.

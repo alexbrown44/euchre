@@ -247,8 +247,8 @@ const RULE_ROUND1: Record<Role, string> = {
 const RULE_ROUND2: Record<Role, string> = {
   left: 'Name next with 3 trumps, or 2 in next plus an off-suit Ace; the opposite colour needs 3 including a top trump.',
   right: 'Name next with 3 trumps, or 2 in next plus an off-suit Ace; the opposite colour needs 3 including a top trump.',
-  dealersPartner: 'Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2.',
-  dealer: 'With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2 and let it be thrown in.',
+  dealersPartner: 'Name with 3 trumps, preferably the opposite colour; next only with 3 including a top trump. Pass with 2, unless you have the Right Bower and one more in the opposite colour, plus an off-suit Ace.',
+  dealer: 'With 3 trumps, name next if you have an off-suit Ace, or the opposite colour with a top trump (or one outside suit and its Ace). Pass with 2, unless one is the Right Bower: then name next, or the opposite colour if you also have an off-suit Ace (but pass with only one Ace and your outside cards in three suits).',
 };
 
 /** The guide's rule of thumb for this seat and round, in a sentence or two. */
@@ -354,8 +354,9 @@ export function guideChoice(q: BankQuestion): BidAction {
     let ok: boolean;
     if (h.n >= 4) ok = true;
     else if (role === 'left' || role === 'right') ok = isNext ? h.n >= 3 || (h.n === 2 && h.aces >= 1) : h.n >= 3 && h.top >= 1;
-    else if (role === 'dealersPartner') ok = h.n >= 3 && (!isNext || h.top >= 1);
-    else ok = h.n >= 3 && (h.top >= 1 || (isNext ? h.aces >= 1 : h.oneSuitWithAce));
+    else if (role === 'dealersPartner') ok = (h.n >= 3 && (!isNext || h.top >= 1)) || (h.n === 2 && !isNext && h.right && h.aces >= 1); // Finding 25
+    else ok = (h.n >= 3 && (h.top >= 1 || (isNext ? h.aces >= 1 : h.oneSuitWithAce)))
+      || (h.n === 2 && h.right && (isNext || h.aces >= 2 || (h.aces === 1 && h.outsideSuits < 3))); // Finding 25
     if (!ok) continue;
     // More trumps first, then top trumps, then the colour each seat prefers.
     const prefersNext = role !== 'dealersPartner';
