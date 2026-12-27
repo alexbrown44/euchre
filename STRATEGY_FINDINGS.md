@@ -1323,9 +1323,10 @@ Script: `engine/experiments/throw-ace.ts`.
 - **Finding 12 still holds for the rest:** 2 trumps lose on average, and by a lot with low ones.
 - **Rare hands:** about 1 deal in 170 for the dealer's partner and 1 in 1,300 for the dealer.
 - **The quiz:** the rule fits 2 of the 3 dealer hands that raised the question (the third has one Ace and outside cards in three suits), but only 1 of the 5 for the dealer's partner. The other 4 have no Right Bower, so the guide still says pass there.
-- **The bots are unchanged.** Whether they'd win more games calling this way hasn't been tested.
+- **The Regular and League bots follow it** (27 Dec 2026, `finding25`). Over 4.3 million deals they now agree with the guide on all 27,000 hands where it names on 2 trumps, and no other call changed. They already agreed on 93%: 1,792 calls changed, nearly all from naming a different suit. Those gained +0.20 (±0.10) each with Regular play and +0.59 (±0.25) with League play. Too rare to measure in games won.
+- **Still different from the guide:** on 2 trumps the bots also name on about half the dealing-team hands where the guide passes, because they go by a strength score. For the dealer that loses 0.63 (±0.03) a time with Regular play and 0.82 (±0.47) with League play (8,257 and 38 hands). For the dealer's partner it's mixed: with the Benny it loses 0.16 (±0.02) with Regular play; without it, it gains 0.16 (±0.01) with Regular play, and League play is unclear (−0.12 ±0.24, 301 hands). Not changed.
 
-Scripts: `engine/experiments/round2-two-trumps.ts` (the test), `round2-two-trumps-sum.ts` (grouping).
+Scripts: `engine/experiments/round2-two-trumps.ts` (the test), `round2-two-trumps-sum.ts` (grouping), `bots-two-trumps.ts` (the bots with and without the rule).
 
 ---
 

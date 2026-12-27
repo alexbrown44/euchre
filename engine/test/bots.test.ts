@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { cardId, parseCard, parseCards } from '../src/cards.ts';
 import { createRng } from '../src/rng.ts';
 import { playGame, randomAgent, type Agent } from '../src/game.ts';
-import { ruleBot, scoreSituation } from '../src/bots/ruleBot.ts';
+import { LEAGUE_RULE_PARAMS, round2TwoTrumpSuit, ruleBot, scoreSituation } from '../src/bots/ruleBot.ts';
 import { bennyDealerShouldGoAlone, chooseDiscard, dealerShouldGoAlone, features, handShape, strength } from '../src/bots/evaluate.ts';
 
 test('strength: more and higher trump scores higher', () => {
@@ -205,4 +205,23 @@ test('Benny turned up (Finding 19): the dealer goes alone with 4+ trumps, 3 with
   assert.equal(alone('BENNY JH JD QS KC'), true, 'Benny and both Bowers');
   assert.equal(alone('BENNY JH 9H KS QS'), false, '3 trumps, one Bower, no Ace');
   assert.equal(alone('BENNY JH AS AC QS'), false, '2 trumps, even with Aces');
+});
+
+test('round two on 2 trumps (Finding 25): the dealing team names with the Right Bower', () => {
+  const bot = ruleBot();
+  const view = (seat: 0 | 2, hand: string) => ({ // seat 0 deals; spades turned down, so clubs is next
+    seat, dealer: 0 as const, phase: 'round2' as const, upcard: parseCard('9S'), hand: parseCards(hand),
+    history: [], trump: null, maker: null, makerLoner: null, loneDefender: null,
+    legal: [{ type: 'pass' as const }, ...(['H', 'D', 'C'] as const).flatMap((suit) => [false, true].map((alone) => ({ type: 'name' as const, suit, alone })))],
+    score: [0, 0] as const, target: 10,
+  });
+  const name = (suit: 'H' | 'C') => ({ type: 'name', suit, alone: false });
+  assert.deepEqual(bot.bid(view(2, 'JH 9H AC KS 10S')), name('H'), "partner: opposite colour with an Ace");
+  assert.deepEqual(bot.bid(view(2, 'JC 9C KH QH 10D')), { type: 'pass' }, 'partner: not in next');
+  assert.deepEqual(bot.bid(view(0, 'JC 9C KH QH 10D')), name('C'), 'dealer: next without an Ace');
+  assert.deepEqual(bot.bid(view(0, 'JH 9H AC KS 10S')), name('H'), 'dealer: opposite colour with an Ace');
+  // The rule doesn't choose this one. (The bot still names on it by strength, as it did before Finding 25.)
+  assert.equal(round2TwoTrumpSuit(parseCards('JH 9H AC KS 10D'), 'S', true), null, 'dealer: one Ace and three outside suits');
+  assert.equal(round2TwoTrumpSuit(parseCards('JH 9H KH AC 10S'), 'S', true), null, '3 trumps: the usual rules');
+  assert.equal(LEAGUE_RULE_PARAMS.finding25, false, "the league's callers don't play it");
 });

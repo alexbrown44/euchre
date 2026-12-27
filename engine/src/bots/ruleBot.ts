@@ -5,7 +5,7 @@
 //
 // The thresholds are deliberately adjustable: experiments test which values win most.
 
-import { SUITS, isTrump, sameColourSuit, trumpRank, type Card, type Suit } from '../cards.ts';
+import { SUITS, effectiveSuit, isTrump, sameColourSuit, trumpRank, type Card, type Suit } from '../cards.ts';
 import { leftOf, partnerOf, teamOf, type Seat } from '../deal.ts';
 import type { BidAction } from '../bidding.ts';
 import type { Agent, BidView, PlayView } from '../game.ts';
@@ -118,6 +118,11 @@ export interface RuleBotParams {
    * Defaults to false.
    */
   lonerBestOutside?: boolean;
+  /**
+   * Round two for the dealing team with no suit of 3 trumps (Finding 25, 27 Dec 2026): name a suit held
+   * as the Right Bower and one more (round2TwoTrumpSuit). Defaults to false.
+   */
+  finding25?: boolean;
 }
 
 export type SeatRole = 'left' | 'dealersPartner' | 'right' | 'dealer';
@@ -228,7 +233,11 @@ export const LEAGUE_V3_PARAMS: RuleBotParams = {
  * "at least 3 big trumps and one suit outside". Beats LEAGUE_V3_PARAMS 51.0% (±0.5);
  * makers go alone in about 1 hand in 8.
  */
-export const LEAGUE_RULE_PARAMS: RuleBotParams = { ...LEAGUE_V3_PARAMS, dealerAloneRule: 'league' };
+export const LEAGUE_RULE_PARAMS: RuleBotParams = {
+  ...LEAGUE_V3_PARAMS,
+  dealerAloneRule: 'league',
+  finding25: false, // stated, or ruleBot() would take it from DEFAULT_PARAMS: the league doesn't play it
+};
 
 /**
  * Strongest settings: after-call tuned, with the dealer's loner decided by hand shape
@@ -279,6 +288,9 @@ export const DEFAULT_PARAMS: RuleBotParams = {
   // Outside leads (26 Dec 2026): a loner without a sure outside card leads their best, not their
   // lowest: +0.30 a time, too rare to show over whole games (49.98% ±0.13 of 600,000).
   lonerBestOutside: true,
+  // Finding 25 (27 Dec 2026): the dealing team names on 2 trumps in round two with the Right Bower, as the
+  // guide says. Worth +0.1 to +0.7 a time, but about 1 deal in 160.
+  finding25: true,
 };
 
 /**
@@ -451,6 +463,10 @@ function bid(v: BidView, p: RuleBotParams): BidAction {
       const banned = up.kind === 'suited' ? up.suit : null;
       const nonDealerTeam = teamOf(v.seat) !== teamOf(v.dealer);
       const t = p.round2[seatRole(v.seat, v.dealer)];
+      if (p.finding25 && banned && !nonDealerTeam) {
+        const suit = round2TwoTrumpSuit(v.hand, banned, v.seat === v.dealer);
+        if (suit) return { type: 'name', suit, alone: false };
+      }
       let best: { suit: Suit; score: number } | null = null;
       for (const suit of SUITS) {
         if (suit === banned) continue;
@@ -622,6 +638,31 @@ export function round2ShouldGoAlone(hand: readonly Card[], trump: Suit): boolean
   if (trumps.length >= 4) return tops >= 1;
   if (trumps.length === 3) return tops >= 2 && offAce;
   return false;
+}
+
+/**
+ * Finding 25: the suit the dealing team should name in round two on 2 trumps, if any. Only with no suit
+ * of 3 or more. The dealer's partner needs the Right Bower and one more in the opposite colour, and an
+ * off-suit Ace. The dealer needs the Right Bower and one more: in next, or in the opposite colour with an
+ * off-suit Ace (two if the outside cards are in three suits).
+ */
+export function round2TwoTrumpSuit(hand: readonly Card[], turnedDown: Suit, isDealer: boolean): Suit | null {
+  const suits = SUITS.filter((s) => s !== turnedDown).map((s) => ({ s, trumps: hand.filter((c) => isTrump(c, s)) }));
+  if (suits.some((x) => x.trumps.length >= 3)) return null;
+  const next = sameColourSuit(turnedDown);
+  let best: { s: Suit; score: number } | null = null;
+  for (const { s, trumps } of suits) {
+    if (trumps.length !== 2 || !trumps.some((c) => trumpRank(c, s) === 7)) continue;
+    const outside = hand.filter((c) => !isTrump(c, s));
+    const aces = outside.filter((c) => c.kind === 'suited' && c.rank === 'A').length;
+    const outsideSuits = new Set(outside.map((c) => effectiveSuit(c, s))).size;
+    const ok = isDealer ? s === next || aces >= 2 || (aces === 1 && outsideSuits < 3) : s !== next && aces >= 1;
+    if (!ok) continue;
+    // More top trumps first, then the colour each seat prefers, as the guide does.
+    const score = trumps.filter((c) => trumpRank(c, s) >= 6).length * 3 + ((s === next) === isDealer ? 1 : 0);
+    if (!best || score > best.score) best = { s, score };
+  }
+  return best ? best.s : null;
 }
 
 /** Finding 18: should the maker's partner drop the maker and go alone (nobody else alone)? */
