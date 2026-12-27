@@ -90,12 +90,12 @@ export function CoachedHand({ hand: script, onBack, onGo }: { hand: Hand; onBack
   // What each player last said, shown until the cards are played.
   const said = (seat: Seat): string | null => {
     if (t.play && (t.play.tricks.length > 0 || t.play.current.plays.length > 0)) return null;
-    const ev = [...t.bidding.history].reverse().find((e) => e.seat === seat);
+    const ev = [...t.bidding.history].reverse().find((e) => e.seat === seat && e.action.type !== 'discard');
     if (!ev) return null;
     const a = ev.action;
     if (a.type === 'pass') return 'Pass';
     if (a.type === 'name') return `${SUIT_NAME[a.suit]}${a.alone ? ', alone' : ''}`;
-    if (a.type === 'orderUp') return a.alone ? 'Order it up, alone' : 'Order it up';
+    if (a.type === 'orderUp') return `${seat === deal.dealer ? 'Pick it up' : 'Order it up'}${a.alone ? ', alone' : ''}`;
     return null;
   };
 
@@ -153,7 +153,7 @@ export function CoachedHand({ hand: script, onBack, onGo }: { hand: Hand; onBack
               </div>
             </div>
           ) : (
-            dealt && !discarding && (
+            dealt && t.bidding.phase !== 'discard' && (
               <div className="kitty">
                 {t.bidding.phase === 'round1' ? (
                   <CardView card={deal.upcard} size="table" />

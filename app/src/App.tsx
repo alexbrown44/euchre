@@ -15,6 +15,7 @@ import { FIRST_HAND } from './learn/firstHand.ts';
 import { FIRST_LONER } from './learn/firstLoner.ts';
 import { SECOND_LONER } from './learn/secondLoner.ts';
 import { DEFENDING_ALONE } from './learn/defendingAlone.ts';
+import { DEFENDING_TOGETHER } from './learn/defendingTogether.ts';
 import { WhyEuchre } from './learn/WhyEuchre.tsx';
 import { GoingAlone } from './learn/GoingAlone.tsx';
 import { newGame, type TableState } from './game/table.ts';
@@ -139,7 +140,7 @@ export default function App() {
       return;
     }
     // Opened directly from a link: go up a level instead of leaving the app.
-    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'first-loner' || route === 'second-loner' || route === 'defending-alone' || route === 'why-euchre' || route === 'going-alone' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : route.startsWith('record/') ? 'record' : '';
+    const up = route.startsWith('quiz/') || route.startsWith('guide') || route === 'first-hand' || route === 'first-loner' || route === 'second-loner' || route === 'defending-alone' || route === 'defending' || route === 'why-euchre' || route === 'going-alone' || route === 'practice' || route === 'review-game' || route === 'weak-spots' ? 'learn' : route.startsWith('record/') ? 'record' : '';
     swap(up);
   };
 
@@ -219,6 +220,7 @@ export default function App() {
       : page === 'first-loner' ? <CoachedHand key="first-loner" hand={FIRST_LONER} onBack={back} onGo={go} />
       : page === 'second-loner' ? <CoachedHand key="second-loner" hand={SECOND_LONER} onBack={back} onGo={go} />
       : page === 'defending-alone' ? <CoachedHand key="defending-alone" hand={DEFENDING_ALONE} onBack={back} onGo={go} />
+      : page === 'defending' ? <CoachedHand key="defending" hand={DEFENDING_TOGETHER} onBack={back} onGo={go} />
       : page === 'practice' ? (
         <Game
           key={practiceSeed}

@@ -1,4 +1,4 @@
-// The coached hands ("Your first hand" the two loners and Defending alone): each scripted deal is legal from start
+// The coached hands ("Your first hand" the two loners and the two on defending): each scripted deal is legal from start
 // to finish, and the coach's words match what happens on the table.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,8 +11,9 @@ import { FIRST_HAND } from '../src/learn/firstHand.ts';
 import { FIRST_LONER } from '../src/learn/firstLoner.ts';
 import { SECOND_LONER } from '../src/learn/secondLoner.ts';
 import { DEFENDING_ALONE } from '../src/learn/defendingAlone.ts';
+import { DEFENDING_TOGETHER } from '../src/learn/defendingTogether.ts';
 
-for (const hand of [FIRST_HAND, FIRST_LONER, SECOND_LONER, DEFENDING_ALONE]) {
+for (const hand of [FIRST_HAND, FIRST_LONER, SECOND_LONER, DEFENDING_ALONE, DEFENDING_TOGETHER]) {
   const { deal, lessons } = hand;
 
   test(`${hand.title}: the deal uses the 25-card pack exactly once`, () => {
@@ -75,4 +76,14 @@ test('Defending alone ends as the coach says: West euchred with 1 trick, for 4 p
   assert.deepEqual(end.play.contract.sittingOut, [2]);
   assert.deepEqual(end.play.tricks.map((t) => t.winner), [1, 0, 0, 0, 0]);
   assert.deepEqual(scoreHand(end.play.contract, makerTricks(end.play)), { outcome: 'loneDefenderEuchre', team: 0, points: 4 });
+});
+
+test('Defending with your partner ends as the coach says: West euchred with 2 tricks, for 2 points', () => {
+  const end = tableAt(DEFENDING_TOGETHER, DEFENDING_TOGETHER.lessons.length, 0);
+  assert.ok(end.play, 'the hand is played');
+  assert.equal(end.play.trump, 'H');
+  assert.equal(end.play.contract.maker, 1);
+  assert.deepEqual(end.play.contract.sittingOut, []);
+  assert.deepEqual(end.play.tricks.map((t) => t.winner), [2, 0, 1, 0, 1]);
+  assert.deepEqual(scoreHand(end.play.contract, makerTricks(end.play)), { outcome: 'euchre', team: 0, points: 2 });
 });

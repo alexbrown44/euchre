@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 // A coached hand (src/learn/coachedHand.ts) written out move by move, for the pages of their own:
-// "Your first hand" on propereuchre.com/learn/ and the three hands on /going-alone/. Made from the
+// "Your first hand" and "Defending with your partner" on propereuchre.com/learn/ and the three hands on /going-alone/. Made from the
 // same script the app plays, so the two can't drift apart.
 import { cardLabel, parseCard, SUIT_NAME } from '../../engine/src/cards.ts';
 import type { Trick } from '../../engine/src/play.ts';
@@ -22,6 +22,7 @@ function list(names: string[]): string {
 function movesText(moves: Move[]): string | null {
   if (moves.length === 0) return null;
   const first = moves[0]!;
+  if ('bid' in first && first.bid.type === 'orderUp') return `${NAMES[first.seat]} picks it up and throws a card away.`; // the dealer
   if ('bid' in first && first.bid.type === 'name') return [`${NAMES[first.seat]} names ${SUIT_NAME[first.bid.suit].toLowerCase()} as trumps.`, movesText(moves.slice(1))].filter(Boolean).join(' ');
   if (moves.every((m) => 'bid' in m && m.bid.type === 'pass')) return `${list(moves.map((m) => NAMES[m.seat]))} ${moves.length === 1 ? 'passes' : 'pass'}.`;
   return moves.map((m) => ('card' in m ? `${NAMES[m.seat]} plays ${label(m.card)}` : `${NAMES[m.seat]} passes`)).join('. ') + '.';

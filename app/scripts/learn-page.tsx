@@ -5,6 +5,7 @@
 // script (src/learn/firstHand.ts), and the "New to Euchre" track (src/learn/Learn.tsx) as links
 // into the app.
 import { renderToStaticMarkup } from 'react-dom/server';
+import { DEFENDING_TOGETHER } from '../src/learn/defendingTogether.ts';
 import { FIRST_HAND } from '../src/learn/firstHand.ts';
 import { WhyEuchreContent } from '../src/learn/WhyEuchre.tsx';
 import { TRACKS } from '../src/learn/Learn.tsx';
@@ -14,23 +15,30 @@ import { Walkthrough } from './walkthrough.tsx';
 export const LEARN_URL = 'https://propereuchre.com/learn/';
 export const LEARN_TITLE = "Learn Euchre: A Beginner's Guide, Step by Step";
 export const LEARN_DESCRIPTION =
-  'New to Euchre? Why it’s worth learning, a real hand played trick by trick with a coach’s notes, then quizzes and a practice game.';
+  'New to Euchre? Why it’s worth learning, two example hands played trick by trick with a coach’s notes, then quizzes and a practice game.';
 
 /** An app route as a link from this page: pages of their own where there is one, else into the app. */
 const href = (route: string) =>
   route === 'rules' ? '/rules/' : route === 'going-alone' ? '/going-alone/' : route === 'guide' ? '/guide/' : `/#${route}`;
 
-/** The sections of the walkthrough: the lesson each starts at. */
+/** The sections of each walkthrough: the lesson each starts at. */
 const PARTS: [number, string][] = [
   [0, 'The cards'],
   [4, 'The calling'],
   [8, 'The play'],
   [FIRST_HAND.lessons.length - 1, 'The score'],
 ];
+const DEFENDING_PARTS: [number, string][] = [
+  [0, 'The deal'],
+  [2, 'The call'],
+  [3, 'The play'],
+  [DEFENDING_TOGETHER.lessons.length - 1, 'What to remember'],
+];
 
 const TOC: [string, string][] = [
   ['l-why', 'Why Euchre?'],
   ['l-first-hand', 'A first hand, step by step'],
+  ['l-defending', 'Defending, step by step'],
   ['l-practise', 'Practise'],
 ];
 
@@ -48,7 +56,7 @@ function LearnPage() {
       <section className="learn-hero">
         <div>
           <h2>New to Euchre? Start here</h2>
-          <p>Why it&apos;s worth learning, a real hand played trick by trick, then somewhere to practise.</p>
+          <p>Why it&apos;s worth learning, two example hands played trick by trick, then somewhere to practise.</p>
         </div>
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />
       </section>
@@ -83,6 +91,20 @@ function LearnPage() {
           </a>
         </div>
         <Walkthrough hand={FIRST_HAND} parts={PARTS} />
+      </section>
+
+      <section id="l-defending" className="rules-section">
+        <h2>Defending with your partner, step by step</h2>
+        <p>
+          One real deal, played out with a coach&apos;s notes. West, on your left, is the dealer and calls trumps, so your partner
+          leads first. You and your partner are the defenders.
+        </p>
+        <div className="guide-page-actions">
+          <a className="btn btn-primary" href="/#defending">
+            Play this hand yourself
+          </a>
+        </div>
+        <Walkthrough hand={DEFENDING_TOGETHER} parts={DEFENDING_PARTS} />
       </section>
 
       <section id="l-practise" className="rules-section">

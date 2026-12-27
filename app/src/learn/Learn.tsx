@@ -29,6 +29,7 @@ export const TRACKS: Record<Track, { label: string; pitch: string; suit: string;
       { stage: 'Learn the game', title: 'Why Euchre?', blurb: "Start here: why it's worth learning, and how it differs from Whist.", route: 'why-euchre' },
       { title: 'The rules', blurb: 'How the game works, in plain language, including our house rules.', route: 'rules' },
       { title: 'Your first hand', blurb: 'See the rules in action: one real deal, with a coach explaining each step.', route: 'first-hand', lesson: 'first-hand' },
+      { title: 'Defending with your partner', blurb: 'The other side calls trumps: when to trump a trick, and when to leave it to your partner.', route: 'defending', lesson: 'defending' },
       { title: 'Going alone', blurb: 'Dropping your partner: the four times you can, and why it can be worth 4 points.', route: 'going-alone' },
       { title: 'Your first loner: as the dealer', blurb: "Going alone in action: you're the dealer, so you pick up a card and throw one away before you play alone.", route: 'first-loner', lesson: 'first-loner' },
       { title: 'Your second loner: not the dealer', blurb: 'Name a suit and go alone with the five cards you were dealt, counting trumps as you go.', route: 'second-loner', lesson: 'second-loner' },

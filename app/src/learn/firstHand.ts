@@ -114,6 +114,7 @@ export const FIRST_HAND: CoachedHand = {
   dealtFrom: 2,
   result: { big: '+1', text: 'point to your team' },
   next: [
+    { title: 'Defending with your partner', blurb: 'The other side calls trumps: when to trump a trick, and when to leave it to your partner.', route: 'defending' },
     { title: 'Rules quiz', blurb: '10 quick questions on the cards, the calling and the scoring.', route: 'quiz/rules' },
     { title: 'Play a practice game', blurb: 'A real game to 5 against Beginner bots, with my hint on every turn.', route: 'practice' },
     { title: 'Would you call?', blurb: 'Real hands: order it up, name a suit, or pass?', route: 'quiz/bidding-beginner' },
