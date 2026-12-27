@@ -14,7 +14,7 @@ import { Walkthrough } from './walkthrough.tsx';
 export const ALONE_URL = 'https://propereuchre.com/going-alone/';
 export const ALONE_TITLE = 'Going Alone in Euchre: When to Drop Your Partner';
 export const ALONE_DESCRIPTION =
-  'Going alone in Euchre: the four times you can drop your partner, what a loner scores, and when it pays, tested over thousands of hands.';
+  'When to go alone in Euchre, with three example hands played trick by trick: as the dealer, as a non-dealer and defending alone. Plus what a loner scores.';
 
 /** The three coached hands on going alone, written out. `parts`: each section, with the lesson it starts at. */
 function LonerHands() {
