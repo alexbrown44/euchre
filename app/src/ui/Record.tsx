@@ -234,8 +234,8 @@ export function Record({ kind, onBack, onGo }: { kind: string | null; onBack: ()
 function HomeScreenNote() {
   return (
     <p className="hint">
-      Using the Home Screen app? Deleting its icon also deletes your record. Updates arrive by themselves, so you never need to add
-      it again.
+      If you added Proper Euchre to your phone&apos;s Home Screen, deleting its icon also deletes your record. The app always opens the
+      latest version, so there&apos;s no need to delete it and add it again.
     </p>
   );
 }
