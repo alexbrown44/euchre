@@ -97,6 +97,7 @@ export function Record({ kind, onBack, onGo }: { kind: string | null; onBack: ()
           Play a game
         </button>
         <p className="hint">Guided practice games aren&apos;t counted. Your record is kept in this browser only.</p>
+        <HomeScreenNote />
       </main>
     );
   }
@@ -224,7 +225,18 @@ export function Record({ kind, onBack, onGo }: { kind: string | null; onBack: ()
           Clear my record
         </button>
       </p>
+      <HomeScreenNote />
     </main>
+  );
+}
+
+/** Deleting a Home Screen icon deletes everything the app saved with it (Alex lost a record this way, 27 Dec 2026). */
+function HomeScreenNote() {
+  return (
+    <p className="hint">
+      Using the Home Screen app? Deleting its icon also deletes your record. Updates arrive by themselves, so you never need to add
+      it again.
+    </p>
   );
 }
 
