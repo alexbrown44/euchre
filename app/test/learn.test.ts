@@ -164,3 +164,28 @@ test('weak spots: weakest topics first, and too few answers left out', () => {
   });
   assert.deepEqual(ranked.map((r) => r.topic.key), ['play:trump-in', 'rules:r-score', 'bid:r1-left']);
 });
+
+test('defending alone (Finding 23): 3 trumps need two top trumps, or one and an outside Ace; against a loner, two', () => {
+  const says = (situation: 'defend' | 'defend-loner', hand: string[]) => actionKey(guideChoice({
+    id: 't', level: 'seasoned', dealer: 0, seat: 2, phase: 'afterCall', trump: 'H', situation, hand, upcard: '9C',
+    history: [{ seat: 1, phase: 'round2', action: { type: 'name', suit: 'H', alone: situation === 'defend-loner' } }],
+    guide: { type: 'pass' }, samples: 0, options: [],
+  } as BankQuestion));
+  const cases: [string, string, string][] = [
+    ['JH AH 9H KS 10S', 'pass', 'pass'], // one top trump, no outside Ace
+    ['JH AH 9H AS 10S', 'goAlone', 'pass'], // one, and an outside Ace
+    ['JH JD 9H KS 10S', 'goAlone', 'goAlone'], // two top trumps
+    ['AH KH 9H AS AC', 'pass', 'pass'], // no top trump
+    ['JH KH 10H 9H 10S', 'goAlone', 'goAlone'], // 4 trumps with a top trump
+    ['BENNY JH AS AC KD', 'pass', 'pass'], // only 2 trumps
+  ];
+  for (const [hand, two, loner] of cases) {
+    assert.equal(says('defend', hand.split(' ')), two, `${hand} against two makers`);
+    assert.equal(says('defend-loner', hand.split(' ')), loner, `${hand} against a loner`);
+  }
+});
+
+test('the after-call bank records the written guide\'s choice', () => {
+  const bank = JSON.parse(readFileSync(new URL('../src/learn/data/after-call-bank.json', import.meta.url), 'utf8')) as BankQuestion[];
+  for (const q of bank) assert.equal(actionKey(q.guide), actionKey(guideChoice(q)), q.id);
+});

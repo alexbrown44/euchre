@@ -46,7 +46,7 @@ export const DEFENDING_ALONE: CoachedHand = {
       say: 'Look at what you hold in hearts: the J♥ (the Right Bower), the A♥ and the 9♥. That\'s three trumps, and only the Benny (the Joker) beats your J♥. You also have two outside Aces, the A♠ and A♦.',
     },
     {
-      say: 'Defend alone with three trumps if one of them is the Benny or a Bower. Your two Aces make this hand stronger still.\n\nYou don\'t need all five tricks: three will euchre them. In our simulations of this exact hand, defending alone did that more than 8 times in 10. A partner made it about 9 in 10, but for only 2 points. Drop your partner.',
+      say: 'Defend alone with three trumps if two of them are top trumps (the Benny or a Bower), or if one is and you have an outside Ace. You have the J♥ and two outside Aces.\n\nYou don\'t need all five tricks: three will euchre them. In our simulations of this exact hand, defending alone did that more than 8 times in 10. A partner made it about 9 in 10, but for only 2 points. Drop your partner.',
       you: { bid: { type: 'goAlone' }, wrong: 'That\'s allowed, but with your partner a euchre scores only 2 points. This hand is strong enough to defend alone for 4.' },
     },
     {

@@ -51,7 +51,8 @@ function playingHand(s: BiddingState, seat: Seat): Card[] {
 function guideSays(sit: Situation, hand: readonly Card[], trump: Suit): BidAction {
   const f = features(hand, trump);
   const alone =
-    sit === 'defend' || sit === 'defend-loner' ? f.trumps >= 3 && f.topTrumps >= 1
+    sit === 'defend' || sit === 'defend-loner' // Finding 23
+      ? (f.trumps >= 4 && f.topTrumps >= 1) || (f.trumps === 3 && (f.topTrumps >= 2 || (sit === 'defend' && f.topTrumps === 1 && f.offAces >= 1)))
     : sit === 'updown' ? f.trumps >= 4
     : sit === 'partner' ? partnerShouldGoAlone(hand, trump)
     : false; // don't take over a loner or a lone defence, and don't answer a lone defender

@@ -257,8 +257,8 @@ export const BENNY_RULE = 'After a blind call, go alone with 4 or 5 trumps, or 3
 export const AFTER_CALL_HEADING = '3. After trump is made: defending alone, taking over, answering';
 
 const RULE_AFTER_CALL: Record<AfterCallSituation, string> = {
-  defend: 'Defend alone with 3 trumps including a top trump (the Benny or a Bower). Otherwise keep your partner.',
-  'defend-loner': 'Defend alone against a loner with 3 trumps including a top trump (the Benny or a Bower). Otherwise keep your partner.',
+  defend: 'Defend alone with 3 trumps if two are top trumps (the Benny or a Bower), or if one is and you have an off-suit Ace. With 4 trumps, one top trump is enough. Otherwise keep your partner.',
+  'defend-loner': 'Defend alone against a loner with 3 trumps if two are top trumps (the Benny or a Bower). With 4 trumps, one top trump is enough. Otherwise keep your partner.',
   'takeover-loner': "Don't take over your partner's loner: let them play. It lost in every hand tested.",
   'takeover-defence': "Don't take over your partner's lone defence: let them play. It lost in every hand tested.",
   updown: 'Take over Up and Down only with 4 trumps after picking up. Otherwise let your partner play.',
@@ -316,7 +316,8 @@ export function guideChoice(q: BankQuestion): BidAction {
     const h = count(dealerPicksUpIfAlone(q) ? bestAfterPickup(hand, up, t) : hand, t);
     const sit = q.situation!;
     const alone =
-      sit === 'defend' || sit === 'defend-loner' ? h.n >= 3 && h.top >= 1
+      sit === 'defend' || sit === 'defend-loner' // Finding 23
+        ? (h.n >= 4 && h.top >= 1) || (h.n === 3 && (h.top >= 2 || (sit === 'defend' && h.top === 1 && h.aces >= 1)))
       : sit === 'updown' ? h.n >= 4
       : sit === 'partner' ? h.n >= 5 || (h.n === 4 && h.top >= 1 && h.aces >= 1) || (h.n === 3 && h.top >= 2 && h.aces >= 1)
       : false;

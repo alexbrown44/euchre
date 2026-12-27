@@ -197,7 +197,8 @@ export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack
             <strong>Up and Down:</strong> with 4 or more trumps, or 3 and an Ace in another suit.
           </li>
           <li>
-            <strong>Defending alone:</strong> with 3 trumps, one of them a top trump. It pays more often than people think.
+            <strong>Defending alone:</strong> with 3 trumps, if two are top trumps, or one is and you have an outside Ace. Against a loner, you need two
+            top trumps.
           </li>
           <li>
             <strong>Taking over from your partner:</strong> almost never. They called on a strong hand. (The one exception: the dealer can

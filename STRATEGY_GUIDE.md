@@ -65,7 +65,7 @@ Go alone with **3 big trumps and one outside suit holding its Ace**, the league 
 **Name any suit:** you can't see your cards, so no suit is better than another. Many players always name the same suit for a blind call, and that's as good as any. After you pick up and discard, **go alone with 4 or 5 trumps, or 3 trumps with an off-suit Ace** (or the Benny and both Bowers). Otherwise keep your partner. **(F19)**
 
 ### After the call
-- **Defend alone** against two makers with **3 trumps including a top trump**. Against a loner, the same.
+- **Defend alone** against two makers with **3 trumps including two top trumps**, or **one top trump and an outside Ace**. Against a loner, you need **two top trumps**. With **4 trumps including a top trump**, defend alone against either. **(F23)**
 - **Don't take over your partner's loner or lone defence, and don't answer a lone defender** (the maker's partner dropping the player who chose trump). These lost in every hand tested. Defending alone **against** a loner is different, and fine with the hand above.
 - The dealer takes over Up and Down only with **4 trumps** after picking up.
 - **Partner called and nobody is alone:** go alone only with 5 trumps, or 4 trumps (a top trump among them) **plus an off-suit Ace**, or 3 trumps (two top trumps) **plus an off-suit Ace**.
@@ -263,21 +263,21 @@ Go alone with **4+ trumps including a top trump** (the Benny or a Bower), or **3
 
 | Situation | Do it with… | Gain |
 |---|---|---|
-| **Defend alone against two makers** | **3 trumps including a top trump.** Clearly with 4. | +0.11 to +0.95; with 4, +1.05 to +1.85 |
-| **Defend alone against a loner** | **3 trumps including a top trump** | +0.32 |
+| **Defend alone against two makers** | **3 trumps including two top trumps**, or **one top trump and an outside Ace.** Clearly with 4 including a top trump. | Two top trumps, +0.65 to +1.72; one and an Ace, about +0.2; with 4, +1.05 to +1.85 |
+| **Defend alone against a loner** | **3 trumps including two top trumps**, or 4 including a top trump | With 3, about +0.95; with 4, about +0.85 |
 | **Take over your partner's loner** | **Don't** (lost in every hand tested) | −1.2 to −2.8 |
 | **Dealer takes over Up and Down** | Only with **4 trumps** after picking up | (with 2–3, −0.4 to −2.4) |
 | **Take over your partner's lone defence** | **Don't** (lost in every hand tested) | −2.55 |
 | **Answer a lone defender** | **Don't** (lost in every hand tested) | −2.4 to −2.8 |
 
-**(F3, F12)**
+**(F3, F12, F23)**
 
 ### Who drops first matters
 These situations sound alike at the table but are very different:
 
 | What happens | What it's called | Advice |
 |---|---|---|
-| A maker drops (goes alone), then a defender drops | **Defending alone against a loner** | ✔ With 3 trumps including a top trump |
+| A maker drops (goes alone), then a defender drops | **Defending alone against a loner** | ✔ With 3 trumps including two top trumps, or 4 including a top trump |
 | The makers call with partners, a defender drops, then the **maker's partner** drops in reply | **Answering a lone defender** | ✘ Don't |
 | Your partner goes alone, and you drop them to go alone yourself | **Taking over a partner's loner** | ✘ Don't |
 | Your partner defends alone, and you drop them to defend alone yourself | **Taking over a lone defence** | ✘ Don't |
@@ -285,9 +285,12 @@ These situations sound alike at the table but are very different:
 **How firm is "don't"?** These lost in every hand tested, usually by 1–3 points. The tests mostly covered hands with 2–3 trumps. With a very strong hand (say 4 trumps including the Benny) one of them might occasionally pay, but those hands are too rare to measure. The one known exception is the dealer taking over Up and Down with 4 trumps, below.
 
 - **Defending alone pays more often than you'd think.**
-  - **Why:** without your partner you euchre less often (with 3 trumps including a top trump, about 29% instead of 47%), but each euchre is worth **4 instead of 2**. With 3 good trumps, the bigger prize outweighs the fewer euchres.
-- **Defending alone against a loner needs the same strength.**
-  - **Likely why (untested):** against a single opponent, your partner's cards help less, so dropping them costs less. But a loner is usually strong, so you still need 3 trumps with a top trump to stop them.
+  - **Why:** without your partner you euchre less often, but each euchre is worth **4 instead of 2**. With 3 trumps including two top trumps, you euchre them about 66% of the time alone and 85% with a partner, so the bigger prize wins.
+- **3 trumps with one top trump need an outside Ace.**
+  - **Why:** without an outside Ace, you euchre them only about 24% of the time alone, against 50% with a partner. That's too big a drop, and it costs about 0.3 points a hand. With an outside Ace it's 42% against 63%, which is just enough. The Benny is better than a Bower here: with a Bower and one Ace, strong players only broke even.
+- **Defending alone against a loner needs more.**
+  - **Why:** with 3 trumps and only one top trump, dropping your partner halved the euchres (about 20% instead of 40%). An outside Ace didn't clearly make up for it.
+  - **Likely why (untested):** a loner is usually strong, so one top trump rarely stops them by itself.
 - **Don't take over your partner's loner.**
   - **Likely why (untested):** your partner only went alone on a very strong hand, and chose trump to suit it. Taking over throws that hand away and replaces it with yours, which wasn't strong enough for you to call.
 - **The dealer takes over Up and Down only with 4 trumps.**
@@ -536,7 +539,7 @@ Average net points per hand. Picking up beats passing in all three.
 - **Q-10-9 is a pick-up for the dealer**, in every shape. Passing is worse, because the opponents usually take over in round two.
 - **Against a lone defender, don't draw trump.** It's the opposite of every other hand: their trumps are strong, so make them spend those trumps on your side suits.
 - **The league's dealer-loner rule is a sound, safe version** of the data. It could go alone a little more with an outside Ace.
-- **Defending alone with 3 trumps and a top trump pays,** against two makers or a loner, because each euchre is worth 4.
+- **Defending alone pays with 3 good trumps,** because each euchre is worth 4. But one top trump isn't enough by itself: you need a second, or an outside Ace. Against a loner, only a second will do. **(F23)**
 - **Up and Down with 3 trumps and an off-suit Ace pays**, as league players suspected. With 3 trumps and no Ace, still pass. **(F20)**
 - **Answering a lone defender, or taking over a partner's loner, lost in every hand tested.** Answering drops the very player who chose trump. (Defending alone *against* a loner is a different situation, and often right.)
 

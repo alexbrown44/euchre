@@ -144,6 +144,8 @@ The first run of this experiment (also 16 Nov) used bots whose dealer picked up 
 
 > **Rechecked 20 Nov 2026 with Monte Carlo card play: holds.** One update: defend alone against a loner with 3 trumps including any top trump. See Finding 12.
 
+> **Corrected 27 Dec 2026.** 3 trumps with only one top trump isn't enough to defend alone: against two makers it also needs an outside Ace, and against a loner it needs a second top trump. See Finding 23.
+
 > **Rule correction, 26 Nov 2026.** The league confirmed that the maker's partner, if they still have a turn, may drop the maker and go alone **even when nobody else is alone** (not only to take over a loner or answer a lone defender). The engine allowed only those two cases, so this option was never offered in any experiment. The results below are unaffected: they compare passing with the options that were tested. Finding 18 tests the new option: go alone only with 5 trumps, or 4 or 3 strong trumps plus an off-suit Ace.
 
 *Experiment run 16 Nov 2026, three times. Run 3 used 2,000,000 deals and about 1.6 million decisions, with bots calibrated to the league: makers go alone in about **1 hand in 10**, someone defends alone in about 1 in 20, and round two comes up in about a third of hands. All three runs agreed closely, including runs with loners at 1 in 3 and 1 in 7.*
@@ -813,6 +815,8 @@ The bots were also tested with this round-two rule for the dealing team: 49.8% (
 | Take over partner's lone defence | 2 trumps | −2.55 | Never |
 | Answer a lone defender | 2 trumps | **−2.4 to −2.8** | Never |
 
+> **Corrected 27 Dec 2026.** The "3 trumps with a top trump" rows mixed strong and weak hands. Finding 23 splits them, and replaces this advice.
+
 ✱ Finding 3 said to defend alone against a loner only with 3 trumps including **the Benny**. With strong play, any top trump (Benny, Right or Left) is enough. These hands are rare (about 1 in 200 deals), so the bots weren't changed.
 
 ### Finding 4 and the others
@@ -1205,6 +1209,46 @@ Scripts: `engine/experiments/defender-leads.ts`, `defender-no-trump-lead.ts` and
 - **Being euchred about 1 call in 5 is normal** for a team calling by the guide's rules.
 
 Script: `engine/experiments/cautious-calling.ts`.
+
+---
+
+## Finding 23: Defending alone with 3 trumps, rechecked
+
+**The question (27 Dec 2026).** The guide said to defend alone with 3 trumps including a top trump (the Benny or a Bower). While testing the coached "Defending alone" hand, three of the four such hands without two outside Aces euchred League bots only about 6 times in 10, and the fourth looked worse than keeping the partner. Is a top trump enough?
+
+**The test.** Random deals, bid by the bots. Whenever a defender with exactly 3 trumps had a turn after the call, the hand was played out both ways on the same cards: keep the partner, or defend alone. Regular bots: 158,129 hands (121,479 against two makers). League bots: 9,179 hands (7,268 and 1,911); to save time, those left out hands with no top trump and fewer than two outside Aces. A dealer made to pick up is judged after discarding. Figures are net points gained by defending alone, with 95% margins.
+
+**Against two makers**
+
+| Top trumps | Outside Aces | League | Euchres, partner → alone (League) | Regular |
+|---|---|---:|---:|---:|
+| One | none | **−0.30** (±0.07) | 50% → 24% | **−0.19** (±0.02) |
+| One | one | +0.21 (±0.12) | 63% → 42% | +0.28 (±0.03) |
+| One | two | +0.60 (±0.42) | 83% → 61% | +0.72 (±0.12) |
+| Two or more | none | +0.65 (±0.11) | 81% → 62% | +0.32 (±0.03) |
+| Two or more | one | +0.95 (±0.16) | 93% → 75% | +0.84 (±0.05) |
+| Two or more | two | +1.72 (±0.37) | 100% → 94% | +1.26 (±0.16) |
+| None | none or one | not tested | | −0.43 (±0.02) and −0.06 (±0.04) |
+
+**Against a loner**
+
+| Top trumps | League | Euchres, partner → alone (League) | Regular |
+|---|---:|---:|---:|
+| One | **−0.21** (±0.09) | 40% → 20% | **−0.90** (±0.03) |
+| One, with one outside Ace | −0.14 (±0.17) | 47% → 26% | −0.86 (±0.05) |
+| Two or more | +0.95 (±0.19) | 82% → 69% | +0.69 (±0.06) |
+
+**Conclusions**
+- **Against two makers: two top trumps, or one and an outside Ace.** One top trump with no outside Ace, the most common kind, loses points alone with both kinds of bot.
+- **Against a loner: two top trumps.** An outside Ace doesn't clearly rescue a hand with only one.
+- **It doesn't depend on who's calling.** With players who call the way the league does, League play gave −0.22 (±0.08), +0.13 (±0.13) and +0.75 (±0.12) for one top trump, one with an outside Ace, and two with no Ace, against two makers. Against a loner, one top trump lost 0.30 (±0.13) with no Ace and 0.21 (±0.21) with one; two gained 0.80 (±0.31). (7,100 hands; Regular play agreed, over about 74,000 against two makers.)
+- **One top trump and one outside Ace is a small gain,** about 0.1 to 0.2 with League play, and it comes from hands with the Benny.
+- **The Benny or a Bower?** The bots disagree. When it's the only top trump, League bots did better with the Benny (+0.02 with no Ace, +0.64 with one) than a Bower (−0.46 and −0.01); Regular bots did the opposite. League bots play their cards better, so the guide mentions the Benny's edge, but keeps one simple rule.
+- **Not retested:** 4 trumps. That advice rests on Findings 3 and 12.
+- **The bots are unchanged.** They decide by a points score for the whole hand, not by this rule.
+- **The calling quiz was out of date.** Its 41 defending-alone questions were made with an earlier bot that didn't use the calls to work out who holds what. Re-run with today's League bots (300 redeals each), 7 were too close to call and were taken out, and 2 changed answer. The new rule agrees with 32 of the 34 left. The two exceptions are the Benny, Ace and Queen of trumps with no outside Ace, and the Benny and Right Bower with an outside Ace but only 2 trumps; defending alone was better with both.
+
+Scripts: `engine/experiments/defend-alone-three.ts` (the test), `defend-alone-three-sum.ts` and `defend-alone-three-how.ts` (grouping); `quiz-defend-recheck.ts` and `quiz-defend-update.ts` (the quiz).
 
 ---
 

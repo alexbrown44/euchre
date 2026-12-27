@@ -1144,19 +1144,19 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.267,
+    "mean": 0.747,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.45,
-    "margin": 0.237
+    "mean": 0.4,
+    "margin": 0.268
    }
   ],
   "guide": {
-   "type": "goAlone"
+   "type": "pass"
   },
   "samples": 300,
   "level": "seasoned"
@@ -1220,8 +1220,8 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.88,
-    "margin": 0.16
+    "mean": 1.93,
+    "margin": 0.152
    },
    {
     "action": {
@@ -1303,90 +1303,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.26,
-    "margin": 0.282
+    "mean": 1.57,
+    "margin": 0.276
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.183,
-    "margin": 0
-   }
-  ],
-  "guide": {
-   "type": "goAlone"
-  },
-  "samples": 300,
-  "level": "beginner"
- },
- {
-  "id": "ac-defend-0-4",
-  "situation": "defend",
-  "dealer": 3,
-  "seat": 1,
-  "phase": "afterCall",
-  "trump": "D",
-  "hand": [
-   "JD",
-   "BENNY",
-   "10S",
-   "AS",
-   "JC"
-  ],
-  "upcard": "JH",
-  "history": [
-   {
-    "seat": 0,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 1,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 2,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 3,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 0,
-    "phase": "round2",
-    "action": {
-     "type": "name",
-     "suit": "D",
-     "alone": false
-    }
-   }
-  ],
-  "options": [
-   {
-    "action": {
-     "type": "pass"
-    },
-    "mean": 1.33,
-    "margin": 0.267
-   },
-   {
-    "action": {
-     "type": "goAlone"
-    },
-    "mean": 1.767,
+    "mean": 2.2,
     "margin": 0
    }
   ],
@@ -1455,90 +1379,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.96,
-    "margin": 0.107
-   },
-   {
-    "action": {
-     "type": "goAlone"
-    },
-    "mean": 3.85,
+    "mean": 2,
     "margin": 0
-   }
-  ],
-  "guide": {
-   "type": "goAlone"
-  },
-  "samples": 300,
-  "level": "beginner"
- },
- {
-  "id": "ac-defend-0-6",
-  "situation": "defend",
-  "dealer": 0,
-  "seat": 2,
-  "phase": "afterCall",
-  "trump": "S",
-  "hand": [
-   "9S",
-   "BENNY",
-   "9H",
-   "JH",
-   "KS"
-  ],
-  "upcard": "KC",
-  "history": [
-   {
-    "seat": 1,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 2,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 3,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 0,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 1,
-    "phase": "round2",
-    "action": {
-     "type": "name",
-     "suit": "S",
-     "alone": false
-    }
-   }
-  ],
-  "options": [
-   {
-    "action": {
-     "type": "pass"
-    },
-    "mean": 0.77,
-    "margin": 0.276
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.217,
+    "mean": 4,
     "margin": 0
    }
   ],
@@ -1607,22 +1455,22 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.52,
-    "margin": 0.255
+    "mean": 0.467,
+    "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 0.993,
-    "margin": 0
+    "mean": -0.057,
+    "margin": 0.233
    }
   ],
   "guide": {
    "type": "pass"
   },
   "samples": 300,
-  "level": "seasoned"
+  "level": "beginner"
  },
  {
   "id": "ac-defend-0-9",
@@ -1690,7 +1538,7 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.37,
+    "mean": -0.127,
     "margin": 0
    },
    {
@@ -1698,14 +1546,14 @@
      "type": "goAlone"
     },
     "mean": -0.76,
-    "margin": 0.184
+    "margin": 0.182
    }
   ],
   "guide": {
    "type": "pass"
   },
   "samples": 300,
-  "level": "seasoned"
+  "level": "beginner"
  },
  {
   "id": "ac-defend-1-0",
@@ -1766,21 +1614,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.447,
+    "mean": -0.417,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.882,
-    "margin": 0.215
+    "mean": -0.91,
+    "margin": 0.162
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 170,
+  "samples": 300,
   "level": "beginner"
  },
  {
@@ -1849,14 +1697,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.83,
-    "margin": 0.281
+    "mean": 1.02,
+    "margin": 0.272
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.95,
+    "mean": 1.633,
     "margin": 0
    }
   ],
@@ -1925,14 +1773,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.78,
-    "margin": 0.186
+    "mean": 1.95,
+    "margin": 0.112
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 3.5,
+    "mean": 3.817,
     "margin": 0
    }
   ],
@@ -2001,14 +1849,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.37,
-    "margin": 0.256
+    "mean": 1.72,
+    "margin": 0.268
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.683,
+    "mean": 2.567,
     "margin": 0
    }
   ],
@@ -2084,14 +1932,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.27,
-    "margin": 0.284
+    "mean": 1.39,
+    "margin": 0.275
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.933,
+    "mean": 1.917,
     "margin": 0
    }
   ],
@@ -2160,14 +2008,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.59,
-    "margin": 0.238
+    "mean": 1.64,
+    "margin": 0.262
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.817,
+    "mean": 2.317,
     "margin": 0
    }
   ],
@@ -2236,14 +2084,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.56,
-    "margin": 0.24
+    "mean": 1.427,
+    "margin": 0.251
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.383,
+    "mean": 2,
     "margin": 0
    }
   ],
@@ -2319,15 +2167,15 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.153,
+    "mean": 0.19,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.73,
-    "margin": 0.192
+    "mean": -0.83,
+    "margin": 0.185
    }
   ],
   "guide": {
@@ -2395,15 +2243,15 @@
     "action": {
      "type": "pass"
     },
-    "mean": 0.107,
+    "mean": -0.16,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.783,
-    "margin": 0.192
+    "mean": -0.95,
+    "margin": 0.161
    }
   ],
   "guide": {
@@ -2471,15 +2319,15 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.983,
+    "mean": -0.817,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.203,
-    "margin": 0.097
+    "mean": -1.16,
+    "margin": 0.125
    }
   ],
   "guide": {
@@ -2547,15 +2395,15 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.563,
+    "mean": -0.523,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.937,
-    "margin": 0.142
+    "mean": -0.843,
+    "margin": 0.15
    }
   ],
   "guide": {
@@ -2623,14 +2471,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.43,
-    "margin": 0.252
+    "mean": 1.66,
+    "margin": 0.223
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 3.017,
+    "mean": 2.933,
     "margin": 0
    }
   ],
@@ -2699,95 +2547,19 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.503,
+    "mean": -0.517,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.047,
-    "margin": 0.144
+    "mean": -1.087,
+    "margin": 0.141
    }
   ],
   "guide": {
    "type": "pass"
-  },
-  "samples": 300,
-  "level": "beginner"
- },
- {
-  "id": "ac-defend-2-9",
-  "situation": "defend",
-  "dealer": 3,
-  "seat": 1,
-  "phase": "afterCall",
-  "trump": "H",
-  "hand": [
-   "JS",
-   "BENNY",
-   "KH",
-   "QS",
-   "QH"
-  ],
-  "upcard": "9D",
-  "history": [
-   {
-    "seat": 0,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 1,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 2,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 3,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 0,
-    "phase": "round2",
-    "action": {
-     "type": "name",
-     "suit": "H",
-     "alone": false
-    }
-   }
-  ],
-  "options": [
-   {
-    "action": {
-     "type": "pass"
-    },
-    "mean": 1.06,
-    "margin": 0.27
-   },
-   {
-    "action": {
-     "type": "goAlone"
-    },
-    "mean": 1.983,
-    "margin": 0
-   }
-  ],
-  "guide": {
-   "type": "goAlone"
   },
   "samples": 300,
   "level": "beginner"
@@ -2851,14 +2623,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.303,
-    "margin": 0.272
+    "mean": 1.56,
+    "margin": 0.248
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.333,
+    "mean": 2.717,
     "margin": 0
    }
   ],
@@ -2927,21 +2699,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.491,
+    "mean": -0.27,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.96,
-    "margin": 0.198
+    "mean": -0.973,
+    "margin": 0.161
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 173,
+  "samples": 300,
   "level": "beginner"
  },
  {
@@ -3010,15 +2782,15 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.267,
+    "mean": -0.15,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.053,
-    "margin": 0.166
+    "mean": -1.033,
+    "margin": 0.173
    }
   ],
   "guide": {
@@ -3093,14 +2865,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.34,
-    "margin": 0.313
+    "mean": 1.65,
+    "margin": 0.268
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 1.883,
+    "mean": 2.483,
     "margin": 0
    }
   ],
@@ -3169,14 +2941,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.87,
-    "margin": 0.186
+    "mean": 1.93,
+    "margin": 0.12
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 3.517,
+    "mean": 3.783,
     "margin": 0
    }
   ],
@@ -3245,14 +3017,14 @@
     "action": {
      "type": "pass"
     },
-    "mean": 1.407,
+    "mean": 1.63,
     "margin": 0.245
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": 2.817,
+    "mean": 2.683,
     "margin": 0
    }
   ],
@@ -3306,21 +3078,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.84,
+    "mean": -0.82,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.977,
-    "margin": 0.104
+    "mean": -0.983,
+    "margin": 0.089
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 219,
+  "samples": 300,
   "level": "seasoned"
  },
  {
@@ -3367,21 +3139,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.083,
+    "mean": -1.04,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.949,
-    "margin": 0.198
+    "mean": -2.25,
+    "margin": 0.17
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 216,
+  "samples": 300,
   "level": "beginner"
  },
  {
@@ -3421,21 +3193,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.62,
+    "mean": -0.98,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -2.525,
-    "margin": 0.239
+    "mean": -1.437,
+    "margin": 0.174
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 242,
+  "samples": 300,
   "level": "beginner"
  },
  {
@@ -3497,22 +3269,22 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.22,
+    "mean": -0.54,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -0.767,
-    "margin": 0.172
+    "mean": -0.8,
+    "margin": 0.142
    }
   ],
   "guide": {
    "type": "pass"
   },
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "ac-defend-loner-0-7",
@@ -3558,21 +3330,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.106,
+    "mean": -1.16,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -2.404,
-    "margin": 0.19
+    "mean": -2.13,
+    "margin": 0.169
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 282,
+  "samples": 300,
   "level": "beginner"
  },
  {
@@ -3634,22 +3406,22 @@
     "action": {
      "type": "pass"
     },
-    "mean": -1.66,
+    "mean": -2.17,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -2.34,
-    "margin": 0.193
+    "mean": -2.46,
+    "margin": 0.16
    }
   ],
   "guide": {
    "type": "pass"
   },
   "samples": 300,
-  "level": "beginner"
+  "level": "seasoned"
  },
  {
   "id": "ac-defend-loner-0-9",
@@ -3681,159 +3453,22 @@
     "action": {
      "type": "pass"
     },
-    "mean": -2.36,
+    "mean": -2.14,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -2.76,
-    "margin": 0.194
-   }
-  ],
-  "guide": {
-   "type": "pass"
-  },
-  "samples": 150,
-  "level": "seasoned"
- },
- {
-  "id": "ac-defend-loner-1-0",
-  "situation": "defend-loner",
-  "dealer": 0,
-  "seat": 2,
-  "phase": "afterCall",
-  "trump": "H",
-  "hand": [
-   "KC",
-   "QH",
-   "AS",
-   "10S",
-   "JH"
-  ],
-  "upcard": "9D",
-  "history": [
-   {
-    "seat": 1,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 2,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 3,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 0,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 1,
-    "phase": "round2",
-    "action": {
-     "type": "name",
-     "suit": "H",
-     "alone": true
-    }
-   }
-  ],
-  "options": [
-   {
-    "action": {
-     "type": "pass"
-    },
-    "mean": -0.47,
-    "margin": 0.175
-   },
-   {
-    "action": {
-     "type": "goAlone"
-    },
-    "mean": -0.183,
-    "margin": 0
+    "mean": -2.55,
+    "margin": 0.129
    }
   ],
   "guide": {
    "type": "pass"
   },
   "samples": 300,
-  "level": "seasoned"
- },
- {
-  "id": "ac-defend-loner-1-3",
-  "situation": "defend-loner",
-  "dealer": 1,
-  "seat": 1,
-  "phase": "afterCall",
-  "trump": "S",
-  "hand": [
-   "9S",
-   "AC",
-   "10S",
-   "AS",
-   "9D"
-  ],
-  "upcard": "QS",
-  "history": [
-   {
-    "seat": 2,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 3,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 0,
-    "phase": "round1",
-    "action": {
-     "type": "orderUp",
-     "alone": true
-    }
-   }
-  ],
-  "options": [
-   {
-    "action": {
-     "type": "pass"
-    },
-    "mean": -0.941,
-    "margin": 0.197
-   },
-   {
-    "action": {
-     "type": "goAlone"
-    },
-    "mean": -0.483,
-    "margin": 0
-   }
-  ],
-  "guide": {
-   "type": "pass"
-  },
-  "samples": 203,
-  "level": "seasoned"
+  "level": "beginner"
  },
  {
   "id": "ac-defend-loner-1-4",
@@ -3872,174 +3507,22 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.521,
-    "margin": 0.381
-   },
-   {
-    "action": {
-     "type": "goAlone"
-    },
-    "mean": 0.564,
-    "margin": 0
-   }
-  ],
-  "guide": {
-   "type": "goAlone"
-  },
-  "samples": 163,
-  "level": "beginner"
- },
- {
-  "id": "ac-defend-loner-1-6",
-  "situation": "defend-loner",
-  "dealer": 3,
-  "seat": 1,
-  "phase": "afterCall",
-  "trump": "S",
-  "hand": [
-   "10C",
-   "JC",
-   "QS",
-   "10S",
-   "KH"
-  ],
-  "upcard": "QC",
-  "history": [
-   {
-    "seat": 0,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 1,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 2,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 3,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 0,
-    "phase": "round2",
-    "action": {
-     "type": "name",
-     "suit": "S",
-     "alone": true
-    }
-   }
-  ],
-  "options": [
-   {
-    "action": {
-     "type": "pass"
-    },
-    "mean": -0.34,
-    "margin": 0.252
-   },
-   {
-    "action": {
-     "type": "goAlone"
-    },
-    "mean": 0.467,
-    "margin": 0
-   }
-  ],
-  "guide": {
-   "type": "goAlone"
-  },
-  "samples": 300,
-  "level": "beginner"
- },
- {
-  "id": "ac-defend-loner-1-8",
-  "situation": "defend-loner",
-  "dealer": 2,
-  "seat": 0,
-  "phase": "afterCall",
-  "trump": "D",
-  "hand": [
-   "9D",
-   "JS",
-   "QD",
-   "AS",
-   "10D"
-  ],
-  "upcard": "9H",
-  "history": [
-   {
-    "seat": 3,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 0,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 1,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 2,
-    "phase": "round1",
-    "action": {
-     "type": "pass"
-    }
-   },
-   {
-    "seat": 3,
-    "phase": "round2",
-    "action": {
-     "type": "name",
-     "suit": "D",
-     "alone": true
-    }
-   }
-  ],
-  "options": [
-   {
-    "action": {
-     "type": "pass"
-    },
-    "mean": -1.29,
+    "mean": 0.24,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -1.517,
-    "margin": 0.156
+    "mean": -0.233,
+    "margin": 0.226
    }
   ],
   "guide": {
    "type": "pass"
   },
   "samples": 300,
-  "level": "seasoned"
+  "level": "beginner"
  },
  {
   "id": "ac-defend-loner-1-9",
@@ -4085,21 +3568,21 @@
     "action": {
      "type": "pass"
     },
-    "mean": -0.973,
+    "mean": -0.89,
     "margin": 0
    },
    {
     "action": {
      "type": "goAlone"
     },
-    "mean": -3.055,
-    "margin": 0.195
+    "mean": -3.38,
+    "margin": 0.13
    }
   ],
   "guide": {
    "type": "pass"
   },
-  "samples": 219,
+  "samples": 300,
   "level": "beginner"
  },
  {
