@@ -220,8 +220,14 @@ test('round two on 2 trumps (Finding 25): the dealing team names with the Right 
   assert.deepEqual(bot.bid(view(2, 'JC 9C KH QH 10D')), { type: 'pass' }, 'partner: not in next');
   assert.deepEqual(bot.bid(view(0, 'JC 9C KH QH 10D')), name('C'), 'dealer: next without an Ace');
   assert.deepEqual(bot.bid(view(0, 'JH 9H AC KS 10S')), name('H'), 'dealer: opposite colour with an Ace');
-  // The rule doesn't choose this one. (The bot still names on it by strength, as it did before Finding 25.)
   assert.equal(round2TwoTrumpSuit(parseCards('JH 9H AC KS 10D'), 'S', true), null, 'dealer: one Ace and three outside suits');
   assert.equal(round2TwoTrumpSuit(parseCards('JH 9H KH AC 10S'), 'S', true), null, '3 trumps: the usual rules');
-  assert.equal(LEAGUE_RULE_PARAMS.finding25, false, "the league's callers don't play it");
+  // Otherwise the dealer passes on 2 trumps, unless the opponents need only 1 point.
+  assert.deepEqual(bot.bid(view(0, 'JH 9H AC KS 10D')), { type: 'pass' }, 'dealer: one Ace and three outside suits');
+  const strong2 = view(0, 'JD AH AC KS 10S'); // Left Bower and Ace of hearts, an off-suit Ace
+  assert.deepEqual(bot.bid(strong2), { type: 'pass' }, 'dealer: no Right Bower');
+  assert.equal(ruleBot({ dealerRound2Rule: false }).bid(strong2).type, 'name', 'which it named on before');
+  assert.equal(bot.bid({ ...strong2, score: [5, 9] }).type, 'name', 'they need 1: the dealer calls');
+  assert.equal(bot.bid({ ...strong2, score: [9, 9] }).type, 'name', '9-9: the dealer calls');
+  assert.ok(!LEAGUE_RULE_PARAMS.finding25 && !LEAGUE_RULE_PARAMS.dealerRound2Rule, "the league's callers don't play it");
 });

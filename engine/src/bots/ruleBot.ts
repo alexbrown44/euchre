@@ -123,6 +123,12 @@ export interface RuleBotParams {
    * as the Right Bower and one more (round2TwoTrumpSuit). Defaults to false.
    */
   finding25?: boolean;
+  /**
+   * The dealer, last to speak in round two, doesn't name a suit with fewer than 3 trumps, except as Finding 25
+   * allows (Findings 12 and 25, 27 Dec 2026). Not when the opponents need 1 point: then the dealer calls
+   * (Finding 6). Defaults to false.
+   */
+  dealerRound2Rule?: boolean;
 }
 
 export type SeatRole = 'left' | 'dealersPartner' | 'right' | 'dealer';
@@ -236,7 +242,9 @@ export const LEAGUE_V3_PARAMS: RuleBotParams = {
 export const LEAGUE_RULE_PARAMS: RuleBotParams = {
   ...LEAGUE_V3_PARAMS,
   dealerAloneRule: 'league',
-  finding25: false, // stated, or ruleBot() would take it from DEFAULT_PARAMS: the league doesn't play it
+  // Stated, or ruleBot() would take them from DEFAULT_PARAMS: the league doesn't play them.
+  finding25: false,
+  dealerRound2Rule: false,
 };
 
 /**
@@ -291,6 +299,8 @@ export const DEFAULT_PARAMS: RuleBotParams = {
   // Finding 25 (27 Dec 2026): the dealing team names on 2 trumps in round two with the Right Bower, as the
   // guide says. Worth +0.1 to +0.7 a time, but about 1 deal in 160.
   finding25: true,
+  // Findings 12 and 25 (27 Dec 2026): otherwise the dealer passes on 2 trumps in round two. Naming lost 0.6 a time.
+  dealerRound2Rule: true,
 };
 
 /**
@@ -408,7 +418,7 @@ function scoreAwareBid(v: BidView, p: RuleBotParams): BidAction {
     if (sit === 'theyNeed1') {
       if (isDealer && features(v.hand, bestSuit).trumps >= 2) return { type: 'name', suit: bestSuit, alone: false };
       // Name more freely: lower the naming threshold by 2.
-      const looser = { ...p, round2: Object.fromEntries(Object.entries(p.round2).map(([k, t]) => [k, { ...t, name: t.name - 2 }])) as RuleBotParams['round2'] };
+      const looser = { ...p, dealerRound2Rule: false, round2: Object.fromEntries(Object.entries(p.round2).map(([k, t]) => [k, { ...t, name: t.name - 2 }])) as RuleBotParams['round2'] };
       return bid(v, looser);
     }
   }
@@ -483,6 +493,8 @@ function bid(v: BidView, p: RuleBotParams): BidAction {
           const tops = t.filter((c) => trumpRank(c, suit) >= 6).length;
           if (t.length < 3 || (sameColour && t.length === 3 && tops === 0)) continue;
         }
+        if (p.dealerRound2Rule && banned && v.seat === v.dealer && v.hand.filter((c) => isTrump(c, suit)).length < 3
+          && !twoTrumpsWorthNaming(v.hand, suit, banned, true)) continue;
         if (sameColour === nonDealerTeam) score += p.colourBonus; // follows the usual colour expectation
         if (!best || score > best.score) best = { suit, score };
       }
@@ -641,23 +653,29 @@ export function round2ShouldGoAlone(hand: readonly Card[], trump: Suit): boolean
 }
 
 /**
- * Finding 25: the suit the dealing team should name in round two on 2 trumps, if any. Only with no suit
- * of 3 or more. The dealer's partner needs the Right Bower and one more in the opposite colour, and an
- * off-suit Ace. The dealer needs the Right Bower and one more: in next, or in the opposite colour with an
- * off-suit Ace (two if the outside cards are in three suits).
+ * Finding 25: is this suit worth naming on 2 trumps in round two, for the dealing team? The dealer's partner
+ * needs the Right Bower and one more in the opposite colour, and an off-suit Ace. The dealer needs the Right
+ * Bower and one more: in next, or in the opposite colour with an off-suit Ace (two if the outside cards are
+ * in three suits).
  */
+export function twoTrumpsWorthNaming(hand: readonly Card[], suit: Suit, turnedDown: Suit, isDealer: boolean): boolean {
+  const trumps = hand.filter((c) => isTrump(c, suit));
+  if (trumps.length !== 2 || !trumps.some((c) => trumpRank(c, suit) === 7)) return false;
+  const isNext = suit === sameColourSuit(turnedDown);
+  const outside = hand.filter((c) => !isTrump(c, suit));
+  const aces = outside.filter((c) => c.kind === 'suited' && c.rank === 'A').length;
+  const outsideSuits = new Set(outside.map((c) => effectiveSuit(c, suit))).size;
+  return isDealer ? isNext || aces >= 2 || (aces === 1 && outsideSuits < 3) : !isNext && aces >= 1;
+}
+
+/** Finding 25: the suit the dealing team should name on 2 trumps, if any. Only with no suit of 3 or more. */
 export function round2TwoTrumpSuit(hand: readonly Card[], turnedDown: Suit, isDealer: boolean): Suit | null {
   const suits = SUITS.filter((s) => s !== turnedDown).map((s) => ({ s, trumps: hand.filter((c) => isTrump(c, s)) }));
   if (suits.some((x) => x.trumps.length >= 3)) return null;
   const next = sameColourSuit(turnedDown);
   let best: { s: Suit; score: number } | null = null;
   for (const { s, trumps } of suits) {
-    if (trumps.length !== 2 || !trumps.some((c) => trumpRank(c, s) === 7)) continue;
-    const outside = hand.filter((c) => !isTrump(c, s));
-    const aces = outside.filter((c) => c.kind === 'suited' && c.rank === 'A').length;
-    const outsideSuits = new Set(outside.map((c) => effectiveSuit(c, s))).size;
-    const ok = isDealer ? s === next || aces >= 2 || (aces === 1 && outsideSuits < 3) : s !== next && aces >= 1;
-    if (!ok) continue;
+    if (!twoTrumpsWorthNaming(hand, s, turnedDown, isDealer)) continue;
     // More top trumps first, then the colour each seat prefers, as the guide does.
     const score = trumps.filter((c) => trumpRank(c, s) >= 6).length * 3 + ((s === next) === isDealer ? 1 : 0);
     if (!best || score > best.score) best = { s, score };

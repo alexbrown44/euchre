@@ -17,7 +17,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | **Code** | About 18,900 lines: game engine 2,230, experiments and scripts 6,530, app 8,330, tests 1,810 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 100 engine tests and 50 app tests, all passing |
-| **Experiments** | 25 strategy findings; 60 experiment scripts; over 25 million simulated hands |
+| **Experiments** | 25 strategy findings; 61 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
 ## The tools
@@ -419,6 +419,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 168. **The bots follow Finding 25** (27 Dec). The Regular and League bots now name on 2 trumps in round two with the Right Bower, as the guide says. Over 4.3 million deals they agree with the guide on all 27,000 such hands, and no other call changed. Beginner is unchanged.
    - **A correction:** step 167 assumed the bots passed on these hands. They already agreed with the guide on 93% of them; most of the changed calls had named a different suit.
    - **Found on the way:** the bots also name on 2 trumps on about half the dealing-team hands where the guide says pass. The dealer loses about 0.6 a time doing it. Not changed yet.
+169. **The bot dealer passes on weak 2-trump hands** (27 Dec). In round two, Regular and League dealers now need 3 trumps, or the Right Bower exception from Finding 25, as the guide says. The changed calls (about 1 deal in 470) gained +0.6 points each with both kinds of bot. Passing also won more games when the dealer's side needs 1 or 2 points. When the other side needs 1, the dealer still calls. No other call changed.
+   - **Left alone:** the dealer's partner, where the results are mixed and a longer League test is needed.
 
 ---
 
@@ -475,7 +477,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 2. **Play with others online (after that):** private rooms with a code or link, nicknames, no accounts, and bots in empty seats; then covering for players who drop out; then extras such as rematches and league nights. Needs a small server that shows each player only their own cards; hosting prices to check first.
 3. **The bots as dealer (from step 147, left for now):** stop them picking up with the Benny and one other trump, tested over whole games first; and test the Right Bower + 1 with three outside suits properly before changing the guide's "pass".
 4. **The bots defending alone (from step 163):** they decide by a points score, not the guide's new rule. Test whether the rule wins more games.
-5. **The bots naming on 2 trumps where the guide passes (from step 168):** make the dealer pass; test the dealer's partner further.
+5. **The dealer's partner naming on 2 trumps in round two (from step 168):** the bots do it on many hands where the guide passes; a longer League test would show whether the bots or the guide should change.
 6. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
 7. **Search:** (all 5 pages indexed with titles and logo) check the Queries list with positions in early to mid January, watching the Cornish and Benny searches, and whether the hands on /going-alone/ and /learn/ bring more clicks; ask Cornish sites (the league, pubs) for links; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
 8. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.

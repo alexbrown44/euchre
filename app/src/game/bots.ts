@@ -31,6 +31,7 @@ export function makeBot(level: Difficulty, seed: number): Agent {
         seatAware: false,
         round2TrumpRule: false,
         finding25: false,
+        dealerRound2Rule: false,
       }, 'Beginner');
       const rng = createRng(seed);
       return {
