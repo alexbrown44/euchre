@@ -13,12 +13,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 182, on 22 different days (to 16 Dec) |
-| **Code** | About 16,300 lines: game engine 2,170, experiments and scripts 5,140, app 7,280, tests 1,710 |
+| **Commits** | 221, on 29 different days (to 27 Dec) |
+| **Code** | About 18,900 lines: game engine 2,230, experiments and scripts 6,530, app 8,330, tests 1,810 |
 | **Writing** | House rules (200 lines), strategy findings (1,100 lines), strategy guide (540 lines, plus a PDF) |
 | **Tests** | 98 engine tests and 47 app tests, all passing |
-| **Experiments** | 21 strategy findings from 25 experiment scripts; over 25 million simulated hands |
-| **The app** | Play against bots (3 strengths), learn the game (guided hand, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
+| **Experiments** | 22 strategy findings; 49 experiment scripts; over 25 million simulated hands |
+| **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
 ## The tools
 
@@ -430,7 +430,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
-- Learn & improve: Why Euchre?, rules, Your first hand, Going alone, Defending with your partner, three coached going-alone hands (as the dealer, not the dealer, and defending alone), rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
+- Learn & improve: Why Euchre?, rules, five coached hands (Your first hand, Defending with your partner, and going alone three ways: as the dealer, not the dealer, and defending alone), Going alone, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
 - The strategy guide with 22 findings, as a document and a PDF. The newest, Finding 22, came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
 
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
@@ -444,6 +444,9 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - The bots' outside leads, from Alex's question: League bots lead an Ace when the makers go outside holding one, and a loner (Regular and League) leads their best outside card. Each lead scores slightly better; whole games are unchanged.
 - League bots follow Alex's rule: never trump your partner's winning outside Ace, unless you hold only trumps (or an opponent still to play is known to be out of the suit, when the bot judges for itself). They used to trump it 17% of the time, losing about 0.12 points each time.
 - Your record warns that deleting the Home Screen icon deletes the record, and that the app always opens the latest version (Alex lost an iPhone record this way).
+- Four new coached hands in one day (27 Dec, steps 157 to 162), each found and tested on its exact cards, with Alex approving the wording first: two loners, Defending alone, and Defending with your partner (never trump their winning outside Ace). All share one screen and one replay engine, so a new hand needs little more than a script. /going-alone/ shows three of them written out, /learn/ the other new one, and both pages' search descriptions now mention their hands.
+- A testing mistake, caught the same day: a helper bug meant one piece of advice in Defending alone hadn't really been tested, and it was second best. Corrected live, and the test now checks that its script is followed (step 161).
+- Search impressions have doubled: 263 by about 27 Dec, from 132 on 22 Dec. /learn/ (74) and the guide (71) lead; /going-alone/ rose from 2 to 34, at about position 14.
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
 **Waiting on Alex**
@@ -456,7 +459,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 3. **The bots as dealer (from step 147, left for now):** stop them picking up with the Benny and one other trump, tested over whole games first; and test the Right Bower + 1 with three outside suits properly before changing the guide's "pass".
 4. **Defending alone, retested with League bots (from step 159):** does 3 trumps with a top trump still pay without two outside Aces?
 5. **The Hard bot, further tests:** more imagined deals per card, and the guide's leads in the imagined play; each goes live only if it wins more games.
-6. **Search:** (all 5 pages indexed with titles and logo) check the Queries list with positions in early to mid January, watching the Cornish and Benny searches; ask Cornish sites (the league, pubs) for links; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
+6. **Search:** (all 5 pages indexed with titles and logo) check the Queries list with positions in early to mid January, watching the Cornish and Benny searches, and whether the hands on /going-alone/ and /learn/ bring more clicks; ask Cornish sites (the league, pubs) for links; import the site into Bing Webmaster Tools (covers Bing, DuckDuckGo and Yahoo); share the guide's address in the league's group or on a Euchre forum, since links from other sites help ranking most.
 7. **Your record, backup and restore (parked):** a button to save the record as a file and load it back, on the same or another device.
 8. **Player reviews (paused, for a later version):** built and hidden; switching on needs a free Supabase project (app/supabase/reviews.sql) and two settings.
 9. **Spread the word in the league:** gather feedback through the About page, and keep testing new strategy ideas players bring.
