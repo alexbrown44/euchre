@@ -20,7 +20,7 @@ interface Item {
   stage?: string;
 }
 
-/** The two tracks; the "New to Euchre" items are also listed on propereuchre.com/learn/. */
+/** The two tracks; some "New to Euchre" items are also linked from propereuchre.com/learn/. */
 export const TRACKS: Record<Track, { label: string; pitch: string; suit: string; red: boolean; intro: string; items: Item[] }> = {
   new: {
     label: 'New to Euchre',

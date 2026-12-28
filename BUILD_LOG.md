@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 232, on 30 different days (to 28 Dec) |
+| **Commits** | 233, on 30 different days (to 28 Dec) |
 | **Code** | About 20,150 lines: game engine 2,350, experiments and scripts 7,420, app 8,460, tests 1,940 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
 | **Tests** | 101 engine tests and 50 app tests, all passing |
@@ -425,6 +425,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **A condition, found by a puzzle:** as a blanket rule it made the coach give a wrong answer to one card-play puzzle, where the makers had one trick and one trump. So it applies only when those trumps bring the makers to three tricks.
 171. **Icons on Learn & improve** (28 Dec). With 13 options in New to Euchre, Alex asked for something to tell them apart. They sort into four kinds: Read, Coached hand, Quiz and Full game (plus Your progress, for Your weak spots). Two mock-ups were compared, one keeping the learning order and one grouped by kind; Alex chose the first. Each option now has a drawn icon, a colour and a label such as "3 · Coached hand", with a key at the top. The list on propereuchre.com/learn/ matches.
 
+172. **The /learn/ page rebuilt, game first** (28 Dec). Alex expects /learn/ to be the most important page for search, and noticed that it repeated itself: both coached hands were played out in full, then listed again under Practise. Reading it through showed more: going alone took four links to one page's worth of material, the introduction came three times, and about 500 words on Whist and history came before the game was explained. The new order is a two-minute summary of the game, the two hands, five mistakes beginners make (from the guide), six next steps instead of twelve, and Why Euchre last. Full rules stay on /rules/, so the two pages don't compete. The search title is unchanged; the description now matches the page. The app's own Learn list is unchanged.
+
 ---
 
 ## How we worked: the pattern behind every step
@@ -475,7 +477,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Search impressions have doubled: 263 by about 27 Dec, from 132 on 22 Dec. /learn/ (74) and the guide (71) lead; /going-alone/ rose from 2 to 34, at about position 14.
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
-**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171).
+**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, and the rebuilt /learn/ page, step 172).
 
 **Waiting on Alex**
 - What they notice while playing, especially any bot play that looks wrong.

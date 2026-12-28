@@ -15,6 +15,22 @@ function Mini({ text, note, mine }: { text: string; note?: string; mine?: boolea
   );
 }
 
+/** The trumps from highest to lowest, with hearts or diamonds as trumps; `yours` get a gold edge. */
+export function Ladder({ trump, yours = [] }: { trump: 'hearts' | 'diamonds'; yours?: string[] }) {
+  const [t, o] = trump === 'hearts' ? ['♥', '♦'] : ['♦', '♥'];
+  const ladder: [string, string?][] = [['★', 'Benny'], [`J${t}`, 'Right'], [`J${o}`, 'Left'], [`A${t}`], [`K${t}`], [`Q${t}`], [`10${t}`], [`9${t}`]];
+  return (
+    <>
+      <div className="minis" aria-label={`Trumps from highest to lowest, with ${trump} as trumps`}>
+        {ladder.map(([text, note]) => (
+          <Mini key={text} text={text} note={note} mine={yours.includes(text)} />
+        ))}
+      </div>
+      <p className="mini-key">Highest on the left.{yours.length > 0 && ' Gold edge: in your hand.'}</p>
+    </>
+  );
+}
+
 export function Picture({ show }: { show: Show }) {
   if (show === 'pack') {
     return (
@@ -26,22 +42,8 @@ export function Picture({ show }: { show: Show }) {
       </div>
     );
   }
-  if (show === 'ladder-diamonds' || show === 'ladder-hearts') {
-    const h = show === 'ladder-hearts';
-    const [t, o] = h ? ['♥', '♦'] : ['♦', '♥'];
-    const yours = new Set(h ? ['J♦', 'A♥', '9♥'] : ['J♦']);
-    const ladder: [string, string?][] = [['★', 'Benny'], [`J${t}`, 'Right'], [`J${o}`, 'Left'], [`A${t}`], [`K${t}`], [`Q${t}`], [`10${t}`], [`9${t}`]];
-    return (
-      <>
-        <div className="minis" aria-label={`Trumps from highest to lowest, with ${h ? 'hearts' : 'diamonds'} as trumps`}>
-          {ladder.map(([text, note]) => (
-            <Mini key={text} text={text} note={note} mine={yours.has(text)} />
-          ))}
-        </div>
-        <p className="mini-key">Highest on the left. Gold edge: in your hand.</p>
-      </>
-    );
-  }
+  if (show === 'ladder-hearts') return <Ladder trump="hearts" yours={['J♦', 'A♥', '9♥']} />;
+  if (show === 'ladder-diamonds') return <Ladder trump="diamonds" yours={['J♦']} />;
   return (
     <table className="coach-score">
       <tbody>

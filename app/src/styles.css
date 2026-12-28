@@ -850,6 +850,9 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 
 /* propereuchre.com/learn/: the first hand written out, and the practice list as links. */
 .learn-page .learn-items { padding: 0; }
+.learn-page .learn-hero + .guide-page-actions { margin: 14px 0; }
+.learn-page .rules-section[id] { scroll-margin-top: 76px; }
+@media (max-width: 480px) { .learn-page .rules-section[id] { scroll-margin-top: 100px; } } /* the title takes two lines */
 a.learn-item { text-decoration: none; }
 .learn-page .mini-key { font-size: 12px; color: var(--muted); margin: -2px 0 8px; }
 .fh-step h3 { margin: 22px 0 6px; font-size: 15px; }
