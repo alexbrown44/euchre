@@ -401,9 +401,6 @@ button.card { cursor: default; }
   border-radius: var(--radius); padding: 12px; cursor: pointer; font: inherit; box-shadow: 0 1px 2px rgba(0,0,0,.05);
 }
 .learn-item:hover { border-color: var(--felt-light); }
-.learn-step {
-  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--felt); color: #fff; font-weight: 700; font-size: 14px;
-}
 .learn-item-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .learn-go { flex: none; font-size: 26px; line-height: 1; color: var(--felt-light); }
 .learn-soon-head { margin: 22px 2px 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -411,6 +408,36 @@ button.card { cursor: default; }
 .learn-soon li { display: flex; flex-direction: column; gap: 2px; border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px 12px; color: var(--muted); }
 .learn-soon .mode-title { font-size: 14px; }
 .learn-best { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--gold-deep); background: color-mix(in srgb, var(--gold) 18%, transparent); border-radius: 999px; padding: 1px 8px; margin-top: 4px; }
+
+/* Learn: an icon, a colour and a word for each kind of option (LearnKind.tsx) */
+.kind-read { --kind: #0f5c4a; }
+.kind-hand { --kind: #7d5206; }
+.kind-quiz { --kind: #1b5a9c; }
+.kind-game { --kind: #a33a2c; }
+.kind-progress { --kind: #5b459c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .kind-read { --kind: #7fd0b7; }
+  :root:not([data-theme='light']) .kind-hand { --kind: #e2b65a; }
+  :root:not([data-theme='light']) .kind-quiz { --kind: #8fbdf0; }
+  :root:not([data-theme='light']) .kind-game { --kind: #f0a08c; }
+  :root:not([data-theme='light']) .kind-progress { --kind: #c3b1ef; }
+}
+:root[data-theme='dark'] .kind-read { --kind: #7fd0b7; }
+:root[data-theme='dark'] .kind-hand { --kind: #e2b65a; }
+:root[data-theme='dark'] .kind-quiz { --kind: #8fbdf0; }
+:root[data-theme='dark'] .kind-game { --kind: #f0a08c; }
+:root[data-theme='dark'] .kind-progress { --kind: #c3b1ef; }
+.kind-icon {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; color: var(--kind);
+  background: color-mix(in srgb, var(--kind) 14%, var(--panel));
+}
+.kind-icon svg { width: 27px; height: 27px; }
+.kind-line { font-size: 12px; font-weight: 700; color: var(--kind); }
+.rules .kind-key { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; font-weight: 600; }
+.rules .kind-key li { display: flex; align-items: center; gap: 6px; margin: 0; }
+@media (max-width: 480px) { .rules .kind-key { display: grid; grid-template-columns: 1fr 1fr; } }
+.kind-key .kind-icon { width: 26px; height: 26px; border-radius: 7px; }
+.kind-key .kind-icon svg { width: 18px; height: 18px; }
 
 /* The strategy guide */
 .guide-contents { margin: 12px 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
@@ -822,6 +849,7 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 .home-foot-pages .home-foot-link { padding: 10px 7px; font-size: 13px; font-weight: 500; color: var(--muted); }
 
 /* propereuchre.com/learn/: the first hand written out, and the practice list as links. */
+.learn-page .learn-items { padding: 0; }
 a.learn-item { text-decoration: none; }
 .learn-page .mini-key { font-size: 12px; color: var(--muted); margin: -2px 0 8px; }
 .fh-step h3 { margin: 22px 0 6px; font-size: 15px; }

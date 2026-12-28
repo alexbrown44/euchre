@@ -9,6 +9,7 @@ import { DEFENDING_TOGETHER } from '../src/learn/defendingTogether.ts';
 import { FIRST_HAND } from '../src/learn/firstHand.ts';
 import { WhyEuchreContent } from '../src/learn/WhyEuchre.tsx';
 import { TRACKS } from '../src/learn/Learn.tsx';
+import { KindIcon, KindKey, KindLine } from '../src/learn/LearnKind.tsx';
 import { PAGE_FOOTER, pageShell } from './page-shell.ts';
 import { Walkthrough } from './walkthrough.tsx';
 
@@ -110,15 +111,15 @@ function LearnPage() {
       <section id="l-practise" className="rules-section">
         <h2>Practise</h2>
         <p>{TRACKS.new.intro}</p>
+        <KindKey kinds={items.map((it) => it.kind)} />
         <ol className="learn-items">
           {items.map((it, i) => (
             <li key={it.title}>
               {it.stage && <h3 className="learn-stage">{it.stage}</h3>}
               <a className="learn-item" href={href(it.route!)}>
-                <span className="learn-step" aria-hidden="true">
-                  {i + 1}
-                </span>
+                <KindIcon kind={it.kind} />
                 <span className="learn-item-text">
+                  <KindLine kind={it.kind} step={i + 1} />
                   <span className="mode-title">{it.title}</span>
                   <span className="mode-blurb">{it.blurb}</span>
                 </span>

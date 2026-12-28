@@ -423,6 +423,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
    - **Left alone:** the dealer's partner, where the results are mixed and a longer League test is needed.
 170. **Lead your last trumps before going outside (Finding 26)** (27 Dec). Alex asked whether a maker with trumps left should play them all before going outside once nobody else has one. They should: a loner without a sure outside card gains about 0.25 points (League) to 0.31 (Regular), and takes all five tricks 33% of the time instead of 25%. With two makers it's level. Regular and League bots now do it, the coach explains it, and the guide says so on the one-page card, in later leads and in the loner section.
    - **A condition, found by a puzzle:** as a blanket rule it made the coach give a wrong answer to one card-play puzzle, where the makers had one trick and one trump. So it applies only when those trumps bring the makers to three tricks.
+171. **Icons on Learn & improve** (28 Dec). With 13 options in New to Euchre, Alex asked for something to tell them apart. They sort into four kinds: Read, Coached hand, Quiz and Full game (plus Your progress, for Your weak spots). Two mock-ups were compared, one keeping the learning order and one grouped by kind; Alex chose the first. Each option now has a drawn icon, a colour and a label such as "3 · Coached hand", with a key at the top. The list on propereuchre.com/learn/ matches.
 
 ---
 
@@ -446,13 +447,14 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (27 Dec 2026)
+## Where we are now (28 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, five coached hands (Your first hand, Defending with your partner, and going alone three ways: as the dealer, not the dealer, and defending alone), Going alone, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
 - The strategy guide with 26 findings, as a document and a PDF. The newest, Finding 26, says to lead your last trumps before going outside. Finding 25 lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
 
+- Learn & improve shows what kind of thing each option is, with an icon and a label (step 171).
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.
 - Visitor counts with GoatCounter (no cookies), and the site verified and indexed in Google Search Console.

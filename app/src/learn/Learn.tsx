@@ -3,9 +3,12 @@
 // Learn: two tracks over the same material. "New to Euchre" starts from the rules; "Sharpen your
 // game" goes straight to the decisions where good players differ.
 import { useState } from 'react';
+import { KindIcon, KindKey, KindLine, type Kind } from './LearnKind.tsx';
 import { getRecord, getTrack, isDone, setTrack, type QuizId, type Track } from './progress.ts';
 
 interface Item {
+  /** What it is (read, coached hand, quiz...): its icon and label. */
+  kind: Kind;
   title: string;
   blurb: string;
   route?: string;
@@ -26,19 +29,19 @@ export const TRACKS: Record<Track, { label: string; pitch: string; suit: string;
     red: true,
     intro: 'Find out what the game is, read the rules, see them in action, check what you know, then play a real game with the coach beside you.',
     items: [
-      { stage: 'Learn the game', title: 'Why Euchre?', blurb: "Start here: why it's worth learning, and how it differs from Whist.", route: 'why-euchre' },
-      { title: 'The rules', blurb: 'How the game works, in plain language, including our house rules.', route: 'rules' },
-      { title: 'Your first hand', blurb: 'See the rules in action: one real deal, with a coach explaining each step.', route: 'first-hand', lesson: 'first-hand' },
-      { title: 'Defending with your partner', blurb: 'The other side calls trumps: when to trump a trick, and when to leave it to your partner.', route: 'defending', lesson: 'defending' },
-      { title: 'Going alone', blurb: 'Dropping your partner: the four times you can, and why it can be worth 4 points.', route: 'going-alone' },
-      { title: 'Your first loner: as the dealer', blurb: "Going alone in action: you're the dealer, so you pick up a card and throw one away before you play alone.", route: 'first-loner', lesson: 'first-loner' },
-      { title: 'Your second loner: not the dealer', blurb: 'Name a suit and go alone with the five cards you were dealt, counting trumps as you go.', route: 'second-loner', lesson: 'second-loner' },
-      { title: 'Defending alone', blurb: 'The other side calls trumps: drop your partner and euchre them by yourself, for 4 points.', route: 'defending-alone', lesson: 'defending-alone' },
-      { title: 'Rules quiz', blurb: '10 quick questions a round on the cards, the calling and the scoring.', route: 'quiz/rules', quiz: 'rules' },
-      { stage: 'Play with a coach', title: 'Guided practice game', blurb: "A real game to 5 against Beginner bots, with the coach's hint on every turn.", route: 'practice' },
-      { stage: 'Make better calls', title: 'Would you call? (starter)', blurb: 'Real hands with a clear right answer: order it up, name a suit, pass, or go alone?', route: 'quiz/bidding-beginner', quiz: 'bidding-beginner' },
-      { stage: 'Play your cards well', title: 'What would you play? (starter)', blurb: 'Card-play puzzles with a clear best card: what to lead, when to trump in, when to let it go.', route: 'quiz/play-beginner', quiz: 'play-beginner' },
-      { title: 'The one-page card', blurb: "The strategy guide's key advice on a single page, to keep handy at the table.", route: 'guide/the-one-page-card' },
+      { stage: 'Learn the game', kind: 'read', title: 'Why Euchre?', blurb: "Start here: why it's worth learning, and how it differs from Whist.", route: 'why-euchre' },
+      { kind: 'read', title: 'The rules', blurb: 'How the game works, in plain language, including our house rules.', route: 'rules' },
+      { kind: 'hand', title: 'Your first hand', blurb: 'See the rules in action: one real deal, with a coach explaining each step.', route: 'first-hand', lesson: 'first-hand' },
+      { kind: 'hand', title: 'Defending with your partner', blurb: 'The other side calls trumps: when to trump a trick, and when to leave it to your partner.', route: 'defending', lesson: 'defending' },
+      { kind: 'read', title: 'Going alone', blurb: 'Dropping your partner: the four times you can, and why it can be worth 4 points.', route: 'going-alone' },
+      { kind: 'hand', title: 'Your first loner: as the dealer', blurb: "Going alone in action: you're the dealer, so you pick up a card and throw one away before you play alone.", route: 'first-loner', lesson: 'first-loner' },
+      { kind: 'hand', title: 'Your second loner: not the dealer', blurb: 'Name a suit and go alone with the five cards you were dealt, counting trumps as you go.', route: 'second-loner', lesson: 'second-loner' },
+      { kind: 'hand', title: 'Defending alone', blurb: 'The other side calls trumps: drop your partner and euchre them by yourself, for 4 points.', route: 'defending-alone', lesson: 'defending-alone' },
+      { kind: 'quiz', title: 'Rules quiz', blurb: '10 quick questions a round on the cards, the calling and the scoring.', route: 'quiz/rules', quiz: 'rules' },
+      { stage: 'Play with a coach', kind: 'game', title: 'Guided practice game', blurb: "A real game to 5 against Beginner bots, with the coach's hint on every turn.", route: 'practice' },
+      { stage: 'Make better calls', kind: 'quiz', title: 'Would you call? (starter)', blurb: 'Real hands with a clear right answer: order it up, name a suit, pass, or go alone?', route: 'quiz/bidding-beginner', quiz: 'bidding-beginner' },
+      { stage: 'Play your cards well', kind: 'quiz', title: 'What would you play? (starter)', blurb: 'Card-play puzzles with a clear best card: what to lead, when to trump in, when to let it go.', route: 'quiz/play-beginner', quiz: 'play-beginner' },
+      { kind: 'read', title: 'The one-page card', blurb: "The strategy guide's key advice on a single page, to keep handy at the table.", route: 'guide/the-one-page-card' },
     ],
   },
   sharpen: {
@@ -48,11 +51,11 @@ export const TRACKS: Record<Track, { label: string; pitch: string; suit: string;
     red: false,
     intro: 'The decisions where pub players differ, answered by simulating hundreds of thousands of hands.',
     items: [
-      { title: 'Would you call?', blurb: 'Real hands, including the close ones. See how much each choice is worth.', route: 'quiz/bidding', quiz: 'bidding' },
-      { title: 'Strategy guide', blurb: 'Every rule of thumb, with the evidence behind it.', route: 'guide' },
-      { title: 'What would you play?', blurb: 'Card-play puzzles from real hands, including the close ones. See what each card is worth.', route: 'quiz/play', quiz: 'play' },
-      { title: 'Play and review', blurb: 'A game against the League bots. After each hand, tap "Review this hand" to see which of your decisions cost points.', route: 'review-game' },
-      { title: 'Your weak spots', blurb: 'How often you get each kind of decision right in the quizzes and puzzles, weakest first, with a round of just that topic to practise.', route: 'weak-spots' },
+      { kind: 'quiz', title: 'Would you call?', blurb: 'Real hands, including the close ones. See how much each choice is worth.', route: 'quiz/bidding', quiz: 'bidding' },
+      { kind: 'read', title: 'Strategy guide', blurb: 'Every rule of thumb, with the evidence behind it.', route: 'guide' },
+      { kind: 'quiz', title: 'What would you play?', blurb: 'Card-play puzzles from real hands, including the close ones. See what each card is worth.', route: 'quiz/play', quiz: 'play' },
+      { kind: 'game', title: 'Play and review', blurb: 'A game against the League bots. After each hand, tap "Review this hand" to see which of your decisions cost points.', route: 'review-game' },
+      { kind: 'progress', title: 'Your weak spots', blurb: 'How often you get each kind of decision right in the quizzes and puzzles, weakest first, with a round of just that topic to practise.', route: 'weak-spots' },
     ],
   },
 };
@@ -104,6 +107,7 @@ export function Learn({ onBack, onGo }: { onBack: () => void; onGo: (route: stri
       {track && (
         <>
           <p className="learn-intro">{TRACKS[track].intro}</p>
+          <KindKey kinds={ready.map((it) => it.kind)} />
           <ol className="learn-items">
             {ready.map((it, i) => {
               const rec = it.quiz ? getRecord(it.quiz) : null;
@@ -111,8 +115,9 @@ export function Learn({ onBack, onGo }: { onBack: () => void; onGo: (route: stri
                 <li key={it.title}>
                   {it.stage && <h3 className="learn-stage">{it.stage}</h3>}
                   <button type="button" className="learn-item" onClick={() => onGo(it.route!)}>
-                    <span className="learn-step" aria-hidden="true">{i + 1}</span>
+                    <KindIcon kind={it.kind} />
                     <span className="learn-item-text">
+                      <KindLine kind={it.kind} step={i + 1} />
                       <span className="mode-title">{it.title}</span>
                       <span className="mode-blurb">{it.blurb}</span>
                       {it.lesson && isDone(it.lesson) && <span className="learn-best">Done</span>}
