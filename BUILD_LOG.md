@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 236, on 30 different days (to 28 Dec) |
+| **Commits** | 237, on 30 different days (to 28 Dec) |
 | **Code** | About 20,250 lines: game engine 2,350, experiments and scripts 7,520, app 8,460, tests 1,940 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
 | **Tests** | 101 engine tests and 50 app tests, all passing |
@@ -428,6 +428,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 172. **The /learn/ page rebuilt, game first** (28 Dec). Alex expects /learn/ to be the most important page for search, and noticed that it repeated itself: both coached hands were played out in full, then listed again under Practise. Reading it through showed more: going alone took four links to one page's worth of material, the introduction came three times, and about 500 words on Whist and history came before the game was explained. The new order is a two-minute summary of the game, the two hands, five mistakes beginners make (from the guide), six next steps instead of twelve, and Why Euchre last. Full rules stay on /rules/, so the two pages don't compete. The search title is unchanged; the description now matches the page. The app's own Learn list is unchanged.
 
 173. **Search figures before the rebuild** (28 Dec). Alex asked Google to re-read /learn/ and noted the figures to compare with in January (clicks, impressions, average position): /learn/ 1, 81, 68.3; the guide 1, 73, 38.8; the rules 0, 65, 19.3; going alone 0, 37, 13.1; the front page 0, 25, 4.8. That's 281 impressions in all. /learn/ is seen most but ranks lowest, so it has the most to gain; the rules and going alone pages, both averaging page 2, are closest to page 1.
+
+174. **The other three coached hands back on /learn/** (28 Dec). Alex noticed that What to do next didn't offer the rest of the coached hands. They had been left behind the Going alone link, where a reader couldn't tell they could be played. Both loners and Defending alone now follow Going alone in the list, making nine next steps.
 
 ---
 

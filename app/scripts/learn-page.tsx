@@ -47,22 +47,25 @@ const TOC: [string, string][] = [
   ['l-why', 'Why Euchre?'],
 ];
 
-/** What to do next, by route: only what this page doesn't already contain. The wording is the app's
- *  own (the "New to Euchre" track), except where this page needs to say more. */
-const NEXT: [string, string?][] = [
-  ['quiz/rules'],
-  ['practice'],
-  ['going-alone', 'Playing without your partner: when you can, when you should, and three real hands played trick by trick.'],
-  ['quiz/bidding-beginner'],
-  ['quiz/play-beginner'],
-  ['guide/the-one-page-card'],
+/** What to do next, by route: only what this page doesn't already play out, including the other three
+ *  coached hands. The wording is the app's own (the "New to Euchre" track). */
+const NEXT = [
+  'quiz/rules',
+  'practice',
+  'going-alone',
+  'first-loner',
+  'second-loner',
+  'defending-alone',
+  'quiz/bidding-beginner',
+  'quiz/play-beginner',
+  'guide/the-one-page-card',
 ];
 
 function LearnPage() {
-  const next = NEXT.map(([route, blurb]) => {
+  const next = NEXT.map((route) => {
     const it = TRACKS.new.items.find((x) => x.route === route);
     if (!it) throw new Error(`/learn/ links to ${route}, which isn't in the New to Euchre track`);
-    return { ...it, blurb: blurb ?? it.blurb, href: href(route) };
+    return { ...it, href: href(route) };
   });
   return (
     <main className="rules why guide-page learn-page">
