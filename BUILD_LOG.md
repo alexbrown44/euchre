@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 233, on 30 different days (to 28 Dec) |
+| **Commits** | 234, on 30 different days (to 28 Dec) |
 | **Code** | About 20,150 lines: game engine 2,350, experiments and scripts 7,420, app 8,460, tests 1,940 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
 | **Tests** | 101 engine tests and 50 app tests, all passing |
