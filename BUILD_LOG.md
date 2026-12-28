@@ -13,8 +13,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 230, on 29 different days (to 27 Dec) |
-| **Code** | About 20,050 lines: game engine 2,350, experiments and scripts 7,420, app 8,350, tests 1,940 |
+| **Commits** | 232, on 30 different days (to 28 Dec) |
+| **Code** | About 20,150 lines: game engine 2,350, experiments and scripts 7,420, app 8,460, tests 1,940 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
 | **Tests** | 101 engine tests and 50 app tests, all passing |
 | **Experiments** | 26 strategy findings; 62 experiment scripts; over 25 million simulated hands |
@@ -475,7 +475,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Search impressions have doubled: 263 by about 27 Dec, from 132 on 22 Dec. /learn/ (74) and the guide (71) lead; /going-alone/ rose from 2 to 34, at about position 14.
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
-**Paused from 27 Dec:** Alex is playing the live app for a few days to see where things stand before any more building.
+**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171).
 
 **Waiting on Alex**
 - What they notice while playing, especially any bot play that looks wrong.
