@@ -1284,7 +1284,7 @@
     "margin": 0.094
    }
   ],
-  "guide": "JD",
+  "guide": "AD",
   "samples": 300,
   "level": "seasoned"
  },
@@ -2032,7 +2032,7 @@
     "margin": 0.173
    }
   ],
-  "guide": "BENNY",
+  "guide": "9C",
   "samples": 300,
   "level": "seasoned"
  },
@@ -5732,7 +5732,7 @@
     "margin": 0
    }
   ],
-  "guide": "BENNY",
+  "guide": "9S",
   "samples": 300,
   "level": "seasoned"
  },
@@ -5834,7 +5834,7 @@
     "margin": 0.231
    }
   ],
-  "guide": "JS",
+  "guide": "QS",
   "samples": 300,
   "level": "seasoned"
  },
@@ -7190,7 +7190,7 @@
     "margin": 0.06
    }
   ],
-  "guide": "JD",
+  "guide": "QD",
   "samples": 300,
   "level": "seasoned"
  },
@@ -13551,7 +13551,7 @@
     "margin": 0
    }
   ],
-  "guide": "BENNY",
+  "guide": "10H",
   "samples": 300,
   "level": "seasoned"
  },
@@ -15305,7 +15305,7 @@
     "margin": 0.19
    }
   ],
-  "guide": "BENNY",
+  "guide": "QD",
   "samples": 300,
   "level": "seasoned"
  },
@@ -17772,7 +17772,7 @@
     "margin": 0.173
    }
   ],
-  "guide": "BENNY",
+  "guide": "AS",
   "samples": 300,
   "level": "seasoned"
  },
@@ -18160,7 +18160,7 @@
     "margin": 0.183
    }
   ],
-  "guide": "BENNY",
+  "guide": "JS",
   "samples": 300,
   "level": "seasoned"
  },
@@ -20784,7 +20784,7 @@
     "margin": 0
    }
   ],
-  "guide": "JH",
+  "guide": "QH",
   "samples": 300,
   "level": "seasoned"
  },

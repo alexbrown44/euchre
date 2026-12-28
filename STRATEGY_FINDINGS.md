@@ -1353,6 +1353,41 @@ Script: `engine/experiments/last-trumps-first.ts`.
 
 ---
 
+## Finding 27: Don't win with an unbeatable trump when a smaller one is winning
+
+**The question (Alex, 28 Dec 2026).** The League bot sometimes wins a trick with its best trump when another trump would have won it, and then tends to lose the next trick. Is that a mistake?
+
+**What the bots did.** At each turn where a player had two or more trumps that would win the trick as it stood:
+- **League** used a bigger one than the lowest in 1,464 of 15,072 such turns (8,035 hands). In 73, nobody still to play could beat the lowest one, so it was pure waste. In 559, the bigger one couldn't be beaten but the lowest could. In 832, an opponent could beat either.
+- **Regular** had a rule to win with a card that can't be beaten if it had one, so it did so in 449 of 2,790 turns (1,510 hands). The coach shares that rule.
+
+**The test.** Each hand was finished both ways on the same cards by League bots. Figures are the gain from the lowest winning trump, with 95% margins.
+
+| The bigger trump | Whose choice | Hands | Gain from the lowest |
+|---|---|---:|---:|
+| Unbeatable, one such trump held | Regular's | 5,092 | **+0.64** (±0.04) |
+| Unbeatable, two held | Regular's | 745 | **+0.29** (±0.10) |
+| Unbeatable, three held (all loners) | Regular's | 71 | **−0.34** (±0.28) |
+| Unbeatable, any number | League's | 559 | +0.03 (±0.07) |
+| Could be beaten too | League's, with the rule on | 6,119 | **−0.08** (±0.02) |
+
+- **Alex's observation holds.** When League used the unbeatable trump, it won the next trick 52% of the time, against 92% with the lowest. But the lowest won the current trick only 60% of the time, and League picked its moments, so it came out level.
+- **Why keep it:** a trump nobody can beat wins whichever trick it's played on, so using the smaller one gives a chance at both.
+- **When either could be beaten, the bigger one is right more often than not,** above all to protect a trick partner is winning (+0.22 for the bigger one).
+
+**The rule (`cheapTrump: 'best'`).** Win with the lowest trump that's winning if nobody still to play can beat it, or if the trump you'd otherwise use can't be beaten and you hold fewer than three such trumps.
+
+**Whole games.** Tested before the three-trump exception was added, unless it says otherwise:
+- **Regular:** 56.0% (±0.5) of 36,894 games against the Regular bots without it.
+- **Regular, with the exception:** 56.3% (±0.4) of 53,770 games.
+- **The coach's card play:** 55.7% of 15,769 games.
+- **League,** with the players it imagines following the rule too: +0.017 (±0.012) points a hand over 10,589 deals. As its own rule only, +0.002 (±0.004).
+- **League against Regular, both with the rule:** League won 59.2% (±2.1) of 2,240 games. It was 62% before (3 Dec).
+
+Scripts: `engine/experiments/over-trump.ts`, `cheap-trump-games.ts` and `cheap-trump-hands.ts`.
+
+---
+
 ## Testing a new strategy idea
 
 New ideas from league play can be tested at any time, the same way as Findings 4–7:

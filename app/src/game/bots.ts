@@ -33,6 +33,7 @@ export function makeBot(level: Difficulty, seed: number): Agent {
         finding25: false,
         dealerRound2Rule: false,
         lastTrumpsFirst: false,
+        cheapTrump: undefined,
       }, 'Beginner');
       const rng = createRng(seed);
       return {
@@ -59,9 +60,12 @@ export function makeBot(level: Difficulty, seed: number): Agent {
       // hands), except with somebody alone and an opponent known to be out of the Ace's suit.
       // A maker on lead when nobody else can hold a trump leads their own last trumps before going outside
       // (27 Dec 2026, Alex's rule, Finding 26: +0.28 for a loner without a sure outside card, never a cost).
+      // It doesn't win a trick with an unbeatable trump when a smaller one is winning, nor with a bigger trump than
+      // needed when nobody left to play can beat the smaller one, and it imagines the others doing the same
+      // (28 Dec 2026, Alex's question, Finding 27: +0.017 ±0.012 a hand over 10,600 deals).
       return monteCarloBot({
         worlds: 40, params: DEFAULT_PARAMS, seed, fitCalls: true, bossTrumpLead: true, defenderNoTrumpLead: true, bestOutsideLead: true,
-        leavePartnersAce: true, keepOutsideAce: true, lastTrumpsFirst: true,
+        leavePartnersAce: true, keepOutsideAce: true, lastTrumpsFirst: true, cheapTrump: 'best',
       }, 'League');
   }
 }

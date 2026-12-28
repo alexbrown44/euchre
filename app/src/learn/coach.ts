@@ -14,6 +14,7 @@ import type { BidAction, BiddingState } from '../../../engine/src/bidding.ts';
 import { legalPlays, type PlayState } from '../../../engine/src/play.ts';
 import { bidView, playView, type Score } from '../../../engine/src/game.ts';
 import { COACH_PARAMS, ruleBot, scoreSituation } from '../../../engine/src/bots/ruleBot.ts';
+import { knownVoids } from '../../../engine/src/bots/monteCarlo.ts';
 import type { TableState } from '../game/table.ts';
 import { actionKey, describeHand, guideChoice, guideRule, optionLabel, type AfterCallSituation, type BankQuestion } from './bidding.ts';
 
@@ -210,16 +211,31 @@ export function playHint(p: PlayState, me: Seat, score: Score, target: number, u
   const wouldWin = trickWinnerIndex([...plays.map((x) => x.card), card], trump) === plays.length;
   const ledName = SUIT_NAME[led].toLowerCase();
 
+  // Winning with a small trump while holding a bigger one (Finding 27): say why the bigger one is kept.
+  const bigger = wouldWin && isTrump(card, trump)
+    ? legal.filter((c) => isTrump(c, trump) && trumpRank(c, trump) > trumpRank(card, trump)).sort((a, b) => trumpRank(b, trump) - trumpRank(a, trump))
+    : [];
+  const last = plays.length === p.active.length - 1;
+  // Opponents still to play who haven't already shown they're out of trumps.
+  const outOfTrumps = knownVoids(playView(p, me, score, target, upcard));
+  const threats = p.active.filter((x) => teamOf(x) !== teamOf(me) && !plays.some((y) => y.seat === x) && !outOfTrumps.get(x)?.has(trump));
+  const enough = last || topTrumpLeft || threats.length === 0;
+  const best = bigger[0];
+  const saved = best && !enough && unseenTrumps.every((c) => trumpRank(c, trump) < trumpRank(best, trump)) ? best : null;
+  const named = (c: Card) => (c.kind === 'benny' ? 'Benny (the Joker)' : cardLabel(c));
+
   if (effectiveSuit(card, trump) === led) {
-    if (wouldWin) why.push(partnerWinning ? 'Take the trick: an opponent still to play could beat your partner\'s card.' : 'You can win this trick, so take it.');
+    if (wouldWin) why.push(partnerWinning && last ? 'Every card you can play beats your partner\'s, so play the lowest.' : partnerWinning ? 'Take the trick: an opponent still to play could beat your partner\'s card.' : saved ? 'Try to win this trick.' : 'You can win this trick, so take it.');
     else if (partnerWinning) why.push('Your partner is winning the trick: let it go, and keep your better cards.');
     else why.push(`You must follow suit with a ${ledName.slice(0, -1)}, and you can't win this one, so play your lowest.`);
   } else if (isTrump(card, trump)) {
-    why.push(`You have no ${ledName}, so you may trump in. ${wouldWin ? 'A trump wins the trick.' : ''}`.trim());
+    why.push(`You have no ${ledName}, so you may trump in.${wouldWin && !saved ? ' A trump wins the trick.' : ''}`);
   } else {
     why.push(partnerWinning
       ? `You have no ${ledName} and your partner is winning: throw away a card you don't need.`
       : `You have no ${ledName} and can't win this trick: throw away your least useful card.`);
   }
+  if (saved) why.push(`Use the ${cardLabel(card)}, and keep the ${named(saved)}. An opponent still to play might beat the ${cardLabel(card)}, but nobody can beat the ${saved.kind === 'benny' ? 'Benny' : cardLabel(saved)}: it wins whichever trick you play it on. This way you have a chance of winning both.`);
+  else if (best && enough) why.push(`${last && partnerWinning ? '' : last ? `You're last to play, so the ${cardLabel(card)} is enough to win. ` : `Nobody left to play can beat the ${cardLabel(card)}. `}Keep the ${named(best)} for a later trick.`);
   return { card, what, why };
 }

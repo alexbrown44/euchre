@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 237, on 30 different days (to 28 Dec) |
+| **Commits** | 238, on 30 different days (to 28 Dec) |
 | **Code** | About 20,250 lines: game engine 2,350, experiments and scripts 7,520, app 8,460, tests 1,940 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
 | **Tests** | 101 engine tests and 50 app tests, all passing |
@@ -431,6 +431,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 174. **The other three coached hands back on /learn/** (28 Dec). Alex noticed that What to do next didn't offer the rest of the coached hands. They had been left behind the Going alone link, where a reader couldn't tell they could be played. Both loners and Defending alone now follow Going alone in the list, making nine next steps.
 
+175. **Don't win with your best trump when a smaller one will do (Finding 27)** (28 Dec). Alex noticed League bots winning a trick with their best trump when another would have won it, then losing the next. They did so about once every 5 or 6 hands. League chose its moments, so it cost little, but the same check showed that Regular bots did it whenever they held an unbeatable trump and an opponent was still to play, at about 0.6 points a time, and the coach gave the same advice. The new rule: keep a trump nobody can beat if a smaller one is winning, and never use a bigger one than needed when nobody left to play can beat it. The exception is holding three unbeatable trumps. Regular bots with it won 56.3% of 53,770 games against those without. League gained slightly (+0.017 a hand) and still beats Regular in 59% of games (62% before). Beginner bots are unchanged. The coach now explains why it keeps the bigger trump, the guide has a new section, and 10 puzzles show the new advice (better in 8, worse in 2). One engine test now uses the League bot's real settings, because Regular had become too strong for the stripped-down version.
+
 ---
 
 ## How we worked: the pattern behind every step
@@ -458,7 +460,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, five coached hands (Your first hand, Defending with your partner, and going alone three ways: as the dealer, not the dealer, and defending alone), Going alone, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
-- The strategy guide with 26 findings, as a document and a PDF. The newest, Finding 26, says to lead your last trumps before going outside. Finding 25 lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
+- The strategy guide with 27 findings, as a document and a PDF. The newest, Finding 27, says not to win with a trump nobody can beat when a smaller one will do. Finding 26 says to lead your last trumps before going outside. Finding 25 lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
 
 - Learn & improve shows what kind of thing each option is, with an icon and a label (step 171).
 - The /learn/ page starts with the game itself: a two-minute summary, two coached hands, five beginners' mistakes, then what to do next (step 172).
@@ -474,6 +476,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - League bots follow Alex's rule: never trump your partner's winning outside Ace, unless you hold only trumps (or an opponent still to play is known to be out of the suit, when the bot judges for itself). They used to trump it 17% of the time, losing about 0.12 points each time.
 - League bots keep their outside Aces: when they can't follow suit, they throw a lower outside card (Alex's rule, step 165). They judge for themselves only when somebody is alone and an opponent is known to be out of the Ace's suit.
 - Regular and League bots call round two on 2 trumps as the guide says: they name with the Right Bower (step 168), and the dealer otherwise passes unless the other side needs 1 point (step 169).
+- Regular and League bots no longer win with an unbeatable trump when a smaller one is winning (Alex's question, step 175). Regular is noticeably stronger for it.
 - Regular and League bots lead their last trumps before going outside, once nobody else has one, if that brings the makers to three tricks (Alex's question, step 170). It helps loners most.
 - All 263 other calling questions measured again with today's League bots (step 164).
 - Your record warns that deleting the Home Screen icon deletes the record, and that the app always opens the latest version (Alex lost an iPhone record this way).

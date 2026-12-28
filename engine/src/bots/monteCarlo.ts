@@ -17,7 +17,7 @@ import { applyPlay, makerTricks, type PlayState } from '../play.ts';
 import { scoreHand } from '../scoring.ts';
 import { createRng, shuffle, type Rng } from '../rng.ts';
 import { highestUnseenTrump, isBoss, knowledgeOf, partnerIsWinning, unseenTrumpCount } from './knowledge.ts';
-import { DEFAULT_PARAMS, lastTrumpToLead, ruleBot, type RuleBotParams } from './ruleBot.ts';
+import { cheaperTrump, DEFAULT_PARAMS, lastTrumpToLead, ruleBot, type CheapTrump, type RuleBotParams } from './ruleBot.ts';
 import { callsFitter } from './callFit.ts';
 
 export interface MonteCarloOptions {
@@ -70,6 +70,8 @@ export interface MonteCarloOptions {
    * their own remaining trumps before going outside. Off by default.
    */
   lastTrumpsFirst?: boolean;
+  /** A fixed rule (Alex's question, 28 Dec 2026): don't win with a bigger trump than needed (see cheaperTrump). Off by default. */
+  cheapTrump?: CheapTrump;
 }
 
 const DEFAULTS: MonteCarloOptions = { worlds: 40, params: DEFAULT_PARAMS, seed: 1, fitCalls: false, fitTries: 30 };
@@ -81,7 +83,7 @@ export function monteCarloBot(options: Partial<MonteCarloOptions> = {}, name = '
   return {
     name,
     bid: (v) => base.bid(v),
-    play: (v) => chooseCard(v, o, rng, base),
+    play: (v) => cheaperTrump(v, chooseCard(v, o, rng, base), o.cheapTrump),
   };
 }
 

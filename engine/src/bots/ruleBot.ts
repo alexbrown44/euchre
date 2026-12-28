@@ -134,6 +134,8 @@ export interface RuleBotParams {
    * (Finding 26, Alex's question, 27 Dec 2026; see lastTrumpToLead). Defaults to false.
    */
   lastTrumpsFirst?: boolean;
+  /** Don't win a trick with a bigger trump than needed (Alex's question, 28 Dec 2026; see cheaperTrump). Off by default. */
+  cheapTrump?: CheapTrump;
 }
 
 export type SeatRole = 'left' | 'dealersPartner' | 'right' | 'dealer';
@@ -309,6 +311,8 @@ export const DEFAULT_PARAMS: RuleBotParams = {
   // Finding 26 (27 Dec 2026): with everyone else's trumps gone, lead your own before going outside. +0.3 for a
   // loner without a sure outside card; about level with two makers playing.
   lastTrumpsFirst: true,
+  // Finding 27 (28 Dec 2026): don't win with an unbeatable trump when a smaller one is winning. 56.0% of 37,000 games.
+  cheapTrump: 'best',
 };
 
 /**
@@ -358,7 +362,7 @@ export const PARAM_SETS: Record<string, RuleBotParams> = {
 
 export function ruleBot(params: Partial<RuleBotParams> = {}, name = 'RuleBot'): Agent {
   const p = { ...DEFAULT_PARAMS, ...params };
-  return { name, bid: (v) => (p.scoreAware ? scoreAwareBid(v, p) : bid(v, p)), play: (v) => play(v, p) };
+  return { name, bid: (v) => (p.scoreAware ? scoreAwareBid(v, p) : bid(v, p)), play: (v) => cheaperTrump(v, play(v, p), p.cheapTrump) };
 }
 
 // ---------------------------------------------------------------------------
@@ -569,6 +573,37 @@ export function lastTrumpToLead(v: PlayView): Card | null {
   const won = v.tricks.filter((t) => t.winner !== null && teamOf(t.winner) === v.makerTeam).length;
   if (won + trumps.length < 3) return null;
   return unseenTrumpCount(knowledgeOf(v), v.trump) === 0 ? highest(trumps, v.trump) : null;
+}
+
+/**
+ * When to swap a winning trump for the lowest trump that also wins the trick as it stands:
+ * - 'sure': only when nobody still to play can beat the lowest one (including when you're last);
+ * - 'best': also when the bigger one can't be beaten, so it wins whichever trick it's played on. Not with three
+ *   such trumps: three tricks are then safe, and using one now did better (+0.34 a time; Finding 27);
+ * - 'always'.
+ */
+export type CheapTrump = 'sure' | 'best' | 'always';
+
+/** `card`, or the lowest trump that also wins the trick as it stands, if `mode` says to use it. */
+export function cheaperTrump(v: PlayView, card: Card, mode: CheapTrump | undefined): Card {
+  if (!mode || v.legal.length === 1 || v.current.plays.length === 0 || !isTrump(card, v.trump) || !wouldWinNow(v, card)) return card;
+  const low = lowest(v.legal.filter((c) => isTrump(c, v.trump) && wouldWinNow(v, c)), v.trump);
+  if (trumpRank(low, v.trump) === trumpRank(card, v.trump) || mode === 'always') return low;
+  const top = highestUnseenTrump(knowledgeOf(v), v.trump);
+  if (trumpRank(low, v.trump) > top) return low;
+  if (mode === 'best' && trumpRank(card, v.trump) > top) {
+    const sure = v.hand.filter((c) => isTrump(c, v.trump) && trumpRank(c, v.trump) > top).length;
+    if (sure < 3) return low;
+  }
+  // Could an opponent still to play hold a trump? Not if they've already failed to follow one.
+  const outOfTrump = new Set<Seat>();
+  for (const t of [...v.tricks, v.current]) {
+    if (effectiveSuit(t.plays[0]!.card, v.trump) !== v.trump) continue;
+    for (const p of t.plays) if (!isTrump(p.card, v.trump)) outOfTrump.add(p.seat);
+  }
+  const danger = ([0, 1, 2, 3] as Seat[]).some((s) => teamOf(s) !== teamOf(v.seat) && !v.sittingOut.includes(s)
+    && !v.current.plays.some((p) => p.seat === s) && !outOfTrump.has(s));
+  return danger ? card : low;
 }
 
 function play(v: PlayView, p: RuleBotParams): Card {
