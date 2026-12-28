@@ -13,8 +13,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 234, on 30 different days (to 28 Dec) |
-| **Code** | About 20,150 lines: game engine 2,350, experiments and scripts 7,420, app 8,460, tests 1,940 |
+| **Commits** | 235, on 30 different days (to 28 Dec) |
+| **Code** | About 20,250 lines: game engine 2,350, experiments and scripts 7,520, app 8,460, tests 1,940 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
 | **Tests** | 101 engine tests and 50 app tests, all passing |
 | **Experiments** | 26 strategy findings; 62 experiment scripts; over 25 million simulated hands |
@@ -457,6 +457,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - The strategy guide with 26 findings, as a document and a PDF. The newest, Finding 26, says to lead your last trumps before going outside. Finding 25 lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
 
 - Learn & improve shows what kind of thing each option is, with an icon and a label (step 171).
+- The /learn/ page starts with the game itself: a two-minute summary, two coached hands, five beginners' mistakes, then what to do next (step 172).
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.
 - Visitor counts with GoatCounter (no cookies), and the site verified and indexed in Google Search Console.
