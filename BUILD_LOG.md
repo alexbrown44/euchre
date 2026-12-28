@@ -13,8 +13,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 238, on 30 different days (to 28 Dec) |
-| **Code** | About 20,250 lines: game engine 2,350, experiments and scripts 7,520, app 8,460, tests 1,940 |
+| **Commits** | 239, on 30 different days (to 28 Dec) |
+| **Code** | About 20,600 lines: game engine 2,390, experiments and scripts 7,730, app 8,480, tests 1,980 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
 | **Tests** | 101 engine tests and 50 app tests, all passing |
 | **Experiments** | 26 strategy findings; 62 experiment scripts; over 25 million simulated hands |
@@ -431,7 +431,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 174. **The other three coached hands back on /learn/** (28 Dec). Alex noticed that What to do next didn't offer the rest of the coached hands. They had been left behind the Going alone link, where a reader couldn't tell they could be played. Both loners and Defending alone now follow Going alone in the list, making nine next steps.
 
-175. **Don't win with your best trump when a smaller one will do (Finding 27)** (28 Dec). Alex noticed League bots winning a trick with their best trump when another would have won it, then losing the next. They did so about once every 5 or 6 hands. League chose its moments, so it cost little, but the same check showed that Regular bots did it whenever they held an unbeatable trump and an opponent was still to play, at about 0.6 points a time, and the coach gave the same advice. The new rule: keep a trump nobody can beat if a smaller one is winning, and never use a bigger one than needed when nobody left to play can beat it. The exception is holding three unbeatable trumps. Regular bots with it won 56.3% of 53,770 games against those without. League gained slightly (+0.017 a hand) and still beats Regular in 59% of games (62% before). Beginner bots are unchanged. The coach now explains why it keeps the bigger trump, the guide has a new section, and 10 puzzles show the new advice (better in 8, worse in 2). One engine test now uses the League bot's real settings, because Regular had become too strong for the stripped-down version.
+175. **Don't win with your best trump when a smaller one will do (Finding 27)** (28 Dec). Alex noticed League bots winning a trick with their best trump when another would have won it, then losing the next. The hand that prompted it: a bot, last to play, won with the Benny while holding the Ace of trumps, which would have won too, and the Ace was beaten on the next trick. League bots used a bigger trump than needed about once every 5 or 6 hands, though rarely when last to play (about 1 in 160 such choices; none in 46,000 since the fix). League chose its moments, so it cost little, but the same check showed that Regular bots did it whenever they held an unbeatable trump and an opponent was still to play, at about 0.6 points a time, and the coach gave the same advice. The new rule: keep a trump nobody can beat if a smaller one is winning, and never use a bigger one than needed when nobody left to play can beat it. The exception is holding three unbeatable trumps. Regular bots with it won 56.3% of 53,770 games against those without. League gained slightly (+0.017 a hand) and still beats Regular in 59% of games (62% before). Beginner bots are unchanged. The coach now explains why it keeps the bigger trump, the guide has a new section, and 10 puzzles show the new advice (better in 8, worse in 2). One engine test now uses the League bot's real settings, because Regular had become too strong for the stripped-down version.
 
 ---
 
@@ -485,7 +485,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Search impressions have more than doubled: 281 by 28 Dec, from 132 on 22 Dec. /learn/ (81) and the guide (73) lead; going alone (about position 13) and the rules (about 19) are closest to page 1 (step 173).
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
-**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, and the rebuilt /learn/ page, step 172).
+**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, the rebuilt /learn/ page, steps 172 and 174, and the trump rule, step 175).
 
 **Waiting on Alex**
 - What they notice while playing, especially any bot play that looks wrong.
