@@ -87,6 +87,7 @@ export function Home({ onPlay, onRules, onLearn, onAbout, onRecord, canResume, o
           <a className="home-foot-link" href="/rules/">Rules</a>
           <a className="home-foot-link" href="/going-alone/">Going alone</a>
           <a className="home-foot-link" href="/guide/">Strategy guide</a>
+          <a className="home-foot-link" href="/history/">History</a>
         </nav>
         <p className="home-foot-line">Built for our Cornish pub league</p>
       </footer>

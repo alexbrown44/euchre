@@ -862,3 +862,26 @@ a.learn-item { text-decoration: none; }
 .fh-you { font-weight: 700; color: var(--felt); }
 .learn-page .rules-table caption { text-align: left; font-weight: 700; padding: 0 0 6px; }
 @media (prefers-color-scheme: dark) { .fh-you { color: var(--gold, #e3b341); } }
+
+/* propereuchre.com/history/: each claim labelled fact, likely, speculation or unlikely. */
+.h-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.5; color: #fff; white-space: nowrap; vertical-align: 1px; }
+.h-fact { background: #1d7a4e; }
+.h-likely { background: #2b62a0; }
+.h-speculation { background: #8a5a00; }
+.h-unlikely { background: #a33a2c; }
+.h-claim { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid; border-radius: 0 var(--radius) var(--radius) 0; padding: 10px 14px; margin: 12px 0; }
+.h-edge-fact { border-left-color: #1d7a4e; }
+.h-edge-likely { border-left-color: #2b62a0; }
+.h-edge-speculation { border-left-color: #b8862b; }
+.h-edge-unlikely { border-left-color: #a33a2c; }
+.h-claim h3 { margin: 0 0 6px; }
+.h-claim p { margin: 0 0 8px; }
+.h-claim p:last-child, .h-claim ul:last-child { margin-bottom: 0; }
+.h-key { display: grid; gap: 6px; margin: 10px 0 14px; font-size: 14px; }
+.h-key > div { display: grid; grid-template-columns: 96px 1fr; align-items: start; }
+.h-key dd { margin: 0; }
+.rules-section ol.h-timeline { list-style: none; padding: 0; margin: 14px 0; }
+.h-timeline li { display: grid; grid-template-columns: 58px 1fr; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); margin: 0; }
+.h-sources { font-size: 14px; overflow-wrap: anywhere; }
+.history-page section a:not(.btn), .why-history a { color: var(--felt); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .history-page section a:not(.btn), :root:not([data-theme='light']) .why-history a { color: var(--gold); } }

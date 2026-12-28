@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 // (The note above: the build config also compiles this file, for propereuchre.com/learn/, and needs telling.)
 // "Why Euchre?": the first stop for newcomers. Why it's worth learning, how it compares with Whist
-// (the trick-taking game most British players already know), and a little history, folded away.
+// (the trick-taking game most British players already know), and a few lines of history, with a link to propereuchre.com/history/.
 
 const COMPARE: { what: string; whist: string; euchre: string }[] = [
   { what: 'The pack', whist: '52 cards', euchre: '25: the Nine to the Ace of each suit, plus the Benny (the Joker)' },
@@ -93,31 +93,13 @@ export function WhyEuchreContent() {
         </div>
       </section>
 
-      <details className="why-history">
-        <summary>A little history</summary>
+      <section className="why-history">
         <p>
-          <strong>Cousins, not parent and child.</strong> Whist and Euchre both descend from trick-taking games played across Europe in the
-          1500s. One, from Italy and France, was known in England as Trump, from &quot;triumph&quot;, and gave us the word
-          &quot;trumps&quot;.
+          <strong>A little history.</strong> Euchre most likely comes from Jucker, an old card game from Alsace. It was being played in America
+          by 1810, and the Joker was invented for it. How it reached Cornwall is still a mystery.{' '}
+          <a href="/history/">Read the full history</a>, with fact and folklore kept apart.
         </p>
-        <p>
-          <strong>Whist</strong> grew up in England from a game called Ruff and Honours. In 1742 Edmond Hoyle&apos;s <em>Short Treatise on
-          the Game of Whist</em> made it the game of polite society, and &quot;according to Hoyle&quot; came to mean &quot;by the
-          rules&quot;. Bridge grew out of Whist and took over the clubs in the 1890s, but Whist lives on at whist drives.
-        </p>
-        <p>
-          <strong>Euchre</strong> most likely comes from Jucker, a game from Alsace on the French–German border, where the Jacks were the top
-          trumps. German settlers took it to America. Its rules were written down there in the 1840s, and by the late 1800s it was often
-          called America&apos;s national card game. The Joker was added to the pack in the mid-1800s just for Euchre, as the &quot;best
-          bower&quot;, the top trump. In Cornwall we call it the Benny.
-        </p>
-        <p>
-          <strong>How it reached Cornwall</strong> nobody knows for sure. One story credits French prisoners of war held on Dartmoor during
-          the Napoleonic Wars; another, Cornish miners coming home from America. Either way, Cornwall and Devon are now its English
-          heartland, and it&apos;s played in Guernsey too.
-        </p>
-        <p className="hint">Sources: David Parlett&apos;s card-game histories, and the Wikipedia articles on Euchre, Whist and the Joker.</p>
-      </details>
+      </section>
     </>
   );
 }

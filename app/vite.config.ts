@@ -5,11 +5,13 @@ import { guidePage } from './scripts/guide-page.ts';
 import { rulesPage } from './scripts/rules-page.tsx';
 import { learnPage } from './scripts/learn-page.tsx';
 import { goingAlonePage } from './scripts/going-alone-page.tsx';
+import { historyPage } from './scripts/history-page.tsx';
 
 /**
  * Pages of their own that search engines can read, made on every build: propereuchre.com/guide/
  * from STRATEGY_GUIDE.md (scripts/guide-page.ts), and /rules/, /learn/ and /going-alone/ from the
- * app's own pages (scripts/rules-page.tsx, learn-page.tsx, going-alone-page.tsx).
+ * app's own pages (scripts/rules-page.tsx, learn-page.tsx, going-alone-page.tsx). /history/ is written
+ * in scripts/history-page.tsx.
  */
 function sitePagesPlugin(): Plugin {
   let root = '';
@@ -28,6 +30,7 @@ function sitePagesPlugin(): Plugin {
       this.emitFile({ type: 'asset', fileName: 'rules/index.html', source: rulesPage('/' + css.fileName, today) });
       this.emitFile({ type: 'asset', fileName: 'learn/index.html', source: learnPage('/' + css.fileName, today) });
       this.emitFile({ type: 'asset', fileName: 'going-alone/index.html', source: goingAlonePage('/' + css.fileName, today) });
+      this.emitFile({ type: 'asset', fileName: 'history/index.html', source: historyPage('/' + css.fileName, today) });
     },
   };
 }
