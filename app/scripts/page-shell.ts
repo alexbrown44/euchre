@@ -20,8 +20,8 @@ const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').rep
 
 /** The menu, with this page's own link marked. */
 const siteNav = (url: string) =>
-  `<nav class="site-nav" aria-label="Main menu">${SITE_LINKS.map(
-    (l) => `<a href="${l.page}"${url.endsWith(l.page) ? ' aria-current="page"' : ''}>${l.label}</a>`,
+  `<nav class="site-nav" aria-label="Main menu"><a class="nav-home" href="/" aria-label="Proper Euchre: front page"><img src="/logo-mark.svg" alt="" width="26" height="39" /></a>${SITE_LINKS.map(
+    (l) => `<a${l.id === 'play' ? ' class="nav-play"' : ''} href="${l.page}"${url.endsWith(l.page) ? ' aria-current="page"' : ''}>${l.label}</a>`,
   ).join('')}</nav>`;
 
 /** The whole page: `body` is the content of <body>; `css` the app's stylesheet; `today` the build date. */

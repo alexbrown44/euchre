@@ -8,11 +8,18 @@ export function SiteNav({ current, route, onGo }: { current: SiteLink['id'] | nu
     e.preventDefault();
     if (to !== route) onGo(to);
   };
+  // The menu replaces the page's own back arrow, except on something opened from another screen (a section
+  // of the guide or rules, a list of hands), where the arrow goes back to your place.
+  const opened = route.includes('/');
   return (
-    <nav className="site-nav" aria-label="Main menu">
+    <nav className={`site-nav${opened ? ' keep-back' : ''}`} aria-label="Main menu">
+      <a className="nav-home" href="/" aria-label="Proper Euchre: front page" onClick={(e) => click(e, '')}>
+        <img src="/logo-mark.svg" alt="" width={26} height={39} />
+      </a>
       {SITE_LINKS.map((l) => (
         <a
           key={l.id}
+          className={l.id === 'play' ? 'nav-play' : undefined}
           href={l.route ? `/#${l.route}` : l.page}
           aria-current={l.id !== current ? undefined : l.route === route ? 'page' : 'true'}
           onClick={l.route ? (e) => click(e, l.route!) : undefined}
