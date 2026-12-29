@@ -39,22 +39,18 @@ export function Rules({ section, onBack, backLabel = 'Back', page = false }: { s
   }, [section]);
   return (
     <main className="rules">
-      <header className="rules-bar">
-        {page ? (
-          <a className="btn btn-small rules-back" href="/" aria-label="Proper Euchre: play and learn">
-            ←
-          </a>
-        ) : (
+      {!page && (
+        <header className="rules-bar">
           <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label={backLabel}>
             ←
           </button>
-        )}
-        <h1>{page ? 'How to play Cornish Euchre' : 'How to play: our rules'}</h1>
-      </header>
+          <h1>How to play: our rules</h1>
+        </header>
+      )}
 
       <section className="learn-hero">
         <div>
-          <h2>Euchre, the way we play it</h2>
+          <h1>How to play Cornish Euchre</h1>
           <p>
             {page
               ? "Euchre as it's played in Cornwall's pubs: 25 cards, with the Joker, called the Benny, as the top trump."

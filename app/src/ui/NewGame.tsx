@@ -30,7 +30,7 @@ export function NewGame({ settings, onChange, onStart, canResume, onBack }: Prop
 
       <section className="learn-hero">
         <div>
-          <h2>Take a seat at the table</h2>
+          <h1>Play Euchre against bots</h1>
           <p>You and a bot partner, sitting opposite, against two bots. Your choices are remembered for next time.</p>
         </div>
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />

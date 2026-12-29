@@ -1,6 +1,7 @@
 // The menu at the top of every page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { pageShell } from '../scripts/page-shell.ts';
 import { NAV_SCREENS, SITE_LINKS } from '../src/ui/siteNav.ts';
 
@@ -16,4 +17,12 @@ test('each page of its own shows the way home and all six links, and marks only 
 
 test('games, coached hands and quizzes have no menu', () => {
   for (const s of ['play', 'practice', 'review-game', 'first-hand', 'first-loner', 'second-loner', 'defending-alone', 'defending', 'quiz']) assert.ok(!(s in NAV_SCREENS), s);
+});
+
+test('each page of its own has one main heading, in the green banner', { skip: !existsSync('dist/history/index.html') && 'not built' }, () => {
+  for (const p of ['learn', 'rules', 'guide', 'going-alone', 'history']) {
+    const html = readFileSync(`dist/${p}/index.html`, 'utf8');
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1, p);
+    assert.match(html, /<section class="learn-hero">\s*<div>\s*<h1>/, p);
+  }
 });

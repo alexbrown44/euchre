@@ -374,7 +374,7 @@ button.card { cursor: default; }
 .learn-hero { display: flex; align-items: center; gap: 14px; }
 .learn-hero > div { flex: 1; min-width: 0; }
 .learn-hero-logo { flex: none; width: 56px; height: 84px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
-.learn-hero h2 { margin: 0 0 4px; font-size: 22px; }
+.learn-hero h1 { margin: 0 0 4px; font-size: 22px; }
 .learn-hero p { margin: 0; color: #d6ebe4; font-size: 14px; }
 .learn-tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 480px) { .learn-tracks { grid-template-columns: 1fr; } }
@@ -448,7 +448,6 @@ button.card { cursor: default; }
 /* The guide's own page, propereuchre.com/guide/ (scripts/guide-page.ts): links instead of buttons. */
 .guide-contents nav a { display: block; color: var(--ink); padding: 8px 4px; border-radius: 8px; text-decoration: none; }
 .guide-contents nav a:hover { background: var(--bg); }
-.guide-page .rules-back { display: grid; place-items: center; text-decoration: none; }
 .guide-intro p { margin: 0 0 10px; }
 .guide-intro a:not(.btn) { color: var(--felt); }
 .guide-page-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
@@ -851,8 +850,6 @@ section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel
 /* propereuchre.com/learn/: the first hand written out, and the practice list as links. */
 .learn-page .learn-items { padding: 0; }
 .learn-page .learn-hero + .guide-page-actions { margin: 14px 0; }
-.learn-page .rules-section[id] { scroll-margin-top: 76px; }
-@media (max-width: 480px) { .learn-page .rules-section[id] { scroll-margin-top: 100px; } } /* the title takes two lines */
 a.learn-item { text-decoration: none; }
 .learn-page .mini-key { font-size: 12px; color: var(--muted); margin: -2px 0 8px; }
 .fh-step h3 { margin: 22px 0 6px; font-size: 15px; }
@@ -902,8 +899,12 @@ a.learn-item { text-decoration: none; }
 .site-nav a.nav-home img { display: block; }
 :root .site-nav.site-nav a.nav-play { min-height: 38px; padding: 0 22px; border-radius: 999px; background: var(--gold); color: #2b2108; font-weight: 700; }
 :root .site-nav.site-nav a.nav-play:hover { background: #ecc676; text-decoration: none; }
-/* The menu does the back arrow's job, except on something opened from another screen. */
-.site-nav:not(.keep-back) ~ main .rules-back { display: none; }
+/* One title a page. With the menu, it's the green banner's heading. Without it, or on something opened from
+   another screen, it's the title line, which has the back arrow, and the banner steps aside. */
+.rules-bar + .learn-hero { display: none; }
+.site-nav:not(.keep-back) ~ main > .rules-bar { display: none; }
+.site-nav:not(.keep-back) ~ main > .rules-bar + .learn-hero { display: flex; }
+.site-nav:not(.keep-back) ~ main :is(.rules-section, .guide-body h2, .guide-body h3) { scroll-margin-top: 14px; }
 @media (max-width: 480px) {
   .site-nav { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 2px 4px; padding-bottom: 8px; }
   .site-nav a { min-height: 40px; padding: 0 2px; }

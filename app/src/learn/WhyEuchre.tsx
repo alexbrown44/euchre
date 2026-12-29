@@ -24,7 +24,7 @@ export function WhyEuchre({ onBack, onGo }: { onBack: () => void; onGo: (route: 
 
       <section className="learn-hero">
         <div>
-          <h2>A quick game with a lot in it</h2>
+          <h1>Why Euchre?</h1>
           <p>Five cards each, a partner across the table, and a hand over in a few minutes.</p>
         </div>
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />

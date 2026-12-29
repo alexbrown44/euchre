@@ -81,7 +81,7 @@ export function Learn({ onBack, onGo }: { onBack: () => void; onGo: (route: stri
 
       <section className="learn-hero">
         <div>
-          <h2>Get better at Euchre</h2>
+          <h1>Get better at Euchre</h1>
           <p>{track === null ? 'New to the game, or after an edge at the pub? Pick a track. You can switch at any time.' : 'Pick up where you left off, or switch track below.'}</p>
         </div>
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />

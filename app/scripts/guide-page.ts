@@ -21,14 +21,9 @@ export function guidePage(source: string, css: string, today: string): string {
     .map((h) => `<a href="#${h.id}">${h.text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a>`)
     .join('');
   const body = `    <main class="rules guide guide-page">
-      <header class="rules-bar">
-        <a class="btn btn-small rules-back" href="/" aria-label="Proper Euchre: play and learn">←</a>
-        <h1>Euchre strategy guide</h1>
-      </header>
-
       <section class="learn-hero">
         <div>
-          <h2>Every rule of thumb, with the evidence</h2>
+          <h1>Euchre strategy guide</h1>
           <p>Tested by simulating hundreds of thousands of hands, playing the same hand out each way.</p>
         </div>
         <img class="learn-hero-logo" src="/logo-mark.svg" alt="" width="56" height="84" />

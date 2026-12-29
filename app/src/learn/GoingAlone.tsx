@@ -40,22 +40,18 @@ function TableDiagram({ alone, out, dealer, caller, caption }: { alone: Seat[]; 
 export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack: () => void; onGo: (route: string) => void; page?: boolean; walkthrough?: ReactNode }) {
   return (
     <main className="rules why going-alone">
-      <header className="rules-bar">
-        {page ? (
-          <a className="btn btn-small rules-back" href="/" aria-label="Proper Euchre: play and learn">
-            ←
-          </a>
-        ) : (
+      {!page && (
+        <header className="rules-bar">
           <button type="button" className="btn btn-small rules-back" onClick={onBack} aria-label="Back">
             ←
           </button>
-        )}
-        <h1>{page ? 'Going alone in Euchre' : 'Going alone'}</h1>
-      </header>
+          <h1>Going alone</h1>
+        </header>
+      )}
 
       <section className="learn-hero">
         <div>
-          <h2>Dropping your partner</h2>
+          <h1>Going alone in Euchre</h1>
           <p>When you can play a hand on your own, and why it&apos;s worth the risk.</p>
         </div>
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />

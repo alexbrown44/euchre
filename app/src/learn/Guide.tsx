@@ -24,7 +24,7 @@ export function Guide({ section, onBack }: { section: string | null; onBack: () 
 
       <section className="learn-hero">
         <div>
-          <h2>Every rule of thumb, with the evidence</h2>
+          <h1>Euchre strategy guide</h1>
           <p>Tested by simulating hundreds of thousands of hands under our house rules.</p>
         </div>
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />

@@ -45,7 +45,7 @@ export function WeakSpots({ onBack, onGo }: { onBack: () => void; onGo: (route: 
 
       <section className="learn-hero">
         <div>
-          <h2>Know what to practise</h2>
+          <h1>Your weak spots</h1>
           <p>How often you get each kind of decision right in the quizzes and puzzles.</p>
         </div>
         <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />

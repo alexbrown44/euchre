@@ -109,16 +109,9 @@ const TIMELINE: [string, Label, ReactNode][] = [
 function HistoryPage() {
   return (
     <main className="rules why guide-page learn-page history-page">
-      <header className="rules-bar">
-        <a className="btn btn-small rules-back" href="/" aria-label="Proper Euchre: play and learn">
-          ←
-        </a>
-        <h1>The history of Euchre</h1>
-      </header>
-
       <section className="learn-hero">
         <div>
-          <h2>Fact, theory and folklore</h2>
+          <h1>The history of Euchre</h1>
           <p>
             Steamboat gamblers, shipwrecked explorers, a game that gave the world the Joker, and a Cornish mystery nobody has solved.
           </p>

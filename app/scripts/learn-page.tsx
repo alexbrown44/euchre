@@ -69,16 +69,9 @@ function LearnPage() {
   });
   return (
     <main className="rules why guide-page learn-page">
-      <header className="rules-bar">
-        <a className="btn btn-small rules-back" href="/" aria-label="Proper Euchre: play and learn">
-          ←
-        </a>
-        <h1>Learn Euchre: a beginner&apos;s guide</h1>
-      </header>
-
       <section className="learn-hero">
         <div>
-          <h2>New to Euchre? Start here</h2>
+          <h1>Learn Euchre: a beginner&apos;s guide</h1>
           <p>
             Euchre is a quick card game for four players in two teams. This page explains how it works, then plays out two real hands,
             trick by trick, with a coach&apos;s notes.

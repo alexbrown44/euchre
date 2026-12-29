@@ -32,7 +32,7 @@ function Hero() {
   return (
     <section className="learn-hero">
       <div>
-        <h2>How your game is going</h2>
+        <h1>Your record</h1>
         <p>Your games against the bots, and your calls checked against the League bot&apos;s on the same cards.</p>
       </div>
       <img className="learn-hero-logo" src="/logo-mark.svg" alt="" width={56} height={84} />

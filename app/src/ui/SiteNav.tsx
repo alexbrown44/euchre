@@ -8,7 +8,7 @@ export function SiteNav({ current, route, onGo }: { current: SiteLink['id'] | nu
     e.preventDefault();
     if (to !== route) onGo(to);
   };
-  // The menu replaces the page's own back arrow, except on something opened from another screen (a section
+  // The menu replaces the page's own title line and back arrow (see .rules-bar in styles.css), except on something opened from another screen (a section
   // of the guide or rules, a list of hands), where the arrow goes back to your place.
   const opened = route.includes('/');
   return (
