@@ -4,7 +4,7 @@
 // rendered to plain HTML at build time (see vite.config.ts), with the three coached hands written out
 // from their scripts (src/learn/firstLoner.ts, secondLoner.ts, defendingAlone.ts), so the two can't drift apart.
 import { renderToStaticMarkup } from 'react-dom/server';
-import { GoingAlone } from '../src/learn/GoingAlone.tsx';
+import { ALONE_HANDS, GoingAlone } from '../src/learn/GoingAlone.tsx';
 import { FIRST_LONER } from '../src/learn/firstLoner.ts';
 import { DEFENDING_ALONE } from '../src/learn/defendingAlone.ts';
 import { SECOND_LONER } from '../src/learn/secondLoner.ts';
@@ -21,21 +21,18 @@ function LonerHands() {
   const hands = [
     {
       hand: FIRST_LONER,
-      id: 'a-loner-hand',
       heading: 'A loner hand as the dealer, step by step',
       seats: "You're the dealer. Your partner sits opposite; West, on your left, and East are your opponents.",
       parts: [[0, 'The deal'], [3, 'The call'], [5, 'The play']] as [number, string][],
     },
     {
       hand: SECOND_LONER,
-      id: 'a-loner-hand-not-the-dealer',
       heading: "A loner hand when you're not the dealer, step by step",
       seats: "East, on your right, is the dealer, so you speak and lead first. Your partner sits opposite; West and East are your opponents.",
       parts: [[0, 'The deal'], [2, 'The call'], [5, 'The play']] as [number, string][],
     },
     {
       hand: DEFENDING_ALONE,
-      id: 'defending-alone-hand',
       heading: 'Defending alone, step by step',
       seats: "You're the dealer, and West, on your left, calls trumps. Your partner sits opposite; West and East are your opponents.",
       parts: [[0, 'The deal'], [2, 'The call'], [5, 'The play']] as [number, string][],
@@ -43,8 +40,8 @@ function LonerHands() {
   ];
   return (
     <>
-      {hands.map(({ hand, id, heading, seats, parts }) => (
-        <section key={id} id={id}>
+      {hands.map(({ hand, heading, seats, parts }) => (
+        <section key={hand.id} id={ALONE_HANDS[hand.id]}>
           <h2>{heading}</h2>
           <p>One real deal, played out with a coach&apos;s notes. {seats}</p>
           <div className="guide-page-actions">

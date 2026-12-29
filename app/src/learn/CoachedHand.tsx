@@ -207,7 +207,7 @@ export function CoachedHand({ hand: script, onBack, onGo }: { hand: Hand; onBack
                     <button type="button" className="btn-link" onClick={restart}>
                       Play this hand again
                     </button>
-                    <button type="button" className="btn-link" onClick={onBack}>
+                    <button type="button" className="btn-link" onClick={() => onGo('learn')}>
                       Back to Learn &amp; improve
                     </button>
                   </div>

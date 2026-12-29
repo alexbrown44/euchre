@@ -912,3 +912,10 @@ a.learn-item { text-decoration: none; }
   :root .site-nav.site-nav a.nav-play { padding: 0 2px; }
 }
 @media (max-width: 350px) { .site-nav { grid-template-columns: auto 1.35fr 1fr 1fr; } .site-nav a { font-size: 14px; white-space: nowrap; } }
+
+/* The coached hands on Going alone. */
+.going-alone .learn-items { margin: 10px 0 0; padding: 0; }
+.going-alone .learn-items > li { margin: 0; }
+.ga-read { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; font-size: 14px; color: var(--felt); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .ga-read { color: var(--gold); } }
+.going-alone section[id] { scroll-margin-top: 14px; }

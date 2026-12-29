@@ -5,6 +5,59 @@
 // follows the strategy guide's one-page card.
 
 import type { ReactNode } from 'react';
+import { TRACKS } from './Learn.tsx';
+import { KindIcon, KindLine } from './LearnKind.tsx';
+import { isDone } from './progress.ts';
+
+/** The coached hands on going alone, and where each is written out on propereuchre.com/going-alone/. */
+export const ALONE_HANDS: Record<string, string> = {
+  'first-loner': 'a-loner-hand',
+  'second-loner': 'a-loner-hand-not-the-dealer',
+  'defending-alone': 'defending-alone-hand',
+};
+
+/** Those hands to play with the coach, titled and described as they are on Learn & improve. */
+function CoachedHands({ page, onGo }: { page: boolean; onGo: (route: string) => void }) {
+  return (
+    <section>
+      <h2>Try it with the coach</h2>
+      <p>
+        Three real deals to play, with the coach explaining each step.
+        {page && ' You can also read each one, trick by trick, further down this page.'}
+      </p>
+      <ol className="learn-items">
+        {TRACKS.new.items
+          .filter((it) => it.route! in ALONE_HANDS)
+          .map((it, i) => {
+            const card = (
+              <>
+                <KindIcon kind={it.kind} />
+                <span className="learn-item-text">
+                  <KindLine kind={it.kind} step={i + 1} />
+                  <span className="mode-title">{it.title}</span>
+                  <span className="mode-blurb">{it.blurb}</span>
+                  {!page && isDone(it.lesson!) && <span className="learn-best">Done</span>}
+                </span>
+                <span className="learn-go" aria-hidden="true">›</span>
+              </>
+            );
+            return (
+              <li key={it.route}>
+                {page ? (
+                  <>
+                    <a className="learn-item" href={`/#${it.route}`}>{card}</a>
+                    <a className="ga-read" href={`#${ALONE_HANDS[it.route!]}`}>Or read it step by step</a>
+                  </>
+                ) : (
+                  <button type="button" className="learn-item" onClick={() => onGo(it.route!)}>{card}</button>
+                )}
+              </li>
+            );
+          })}
+      </ol>
+    </section>
+  );
+}
 
 type Seat = 'You' | 'Partner' | 'Left' | 'Right';
 
@@ -65,6 +118,8 @@ export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack
         </p>
         <p>Your partner&apos;s cards don&apos;t come back into play, so drop only with a hand that can do the job on its own.</p>
       </section>
+
+      <CoachedHands page={page} onGo={onGo} />
 
       <section>
         <h2>Why do it? The points</h2>
@@ -223,7 +278,7 @@ export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack
           <button type="button" className="btn btn-primary" onClick={() => onGo('guide/6-loner-hands')}>
             Read more in the strategy guide ›
           </button>
-          <button type="button" className="btn" onClick={onBack}>
+          <button type="button" className="btn" onClick={() => onGo('learn')}>
             Back to Learn &amp; improve
           </button>
         </div>

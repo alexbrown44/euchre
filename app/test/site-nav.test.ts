@@ -26,3 +26,12 @@ test('each page of its own has one main heading, in the green banner', { skip: !
     assert.match(html, /<section class="learn-hero">\s*<div>\s*<h1>/, p);
   }
 });
+
+test('Going alone offers its three coached hands before the long read, each with its written-out version', { skip: !existsSync('dist/going-alone/index.html') && 'not built' }, () => {
+  const html = readFileSync('dist/going-alone/index.html', 'utf8');
+  for (const [route, id] of [['first-loner', 'a-loner-hand'], ['second-loner', 'a-loner-hand-not-the-dealer'], ['defending-alone', 'defending-alone-hand']]) {
+    const card = html.indexOf(`class="learn-item" href="/#${route}"`);
+    assert.ok(card > 0 && card < html.indexOf('Why do it? The points'), route);
+    assert.ok(html.includes(`href="#${id}"`) && html.includes(`<section id="${id}"`), id!);
+  }
+});
