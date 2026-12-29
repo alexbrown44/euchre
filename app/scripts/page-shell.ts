@@ -1,6 +1,8 @@
 // The frame shared by the site's pages of their own (/guide/, /rules/): plain HTML that search
 // engines can read without running the app, styled by the app's built stylesheet.
 
+import { SITE_LINKS } from '../src/ui/siteNav.ts';
+
 export interface PageMeta {
   /** The full address, e.g. https://propereuchre.com/guide/ */
   url: string;
@@ -15,6 +17,12 @@ export interface PageMeta {
 }
 
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** The menu, with this page's own link marked. */
+const siteNav = (url: string) =>
+  `<nav class="site-nav" aria-label="Main menu">${SITE_LINKS.map(
+    (l) => `<a href="${l.page}"${url.endsWith(l.page) ? ' aria-current="page"' : ''}>${l.label}</a>`,
+  ).join('')}</nav>`;
 
 /** The whole page: `body` is the content of <body>; `css` the app's stylesheet; `today` the build date. */
 export function pageShell(meta: PageMeta, body: string, css: string, today: string): string {
@@ -64,6 +72,7 @@ export function pageShell(meta: PageMeta, body: string, css: string, today: stri
     <script data-goatcounter="https://propereuchre.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
+${siteNav(meta.url)}
 ${body}
   </body>
 </html>

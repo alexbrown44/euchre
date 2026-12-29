@@ -23,6 +23,8 @@ import { SEAT_NAMES } from './config.ts';
 import { loadSettings, saveSettings, type Settings } from './settings.ts';
 import { countPage } from './analytics.ts';
 import { Record } from './ui/Record.tsx';
+import { SiteNav } from './ui/SiteNav.tsx';
+import { NAV_SCREENS } from './ui/siteNav.ts';
 
 const GAME_KEY = 'euchre.solo-game.v1';
 /** The guided practice game is a short one. */
@@ -259,7 +261,14 @@ export default function App() {
         </>
       );
     }
-    if (other) return other;
+    if (other) {
+      return (
+        <>
+          {page! in NAV_SCREENS && <SiteNav current={NAV_SCREENS[page!]!} route={route} onGo={go} />}
+          {other}
+        </>
+      );
+    }
   }
 
   if (game && route === 'play') {

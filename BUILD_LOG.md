@@ -16,7 +16,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | **Commits** | 239, on 30 different days (to 28 Dec) |
 | **Code** | About 20,600 lines: game engine 2,390, experiments and scripts 7,730, app 8,480, tests 1,980 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
-| **Tests** | 101 engine tests and 53 app tests, all passing |
+| **Tests** | 101 engine tests and 55 app tests, all passing |
 | **Experiments** | 26 strategy findings; 62 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, About & feedback |
 
@@ -433,6 +433,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 175. **Don't win with your best trump when a smaller one will do (Finding 27)** (28 Dec). Alex noticed League bots winning a trick with their best trump when another would have won it, then losing the next. The hand that prompted it: a bot, last to play, won with the Benny while holding the Ace of trumps, which would have won too, and the Ace was beaten on the next trick. League bots used a bigger trump than needed about once every 5 or 6 hands, though rarely when last to play (about 1 in 160 such choices; none in 46,000 since the fix). League chose its moments, so it cost little, but the same check showed that Regular bots did it whenever they held an unbeatable trump and an opponent was still to play, at about 0.6 points a time, and the coach gave the same advice. The new rule: keep a trump nobody can beat if a smaller one is winning, and never use a bigger one than needed when nobody left to play can beat it. The exception is holding three unbeatable trumps. Regular bots with it won 56.3% of 53,770 games against those without. League gained slightly (+0.017 a hand) and still beats Regular in 59% of games (62% before). Beginner bots are unchanged. The coach now explains why it keeps the bigger trump, the guide has a new section, and 10 puzzles show the new advice (better in 8, worse in 2). One engine test now uses the League bot's real settings, because Regular had become too strong for the stripped-down version.
 176. **The history of Euchre, a page of its own: /history/** (28 Dec). Alex wanted a deep dive into the game's history, with fact kept apart from speculation and every claim sourced with links, thorough but interesting. The research came first. Much of what's online is copied without sources, so the old books and newspapers were read in the original where possible: a Philadelphia book of 1810 that names "eucre", an actor's memoir of learning "uker" on a steamboat in 1829, an 1868 rule book with "Euchre with the Joker" (whose rule for a turned-up Joker is very close to our Benny rule), and an 1865 letter from an English train that calls Euchre a new game. Every main claim is labelled Fact, Likely, Speculation or Unlikely. Alex asked for the common Cornish belief that miners took Euchre to North America to be tested: introducing it is unlikely, because it was in print there before they arrived in numbers; playing it there is likely; and they may have brought it back. The Dartmoor prisoners story turned out to have no source, and they left decades before the first known Joker. How Euchre reached Cornwall, and why the Benny is called that, are still unknown, and the page asks readers for help. It has 36 linked sources and three new tests, which check that claims and sources are linked. The short history in Why Euchre? and on /learn/ is now a few lines with a link, so nothing is repeated.
+177. **A menu at the top of every page** (29 Dec). Alex's idea: Learn, Rules, Strategy, Going alone, History and Play, linked from every header. It matters more now that people arrive from Google straight onto one page. Alex chose between two mock-ups, above the title or inside the green banner, and picked above the title. The current page is underlined in gold, and phones show two rows of three, so nothing hides behind a menu button. The front page doesn't need it, and games, coached hands and quizzes don't show it, so nobody leaves one by accident (nor when reading a rule from inside a quiz). One list feeds both the app and the public pages, so they can't drift apart. Two new tests.
 
 ---
 
@@ -456,7 +457,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (28 Dec 2026)
+## Where we are now (29 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
@@ -465,6 +466,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 - Learn & improve shows what kind of thing each option is, with an icon and a label (step 171).
 - The /learn/ page starts with the game itself: a two-minute summary, two coached hands, five beginners' mistakes, then what to do next (step 172).
+- A menu at the top of every page except the front page, games, coached hands and quizzes (step 177).
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
 - Logo, icons, the Benny card, About & feedback.
 - Visitor counts with GoatCounter (no cookies), and the site verified and indexed in Google Search Console.
@@ -486,7 +488,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Search impressions have more than doubled: 281 by 28 Dec, from 132 on 22 Dec. /learn/ (81) and the guide (73) lead; going alone (about position 13) and the rules (about 19) are closest to page 1 (step 173).
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
-**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, the rebuilt /learn/ page, steps 172 and 174, the trump rule, step 175, and the history page, step 176).
+**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, the rebuilt /learn/ page, steps 172 and 174, the trump rule, step 175, the history page, step 176, and the menu, step 177).
 
 **Waiting on Alex**
 - What they notice while playing, especially any bot play that looks wrong.
