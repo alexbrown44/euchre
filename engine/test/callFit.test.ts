@@ -7,7 +7,7 @@ import { applyBidAction, contractOf, startBidding } from '../src/bidding.ts';
 import { applyPlay, startPlay } from '../src/play.ts';
 import { DEFAULT_PARAMS, ruleBot, lastTrumpToLead } from '../src/bots/ruleBot.ts';
 import { callsFitter } from '../src/bots/callFit.ts';
-import { bossTrumpToLead, defenderLeadChoices, fitStats, leaveAceChoices, throwInstead, monteCarloBot, outsideLeadChoices } from '../src/bots/monteCarlo.ts';
+import { bossTrumpToLead, defenderLeadChoices, fitStats, leaveAceChoices, leaveTrumpChoices, throwInstead, monteCarloBot, outsideLeadChoices } from '../src/bots/monteCarlo.ts';
 import { cardId, isTrump, trumpRank, type Card } from '../src/cards.ts';
 import { highestUnseenTrump, knowledgeOf, wouldWinNow } from '../src/bots/knowledge.ts';
 import { playGame } from '../src/game.ts';
@@ -148,6 +148,30 @@ test("with leavePartnersAce, a bot doesn't trump its partner's winning outside A
       if (leaveAceChoices(v)) {
         applied++;
         assert.ok(!isTrump(card, v.trump), "trumped partner's Ace");
+      }
+      p = applyPlay(p, card);
+    }
+  }
+  assert.ok(applied > 50, `only ${applied} chances`);
+});
+
+test("with leavePartnersTrump, a bot throws an outside card on a trick its partner has trumped, and is always last there", () => {
+  const rule = monteCarloBot({ worlds: 4, params: DEFAULT_PARAMS, seed: 5, fitCalls: true, leavePartnersTrump: true });
+  const rng = createRng(47);
+  let applied = 0;
+  for (let h = 0; h < 600; h++) {
+    const deal = dealHand((h % 4) as Seat, rng);
+    let b = startBidding(deal);
+    while (b.turn !== null) b = applyBidAction(b, rule.bid(bidView(b, b.turn, [0, 0], 10)));
+    if (b.phase !== 'done') continue;
+    let p = startPlay(contractOf(b), deal.dealer);
+    while (p.turn !== null) {
+      const v = playView(p, p.turn, [0, 0], 10, deal.upcard, b.history);
+      const card = rule.play(v);
+      if (leaveTrumpChoices(v)) {
+        applied++;
+        assert.equal(v.current.plays.length + 1, 4 - v.sittingOut.length, 'somebody was still to play');
+        assert.ok(!isTrump(card, v.trump), "used a trump on partner's trump");
       }
       p = applyPlay(p, card);
     }

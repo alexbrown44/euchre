@@ -60,6 +60,12 @@ export interface MonteCarloOptions {
    */
   leavePartnersAce?: boolean;
   /**
+   * A fixed rule (Alex's, 30 Dec 2026): when your partner has trumped in on an outside lead and is winning, throw
+   * an outside card, unless you hold only trumps. You're always last to play then, so nobody can beat them.
+   * Off by default.
+   */
+  leavePartnersTrump?: boolean;
+  /**
    * A fixed rule (Alex's, 27 Dec 2026): out of the suit led, never throw an outside Ace while holding
    * a lower outside card. The one exception is a hand with somebody alone, when an opponent is known to
    * be out of the Ace's suit (throwing it scored 0.11 better there). Off by default.
@@ -283,6 +289,15 @@ export function leaveAceChoices(v: PlayView): Card[] | null {
   return toPlay.some((s) => voids.get(s)?.has(led)) ? null : others;
 }
 
+/** The outside cards to throw on a trick partner has trumped and is winning, or null if leavePartnersTrump doesn't apply. */
+export function leaveTrumpChoices(v: PlayView): Card[] | null {
+  const lead = v.current.plays[0]?.card;
+  const partner = v.current.plays.find((p) => p.seat === partnerOf(v.seat))?.card;
+  if (!lead || !partner || isTrump(lead, v.trump) || !isTrump(partner, v.trump) || !partnerIsWinning(v)) return null;
+  const others = v.legal.filter((c) => !isTrump(c, v.trump));
+  return others.length === 0 || others.length === v.legal.length ? null : others;
+}
+
 /** The lower outside cards to throw instead of `card`, lowest first, or null if keepOutsideAce doesn't apply. */
 export function throwInstead(v: PlayView, card: Card): Card[] | null {
   const lead = v.current.plays[0];
@@ -310,7 +325,7 @@ function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent):
     const boss = bossTrumpToLead(v);
     if (boss) return boss;
   }
-  const candidates = (o.leavePartnersAce ? leaveAceChoices(v) : null) ?? (o.defenderNoTrumpLead ? defenderLeadChoices(v) : v.legal);
+  const candidates = (o.leavePartnersAce ? leaveAceChoices(v) : null) ?? (o.leavePartnersTrump ? leaveTrumpChoices(v) : null) ?? (o.defenderNoTrumpLead ? defenderLeadChoices(v) : v.legal);
   if (candidates.length === 1) return candidates[0]!;
   const totals = new Map<string, number>(candidates.map((c) => [cardId(c), 0]));
   let worlds = 0;
