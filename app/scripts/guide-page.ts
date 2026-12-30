@@ -12,8 +12,8 @@ export const GUIDE_DESCRIPTION =
 
 /** The whole page. `css` is the app's built stylesheet; `today` is the build date (YYYY-MM-DD). */
 export function guidePage(source: string, css: string, today: string): string {
-  // The rules link in the guide points at a file in the repository; here it points at the app's rules.
-  const doc = guideToHtml(source.replace('[EUCHRE_RULES.md](EUCHRE_RULES.md)', '[our house rules](https://propereuchre.com/rules/)'));
+  // The introduction above the contents says who the guide is for, so the line saying so is left out here.
+  const doc = guideToHtml(source.replace(/^\*For the .*\n/m, ''));
   // Links within propereuchre.com stay in the same tab.
   const html = doc.html.replace(/<a href="https:\/\/propereuchre\.com\/([^"]*)" target="_blank" rel="noopener noreferrer">/g, '<a href="/$1">');
   const contents = doc.headings
@@ -30,16 +30,10 @@ export function guidePage(source: string, css: string, today: string): string {
       </section>
 
       <section class="rules-key guide-intro">
-        <h2>Who this guide is for</h2>
-        <p>Players who want to get good at Euchre: when to order up or pass, when to go alone, what to discard and what to lead. None of it is opinion. Each rule was tested by playing the same hand out each way, call or pass, alone or with a partner, this card or that, and measuring which choice scored more.</p>
-        <p>It was written for a Cornish pub league, which plays with a Joker (the <strong>Benny</strong>) as the top trump and a few house rules of its own. Most of the advice should carry over to standard Euchre, though it was tested under these rules: ordering up, naming trump in round two, the discard, leads, trumping in and loner play. The parts on the Benny, Up and Down and defending alone are particular to <a href="/rules/">our rules</a>.</p>
-        <div class="guide-page-actions">
-          <a class="btn btn-primary" href="/#new-game">Play against bots</a>
-          <a class="btn" href="/#learn">Quizzes and puzzles</a>
-        </div>
+        <p>When to order up or pass, when to go alone, what to discard and what to lead. It's written for a Cornish pub league that plays with a Joker (the <strong>Benny</strong>) as the top trump. Most of it should carry over to standard Euchre. The parts on the Benny, Up and Down and defending alone are particular to <a href="/rules/">our house rules</a>.</p>
       </section>
 
-      <details class="guide-contents" open>
+      <details class="guide-contents">
         <summary>Contents</summary>
         <nav aria-label="Guide sections">${contents}</nav>
       </details>

@@ -460,9 +460,16 @@ a.home-foot-link:hover { text-decoration: underline; }
 .guide-body ul, .guide-body ol { padding-left: 22px; }
 .guide-body li { margin-bottom: 6px; }
 .guide-body .ref { color: var(--gold-deep); font-size: 12px; font-weight: 700; white-space: nowrap; }
-.guide-body li.why, .guide-body li.likely { list-style: none; margin: 6px 0 8px -16px; padding: 6px 10px; border-left: 3px solid; border-radius: 0 8px 8px 0; font-size: 14px; }
-.guide-body li.why { background: color-mix(in srgb, var(--felt-light) 12%, var(--panel)); border-color: var(--felt-light); }
-.guide-body li.likely { background: color-mix(in srgb, var(--gold) 14%, var(--panel)); border-color: var(--gold); }
+.guide-body .why { padding-left: 12px; border-left: 3px solid var(--gold); }
+.guide-body .old-anchor { display: block; scroll-margin-top: 64px; }
+.guide-body .evidence { margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 15px; }
+.guide-body .evidence summary { min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; cursor: pointer; font-weight: 700; color: var(--felt); list-style: none; }
+.guide-body .evidence summary::-webkit-details-marker { display: none; }
+.guide-body .evidence summary::before { content: '+'; width: 1ch; }
+.guide-body .evidence[open] summary::before { content: '−'; }
+.guide-body .evidence summary + * { margin-top: 0; }
+@media (max-width: 480px) { .guide-body .guide-table { margin-left: -6px; margin-right: -6px; } .guide-body .guide-table :is(th, td) { font-size: 13px; padding: 6px 5px; } .guide-body .guide-table .num { white-space: normal; } }
+.guide-body .evidence > :not(summary) { margin-left: 12px; margin-right: 12px; }
 .guide-table { overflow-x: auto; margin: 8px 0 14px; }
 .guide-table table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .guide-table th { background: var(--felt); color: #fff; text-align: left; padding: 6px 8px; }
@@ -470,7 +477,7 @@ a.home-foot-link:hover { text-decoration: underline; }
 .guide-table .num { text-align: right; white-space: nowrap; }
 section.guide-card { background: color-mix(in srgb, var(--gold) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--line)); border-radius: var(--radius); padding: 2px 14px 10px; margin-top: 20px; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .guide-body h2, :root:not([data-theme='light']) .guide-body h3 { color: var(--gold); }
+  :root:not([data-theme='light']) .guide-body :is(h2, h3, .evidence summary) { color: var(--gold); }
 }
 
 /* Quizzes */
@@ -904,7 +911,7 @@ a.learn-item { text-decoration: none; }
 .rules-bar + .learn-hero { display: none; }
 .site-nav:not(.keep-back) ~ main > .rules-bar { display: none; }
 .site-nav:not(.keep-back) ~ main > .rules-bar + .learn-hero { display: flex; }
-.site-nav:not(.keep-back) ~ main :is(.rules-section, .guide-body h2, .guide-body h3) { scroll-margin-top: 14px; }
+.site-nav:not(.keep-back) ~ main :is(.rules-section, .guide-body h2, .guide-body h3, .guide-body .old-anchor) { scroll-margin-top: 14px; }
 @media (max-width: 480px) {
   .site-nav { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 2px 4px; padding-bottom: 8px; }
   .site-nav a { min-height: 40px; padding: 0 2px; }

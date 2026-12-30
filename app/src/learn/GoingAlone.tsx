@@ -265,7 +265,7 @@ export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack
           <h2>Try it out</h2>
           <p>
             For the evidence behind these rules of thumb, and how to play a loner hand, see the{' '}
-            <a href="/guide/#6-loner-hands">strategy guide&apos;s loner section</a>. For the full rules, see{' '}
+            <a href="/guide/#going-alone">strategy guide&apos;s loner section</a>. For the full rules, see{' '}
             <a href="/rules/#r-alone">our house rules</a>.
           </p>
           <div className="guide-page-actions">
@@ -275,7 +275,7 @@ export function GoingAlone({ onBack, onGo, page = false, walkthrough }: { onBack
         </section>
       ) : (
         <div className="ga-next">
-          <button type="button" className="btn btn-primary" onClick={() => onGo('guide/6-loner-hands')}>
+          <button type="button" className="btn btn-primary" onClick={() => onGo('guide/going-alone')}>
             Read more in the strategy guide ›
           </button>
           <button type="button" className="btn" onClick={() => onGo('learn')}>

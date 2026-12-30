@@ -28,7 +28,7 @@ export const SECOND_LONER: CoachedHand = {
     { title: 'Defending alone', blurb: 'The other side calls trumps: drop your partner and euchre them by yourself, for 4 points.', route: 'defending-alone' },
     { title: 'Would you call?', blurb: 'Real hands: order it up, name a suit, pass, or go alone?', route: 'quiz/bidding-beginner' },
     { title: 'Play a practice game', blurb: 'A real game to 5 against Beginner bots, with my hint on every turn.', route: 'practice' },
-    { title: 'More on loners', blurb: 'The strategy guide: which hands to play alone, and how to play them.', route: 'guide/6-loner-hands' },
+    { title: 'More on loners', blurb: 'The strategy guide: which hands to play alone, and how to play them.', route: 'guide/going-alone' },
   ],
   lessons: [
     {

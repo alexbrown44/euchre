@@ -2,590 +2,710 @@
 
 *For the **Lizard Peninsula Euchre League**, under the house rules in [EUCHRE_RULES.md](EUCHRE_RULES.md).*
 
-This guide turns hundreds of thousands of simulated hands into plain advice for the table. Every rule here was tested by playing the **same hand** out each way (call or pass, alone or with partner, this card or that) and measuring which choice scored more. Alongside each rule is an explanation of **why** it works, so you can apply the thinking to hands the guide doesn't cover. The full evidence is published online in [the simulation findings](https://github.com/alexbrown44/euchre/blob/main/STRATEGY_FINDINGS.md); each rule gives its finding number in brackets, like **(F7)**, if you want to check it.
+Read the first list and you'll already play better. After that, the guide follows a hand from the first call to the last trick, so you can go straight to the part you need. Every rule was tested on simulated hands, and the numbers are under **Show the evidence** if you want them.
 
 ---
 
-## How to read this guide
+## If you only remember ten things
 
-### Two kinds of explanation
-The simulations prove **what** works. They don't always show **why**. So each explanation is labelled:
+1. **Call when you have the hand for it.** You'll be euchred now and then. Waiting for perfect cards loses more games.
+2. **Dealer: pick up with 3 trumps,** counting the card turned up. Any 3 will do.
+3. **Don't order up the other side's dealer with 3 trumps.** You'd be giving them a trump.
+4. **Round two, left or right of the dealer: name next if you'd have 3 trumps.** Next is the other suit of the same colour as the card turned down.
+5. **Go alone only with a real chance of all five tricks.** With 3 trumps, an outside Ace usually decides it.
+6. **Discard to run out of a suit,** even if it means throwing a King. Keep your trumps and outside Aces.
+7. **If your side called and you hold the highest trump left, lead it.** If the other side called, lead an outside Ace, and don't lead trumps.
+8. **Can't follow suit, and an opponent is winning? Trump it,** with the lowest trump that wins.
+9. **Leave your partner's Ace alone.** Don't trump it, even though someone else might.
+10. **Throwing a card away? Throw your lowest,** and keep your Aces.
 
-- **Why:** the simulations showed this directly (for example, how often the opponents call after you pass), or it follows from the rules and scoring (for example, a loner only gains on a march).
-- **Likely why (untested):** our best explanation. It makes sense at the table, but the simulations only measured that the rule works, not the reason. Treat these as reasoning, not proof.
+### The words you'll need
+- **Trumps** always include the **Benny** (the Joker, the highest trump) and both **Bowers** (the Jack of trumps, called the Right, and the other Jack of the same colour, called the Left).
+- **Top trumps** are the Benny, the Right and the Left.
+- **Outside** or **off-suit** cards are the ones that aren't trumps.
+- **Void** means you have no cards left in a suit, so you can trump it.
+- **Makers** are the side that called trumps. **Defenders** are the other side. If the makers take fewer than three tricks, they're **euchred**.
+- **A march** is all five tricks.
 
-### Terms
-- **"Trumps"** always counts the Benny and the Left Bower as trumps.
-- **Top trumps** means the **Benny, Right Bower and Left Bower**. **Big trumps** (used for the dealer's loner) also include the **Ace of trumps**.
-- **The dealer's trump count includes the upcard.** "Dealer with 3 trumps" means the card picked up plus 2 of their own.
-- **Next** is the suit of the same colour as the turned-down card. **Against colour** depends on your team: for the non-dealing team it's the opposite colour; for the dealing team it's next.
-- **Off-suit** means any suit that isn't trump. An **off-suit Ace** is the Ace of one of those suits.
-- **Void:** having no cards left in a suit. If you're void in the suit led, you can trump in.
-- **Drawing** (or dragging): leading trump to make the other players use up their trumps.
-- **Cashing** a card: leading your highest card in a suit, such as an Ace, hoping to win the trick with it. An off-suit Ace can't be beaten in its own suit, but it isn't sure to win: a player who is void in that suit can trump it.
-- **Throwing off:** when you can't follow suit and don't trump, playing a card of another suit, which can't win.
-- **Over-trumping:** playing a higher trump on a trick someone else has already trumped.
-
-### The numbers
-- **Gains are in points per hand**, compared with the alternative for the **same hand**. A gain of +0.3 means that, on average, the choice is worth about a third of a point more per hand. Over a night of play, choices worth 0.2 or more add up quickly.
-- **The score is assumed level and not close to the end**, unless the "Playing to the score" section applies.
-
-### Your hand comes first
-Every number in this guide is an **average** over many hands that share the features the rule names, such as the number of trumps, whether you hold a top trump, or an off-suit Ace. Everything else about those hands was dealt at random. Your actual hand is one particular hand, so:
-- **Count your hand first, then use the rule.** A rule like "next beats the opposite colour" compares the **same holding** in each suit: three trumps in next against three trumps in the opposite colour. It doesn't say "name next even when your cards are in the other suit". If you hold 2 cards of next and 4 of the opposite colour, those are different hands, and you should read each suit by its own row: 2 trumps usually means pass, 4 means name it.
-- **Colour is a tie-breaker between suits.** Next against the opposite colour was worth about 0.4–0.5 points for the same holding. A whole extra trump or a top trump usually moves a hand from "pass" to "name it", which is a bigger difference. Seat and score are different: they change how strong a hand you need, and the guide's rules for each seat and score already build that in.
-- **Details the rule doesn't mention still matter.** A rule tested on "3 trumps" includes good and bad 3-trump hands. If yours has extra strength the rule doesn't count (a second off-suit Ace, a void to trump into), it's better than the average and the number understates it; if it's weaker, the number flatters it. The worked examples (section 8) show how much shape alone can move the result.
-- **Percentages describe the long run, not this hand.** "Made 59% of the time" means that across many similar hands you'd make about 6 in 10. It doesn't tell you which 6.
+There are a few more in *Terms and numbers*, near the end.
 
 ---
 
 ## The one-page card
 
-### Round one
-| Seat | Order up / pick up with… | Go alone with… |
+### When to call
+| Where you sit | Round one | Round two |
 |---|---|---|
-| **Left of dealer** | Almost never. Pass with 3 trumps. | 4+ trumps including **two** top trumps, or any 5 trumps. **Benny + Right + Left: pass** (you name next in round two). |
-| **Dealer's partner** | Up and Down with **4+ trumps**, or **3 trumps and an off-suit Ace** (always alone) | Same |
-| **Right of dealer** | Almost never. Pass with 3, and with 4 if only one top trump. | 4+ trumps including **two** top trumps, or any 5 trumps. **Benny + Right + Left: go alone.** |
-| **Dealer** | **3 trumps.** Also the **Right Bower + 1**, unless your outside cards are in three different suits. | See *The dealer's loner* below |
+| **Left or right of dealer** | Pass with 3 trumps, and with 4 if only one is a top trump. | **3 in next,** or 2 in next and an off-suit Ace. In the other colour, 3 with a top trump. |
+| **Dealer's partner** | **Up and Down** with 4 trumps, or 3 and an off-suit Ace. | **3 in the other colour.** In next, 3 with a top trump. |
+| **Dealer** | **Pick up with 3 trumps,** or the Right Bower and one more. | **3 with a top trump,** or 3 in next and an off-suit Ace. Pass with 2, unless one is the Right Bower. |
 
-### Round two
-| Who | Name a suit with… |
+### When to go alone
+| When | You need |
 |---|---|
-| **Non-dealing team** | **3 trumps in next**, or **2 in next plus an off-suit Ace**. The opposite colour needs 3 including a top trump. |
-| **Dealer's partner** | **3 trumps, preferably the opposite colour.** Next only with 3 including a top trump. Pass with 2, unless you have the Right Bower and one more in the opposite colour, plus an off-suit Ace. |
-| **Dealer, last to speak** | 3 trumps: next with an off-suit Ace; the opposite colour with a top trump, or with one outside suit and its Ace. **Pass with 2**, unless one is the Right Bower: then name next, or the opposite colour if you also have an off-suit Ace. |
+| **Dealer, round one** | 4 trumps with a top trump, or 3 strong trumps and an outside Ace |
+| **Left or right of dealer, round one** | 4 trumps with two top trumps |
+| **Round two** | 4 trumps with a top trump, or 3 with two top trumps and an off-suit Ace |
+| **The Benny turned up** | 4 trumps, or 3 and an off-suit Ace |
+| **Defending against two makers** | 3 trumps with two top trumps, or with one and an outside Ace |
+| **Defending against a loner** | 3 trumps with two top trumps |
 
-**Go alone in round two** with **4+ trumps including a top trump**, or **3 trumps including two top trumps plus an off-suit Ace**. Otherwise keep your partner. **(F20)**
+Never drop a partner who is already playing alone, except as dealer after Up and Down, with 4 trumps. If a defender goes alone, don't drop the partner who called.
 
-### The dealer's loner
-Go alone with **3 big trumps and one outside suit holding its Ace**, the league rule. The data supports a little more: **3 trumps (2 big) with an outside Ace**, **3 trumps including a top trump with two outside Aces**, **4 trumps including a top trump**, and **any 5 trumps**. Without an outside Ace, 3 trumps should **pick up, not go alone** (with 3 big trumps it's a toss-up).
-
-### The Benny turned up
-**Name any suit:** you can't see your cards, so no suit is better than another. Many players always name the same suit for a blind call, and that's as good as any. After you pick up and discard, **go alone with 4 or 5 trumps, or 3 trumps with an off-suit Ace** (or the Benny and both Bowers). Otherwise keep your partner. **(F19)**
-
-### After the call
-- **Defend alone** against two makers with **3 trumps including two top trumps**, or **one top trump and an outside Ace**. Against a loner, you need **two top trumps**. With **4 trumps including a top trump**, defend alone against either. **(F23)**
-- **Don't take over your partner's loner or lone defence, and don't answer a lone defender** (the maker's partner dropping the player who chose trump). These lost in every hand tested. Defending alone **against** a loner is different, and fine with the hand above.
-- The dealer takes over Up and Down only with **4 trumps** after picking up.
-- **Partner called and nobody is alone:** go alone only with 5 trumps, or 4 trumps (a top trump among them) **plus an off-suit Ace**, or 3 trumps (two top trumps) **plus an off-suit Ace**.
-
-### The discard
-**Never throw a trump or an off-suit Ace** (except with 5 trumps, below). **Make a void if you can, even throwing a lone King. Otherwise throw your lowest card.** With 5 trumps and an Ace, it's a toss-up with your partner; alone, throw the Ace.
-
-### Card play
-- **Makers holding the top trump: draw with it.** Don't open with an off-suit Ace.
-- **Makers without it, later in the hand: cash an off-suit winner, otherwise lead low off-suit.** Don't lead a trump that can be beaten.
-- **Defenders: lead an off-suit Ace, otherwise a low off-suit card. Don't lead trump.**
-- **Trump in** whenever an opponent is winning and you can't follow.
-- **Win with your smaller trump.** Keep a trump nobody can beat for a later trick.
-- **Throwing off:** throw your lowest outside card, and keep your Aces.
-- **Let it go, partner already winning:** if their card is the highest still out in that suit, including their off-suit Ace. If an opponent still to play could hold a higher card (one that isn't in your hand and hasn't been played), take the trick.
-- **Let it go, partner still to play** (going low to save your best cards): only with a weak hand, such as a defender with 1 trump. With 2+ trumps, win it now.
-- **Loner: draw with your highest trump until the defenders' trumps are gone.** Then lead any trumps you have left, and your outside cards last.
-- **Against a lone defender: don't draw.** Lead off-suit.
+### Playing the cards
+- **Discard:** make a void. Keep trumps and off-suit Aces.
+- **Makers lead** the highest trump left. Without it, open with another trump, and lead off-suit later in the hand.
+- **Defenders lead** an off-suit Ace, or a low off-suit card. Never trumps.
+- **Opponent winning:** trump in, low.
+- **Partner winning:** let it go, unless an opponent still to play could hold a higher card of that suit.
+- **Alone:** trumps first, all of them. Outside cards last.
 
 ### By the score
-- **9–9:** call with almost anything. **Never go alone.**
-- **We need 1 or 2:** never go alone. Needing 1, the dealer picks up with 2.
-- **They need 1:** go alone more readily; name more freely in round two; the dealer always calls if it comes back round.
+- **You need 1 or 2 points:** never go alone.
+- **9–9:** call with almost anything.
+- **They need 1:** call and go alone more readily.
+
+The exceptions are in the sections below.
 
 ---
 
 ## Don't be afraid of being euchred **(F22)**
-Most new players call cautiously, because being euchred feels bad and gives the other side 2 points. But a pass isn't safe: every hand you pass on, someone else may call instead, and score with it.
 
-- **Why:** two teams of computer players played 20,000 games. One called by this guide's rules; the other waited for a stronger hand before calling (about a trump's worth more). The cautious team was euchred less often when it called: 14% of its calls, against 21%. But it called far fewer hands. The other side made trump in 64% of hands, the cautious team in only 35%, and the cautious team won just **46% of games**. Waiting for an even stronger hand won 44%.
-- **Being euchred now and then is part of calling enough.** The guide's own calls are euchred about 1 time in 5, and that's already allowed for in every rule: they still score more over a game.
-- **Likely why (untested):** when you pass, the hand doesn't go away. With three other players still to speak, one of them often holds enough to call. Then the best your team can hope for is a euchre, and most of the time they make it.
+**Call when the guide says call.** Most new players wait for a stronger hand, because being euchred feels bad and gives the other side 2 points. But a pass isn't safe. The hand doesn't go away: someone else may call it, and score.
+
+This guide's own calls are euchred about 1 time in 5. That's already allowed for in every rule here.
+
+<details><summary>Show the evidence</summary>
+
+- Two teams of computer players played 20,000 games. One called by this guide's rules. The other waited for a hand about a trump stronger.
+- The cautious team was euchred less often: 14% of its calls, against 21%. But the other side made trumps in 64% of hands, and the cautious team in only 35%.
+- The cautious team won just **46% of games**. Waiting for an even stronger hand won 44%.
+- **Likely why:** with three players still to speak after you pass, one of them often holds enough to call. Then the best you can hope for is a euchre, and most of the time they make it.
+
+</details>
 
 ---
 
-## 1. Round one: ordering up and picking up
+## Round one: order up, pick up or pass
 
-### The big idea: ordering up hands the dealer a trump
-When you order up from the dealer's left or right, the upcard goes into the **dealer's** hand, an opponent's, along with a discard to tidy their hand. Passing with a middling hand usually scores more. **(F1, F12)**
+If you order up from the dealer's left or right, the card goes into an **opponent's** hand, and they get to throw away their worst card too. So the bar is high. **(F1, F12)**
 
-- **Why:** the rules give the upcard to the dealer, so ordering up strengthens an opponent by a trump and lets them throw away their worst card, often making a void so they can trump in.
-- **Likely why (untested):** passing keeps two good chances open. If the dealer picks up, your trumps are sitting against them, ready to euchre. If they turn it down, your team may get to name a suit in round two.
+Dealers: count the card turned up as one of your trumps. "3 trumps" means that card and 2 of your own.
 
 ### Left of dealer
-- **3 trumps: pass.** Ordering up loses about 0.5–0.7 points against passing. **(F12)**
-  - **Likely why (untested):** 3 trumps plus your partner's help is often not enough to take 3 tricks against a dealer who has just gained a trump. The same 3 trumps are much more valuable for euchring the dealer if they pick up.
-- **4+ trumps with two top trumps: go alone** (+0.47 over passing). **(F12)**
-  - **Likely why (untested):** holding two of the three top trumps plus two more, you can usually draw all the opponents' trumps yourself, and you lead first, so you start drawing at once. Your partner adds little to a hand that strong.
-- **4 trumps with one top trump:** close. Passing is fine.
-- **5 trumps: go alone.** Too rare to test from this seat; the reasoning is the same as for the dealer's right, below.
-  - **Likely why (untested):** with only one of the top three, the opponents may hold the other two, which makes a march (the only way a loner gains) much less likely.
-- **Benny + Right + Left: pass.** This is the league's seat theory, and it's right. Pass +2.19, alone +2.09, order up +1.42. **(F7)**
-  - **Why:** after you pass, about 77% of the time the dealer turns it down and you name trump first in round two (worth +2.25). The other 23%, the dealer picks up into your three top trumps and you euchre them (+2.00). Naming **next** costs you nothing: the Benny is still trump, your Left Bower becomes the Right, and your Right becomes the Left.
-- **Don't call lighter because you'll lead.** The opening lead is worth only about 0.03 points per hand to a maker. Your real advantage is **first say in round two**. **(F9)**
-  - **Why:** the simulation replayed the same hands with someone else leading, and the result barely changed.
-  - **Likely why (untested):** in Euchre, who holds the trumps decides most hands. Leading first only means you show a card first.
+**Pass with 3 trumps. Go alone with 4 or more if two are top trumps, or with any 5.**
+
+Likely why: 3 trumps often isn't enough against a dealer you've just given a trump. The same 3 are worth more for euchring the dealer if they pick up, and you get first say in round two.
+
+- **4 trumps with one top trump:** it's close. Passing is fine.
+- **Benny, Right and Left:** pass, and name next in round two. You have the same three top trumps there. **(F7)**
+- **Don't call on a weaker hand because you lead first.** The lead is worth very little. **(F9)**
+
+<details><summary>Show the evidence</summary>
+
+- Ordering up with 3 trumps loses about 0.5–0.7 points against passing.
+- Going alone with 4 or more trumps, two of them top trumps, gains 0.47 over passing. **Likely why:** you can usually draw all the opponents' trumps yourself, and you lead first.
+- With 4 trumps and only one top trump, the opponents may hold the other two, which makes a march much less likely.
+- 5 trumps were too rare to test from this seat. The reasoning is the same as for the dealer's right.
+- **Benny, Right and Left:** pass +2.19, alone +2.09, order up +1.42. After you pass, about 77% of the time the dealer turns it down and you name trumps first (worth +2.25). The other 23%, the dealer picks up and you euchre them (+2.00). When you name next, your Left becomes the Right and your Right becomes the Left.
+- **The opening lead** is worth about 0.03 points a hand to a maker. The same hands were replayed with someone else leading, and the result barely changed. **Likely why:** who holds the trumps decides most hands.
+
+</details>
 
 ### Dealer's partner: Up and Down
-- **4+ trumps: call Up and Down** (+0.8 to +2.1 over passing).
-- **3 trumps and an off-suit Ace: call Up and Down.** The Bowers make it better: +0.42 with both, +0.29 with one, +0.11 with neither. **(F20)**
-- **3 trumps without an off-suit Ace: pass**, even with both Bowers (calling loses 0.4 to 0.7). **(F1, F12, F20)**
-  - **Why:** under league rules Up and Down is **always alone**, and the dealer doesn't pick up, so the upcard goes to waste. You face two opponents with only your own five cards and no partner.
-  - **Why the off-suit Ace decides it:** the same march test as the dealer's loner. A loner only gains when it takes all 5 tricks, and 3 trumps rarely take more than 3 on their own. The Ace is a fourth trick that doesn't need a trump.
+**Call Up and Down with 4 trumps, or with 3 trumps and an off-suit Ace.** Otherwise pass, even with both Bowers. **(F1, F12, F20)**
+
+Why: Up and Down is always played alone, and the card turned up is wasted. You need all five tricks to gain by it, and the Ace is a trick that doesn't need a trump.
+
+<details><summary>Show the evidence</summary>
+
+- **4 or more trumps:** +0.8 to +2.1 over passing.
+- **3 trumps and an off-suit Ace:** +0.42 with both Bowers, +0.29 with one, +0.11 with neither.
+- **3 trumps without an off-suit Ace:** loses 0.4 to 0.7, even with both Bowers. 3 trumps rarely take more than 3 tricks on their own.
+
+</details>
 
 ### Right of dealer
-- **3 trumps: pass** (ordering up loses 0.3–0.8).
-  - **Likely why (untested):** the same as on the left: the dealer gains a trump and a discard. Your partner (on the dealer's left) leads the first trick, but the dealer, holding the extra trump, plays last to it and sees everyone's cards before choosing. The tests found passing even more clearly right from this seat than from the left; why is untested.
-- **4 trumps with one top trump: pass**, but it's close. Ordering up was 0.11 worse than passing in the main test, and about even in another. **(F7, F9, F12)**
-  - **Likely why (untested):** if the dealer picks up, your 4 trumps are sitting against them and you have a strong chance to euchre. If you order up instead, you face a dealer who now holds a trump and a discard, while the opponents may hold the two top trumps you're missing.
-- **5 trumps: go alone.** Five-trump hands are too rare to have shown up in the tests from this seat, so this is reasoning.
-  - **Likely why (untested):** there are only 8 trumps, so with 5 in your hand the opponents hold at most 3, including the upcard the dealer picks up. Only the top trumps you're missing can beat your best cards, so you're very hard to euchre, and you have a good chance of all 5. For the dealer, 5 trumps was always worth going alone. **(F4)**
-- **4+ trumps with two top trumps: go alone** (+0.43). **(F12)**
-  - **Likely why (untested):** a hand this strong wants to choose trump itself. From the right, if you pass, two other players name before you in round two (see the next point).
-- **Benny + Right + Left: go alone** (+1.59). Passing is the **worst** choice here. **(F7)**
-  - **Why:** after you pass from the right, you get to name trump yourself only about 9% of the time. About half the time someone else names first, and when they pick the other colour, your Bowers become ordinary Jacks. The dealer's left can afford to wait because round two reaches them first; the dealer's right can't.
+**Pass with 3 trumps. Go alone with 4 or more if two are top trumps, or with any 5.**
+
+Likely why: as on the left, ordering up gives the dealer a trump and a discard. But from here you can't count on naming trumps in round two, because two players speak before you.
+
+- **4 trumps with one top trump:** pass, but it's close.
+- **Benny, Right and Left:** go alone. This is the opposite of the dealer's left. **(F7)**
+
+<details><summary>Show the evidence</summary>
+
+- Ordering up with 3 trumps loses 0.3–0.8. Passing was even more clearly right from this seat than from the left. The reason for the difference hasn't been tested.
+- With 4 trumps and one top trump, ordering up was 0.11 worse than passing in the main test, and about even in another. If the dealer picks up, your 4 trumps are sitting against them. **(F7, F9, F12)**
+- Going alone with 4 or more trumps, two of them top trumps: +0.43. **(F12)**
+- 5 trumps were too rare to test from this seat. There are only 8 trumps, so the opponents hold at most 3. For the dealer, 5 trumps was always worth going alone. **(F4)**
+- **Benny, Right and Left:** alone +1.59, and passing is the worst choice. After you pass, you get to name trumps only about 9% of the time. About half the time someone else names first, and in the other colour your Bowers are just Jacks.
+
+</details>
 
 ### Dealer
-- **2 trumps (the upcard + 1): usually pass.** It's close to break-even. **(F1, F12)**
-  - **Likely why (untested):** 2 trumps is borderline for taking 3 tricks, and both opponents have passed with their own hands still unknown.
-- **The Right Bower + 1 more trump: pick up**, unless your three outside cards are in three different suits. The gain is +0.08 to +0.55 depending on shape. **Never alone.** **(F16)**
-  - **Why:** passing is worse. After you pass, the opponents name trump in round two more than half the time, and in their suit your Right Bower is no longer a top trump. In the other colour it's just a Jack.
-  - **Fewer outside suits is better:** one suit scored more than two in most shapes (for example +0.55 against +0.43 with an Ace). Three suits, one card in each, wasn't tested; expect it to be about break-even or worse.
-  - **Likely why (untested):** each outside suit is a place where the opponents can win a trick. With fewer suits, you run out of a suit sooner and can trump in.
-  - **It's stronger when the Right is the card turned up** (by about 0.1–0.2), even though you end up with the same cards either way.
-  - **Likely why (untested):** first, your partner knows for certain you hold the top trump, so they can play around it (lead trump to you, or let a trick go that you're bound to win). Second, when the Right is turned up, the other three passed **knowing** you'd get it. When a low trump is turned up, someone may have passed on a decent hand, hoping to euchre you.
-  - **The weakest case:** you hold the Right, a low trump is turned up, and two outside suits with no Ace. Only just worth it (+0.08).
-- **3 trumps: pick up** (+0.55 to +0.67), **whatever they are.** Even Q-10-9 of trumps is a pick-up in every shape (+0.30 to +0.82). **(F12, F15)**
-  - **Why:** if you pass, the opponents name trump in round two about **4 times in 5**, and usually make it. Your three trumps are then wasted: the turned-down suit can't be named, so it can't be trump.
-- **Holding the Benny makes passing more attractive.** With the Benny and only 2 trumps, pass. **(F1)**
-  - **Why:** the Benny is trump whatever suit is named, so it keeps its full value in round two. You give up much less by passing.
+**Pick up with 3 trumps, whatever they are.** Even Q-10-9 is a pick-up. **(F12, F15)**
 
-### The dealer's loner
-The league rule is **3 big trumps (Benny, Right, Left, Ace of trumps), one outside suit, preferably an Ace**. It holds up well. **(F4, F5)**
+Why: if you pass, the opponents name trumps in round two about 4 times in 5, and usually make it. The suit you turned down can't be named, so your three trumps are wasted.
 
-Go alone only if **both** are true:
-1. you have a real chance of **all 5 tricks**, and
-2. going alone **doesn't noticeably raise the euchre risk**.
+- **The Right Bower and one more: pick up,** unless your three outside cards are in three different suits. Don't go alone. **(F16)**
+- **Any other 2 trumps: usually pass.** That includes the Benny and one more: the Benny is a trump whatever suit is named, so you lose less by passing. **(F1, F12)**
 
-- **Why:** this is the scoring. With your partner, 3–4 tricks scores 1 and a march 2. Alone, 3–4 tricks still scores 1 and a march 4. So a loner only gains on a march (2 extra points), and only costs when your partner would have saved you from a euchre.
+For when to play it alone, see *The dealer's loner*.
 
-| Dealer's hand after the discard | Do |
-|---|---|
-| 3 big trumps, one outside suit, **with the Ace** | **Alone, clearly** |
-| 3 big trumps, outside card not an Ace | Toss-up |
-| 3 trumps (2 big), with an outside Ace | Alone (the data goes a little further than the league rule) |
-| 3 trumps including a top trump, with **two outside Aces** | Alone **(F17)** |
-| 3 trumps (2 or fewer big), **no outside Ace** | **Pick up, not alone** |
-| 4 trumps including a top trump | Alone |
-| 4 trumps, no top trump | Pick up |
-| 5 trumps | Always alone |
+<details><summary>Show the evidence</summary>
 
-- **The outside Ace is the biggest single factor**, adding about 0.8–1.2 points to a loner.
-  - **Why:** with 3 big trumps and an outside Ace, a loner takes all 5 tricks 45% of the time against 48% with a partner, so going alone keeps nearly every march and doubles what each is worth. Without the Ace, the march chance halves when you go alone and the euchre risk doubles.
-  - **Likely why (untested):** once no one else has a trump left, an Ace in your side suit is a certain trick. The catch is knowing: some trumps may be sleeping in the kitty, so you can't always count them all out. Any other side card is a likely loser, and one lost trick ends the march.
-- **One outside suit is better than two.**
-  - **Likely why (untested):** with one side suit, there's only one place the defenders can win a trick. With two, there are two.
-- **On a strong hand, your partner adds very little.**
-  - **Why:** as above, 48% marches with partner against 45% alone on the league rule's hands.
-- **The league rule is the safe line.** The extra loners the data allows gain a smaller +0.36 per hand, and still held up when the opponents defended well. **(F5)**
-  - **Why:** most of those extra loners take 3–4 tricks and score the same 1 point. They gain because about 1 in 4 becomes a 4-point march, while euchres rise only slightly (5% to 8%).
+- **3 trumps:** picking up gains 0.55 to 0.67 over passing. With Q-10-9 it gains 0.30 to 0.82, depending on your outside cards.
+- **2 trumps:** close to break-even.
+- **The Right Bower and one more:** gains 0.08 to 0.55. After you pass, the opponents name trumps more than half the time, and in their suit your Right is no longer a top trump.
+- Fewer outside suits is better: one suit scored more than two in most shapes (+0.55 against +0.43 with an Ace). **Likely why:** you run out of a suit sooner and can trump in. Three suits wasn't tested; expect about break-even or worse.
+- It's stronger by about 0.1–0.2 when the Right is the card turned up. **Likely why:** your partner knows you hold it, and the other three passed knowing you'd get it.
+- The weakest case is a low trump turned up, with two outside suits and no Ace: only +0.08.
+
+</details>
 
 ### The Benny turned up: the blind call **(F19)**
-The dealer names trumps before seeing their cards, then picks up their hand and the Benny, discards, and only then decides whether to go alone.
+The dealer names trumps before seeing their cards, then picks up, discards, and decides whether to go alone.
 
-**Which suit to name: any.** Every suit scored the same (within 0.02 of a point over 60,000 hands each).
-- **Why:** you can't see your cards, so each suit is equally likely to be a good one for you.
-- **Tip:** many players **always name the same suit** for a blind call. That's as good as any choice, and it's one less thing to think about.
+**Name any suit.** You can't see your cards, so no suit is better than another. Many players always name the same one, and that's as good as any.
 
-**Going alone, after you've seen your cards.** You always hold the Benny, but you named the suit blind, so you may hold anything from 1 to 5 trumps.
+**Then go alone with 4 or 5 trumps, or 3 trumps and an off-suit Ace.** The Benny and both Bowers is also enough. Otherwise keep your partner.
 
-| Dealer's hand after the discard (trumps include the Benny) | No off-suit Ace | With an off-suit Ace |
+<details><summary>Show the evidence</summary>
+
+Every suit scored the same, within 0.02 of a point over 60,000 hands each. This is what going alone gains or loses against keeping your partner:
+
+| After the discard (trumps include the Benny) | No off-suit Ace | With an off-suit Ace |
 |---|---:|---:|
-| 1 or 2 trumps | **Keep your partner** (−1.2 to −1.5) | **Keep your partner** (−0.4 to −1.2) |
-| 3 trumps, no Bower | **Keep your partner** (−0.52) | Alone (+0.16) |
-| 3 trumps, one Bower | Toss-up, keep your partner (−0.06) | **Alone** (+0.72) |
-| 3 trumps, both Bowers | Alone (+0.21) | **Alone** (+1.00) |
-| 4 trumps | Alone (+0.14 to +0.48) | **Alone** (+0.97 to +1.88) |
-| 5 trumps | **Always alone** (+1.34 to +2.00) | (no off-suit card) |
+| 1 or 2 trumps | −1.2 to −1.5 | −0.4 to −1.2 |
+| 3 trumps, no Bower | −0.52 | +0.16 |
+| 3 trumps, one Bower | −0.06 | +0.72 |
+| 3 trumps, both Bowers | +0.21 | +1.00 |
+| 4 trumps | +0.14 to +0.48 | +0.97 to +1.88 |
+| 5 trumps | +1.34 to +2.00 | (no off-suit card) |
 
-- **Go alone with 4 or 5 trumps, or 3 trumps with an off-suit Ace.** The Benny with both Bowers is enough on its own. Otherwise keep your partner.
-- **The off-suit Ace decides the 3-trump hands**, as in the dealer's loner above.
-  - **Why:** the same scoring logic. With 3 trumps, one Bower and an Ace, a loner marched 43% of the time and was euchred only 5%. Without the Ace, it marched 10% of the time, and the euchres more than doubled (12%).
-- **With your partner, a blind call is a good deal for the dealer's team:** +0.61 points a hand on average, euchred 1 time in 5. The guaranteed Benny pays for not choosing the suit.
-- **How often:** about 3 in 10 turned-up-Benny hands are worth going alone, roughly 1 hand in 90 overall.
+- With 3 trumps, one Bower and an Ace, a loner marched 43% of the time and was euchred 5%. Without the Ace, it marched 10% and was euchred 12%.
+- Played with your partner, a blind call is worth +0.61 points a hand to the dealer's team, and is euchred 1 time in 5.
+- About 3 in 10 of these hands are worth going alone, or roughly 1 hand in 90 overall.
+
+</details>
 
 ---
 
-## 2. Round two: naming trump
+## Round two: naming trumps
 
-### Non-dealing team (left and right of dealer): make next, but with 3
-- **Next is worth about 0.4 points more** than the opposite colour, for the same hand. **(F2, F10)**
-  - **Likely why (untested):** the dealer turned that colour down, which hints their team is short in it. That's the old table wisdom, and the numbers fit it. Note also that the turned-down card itself is out of play.
-- **3 trumps in next: name it**, even without a top trump (+0.39 to +0.71).
-- **2 trumps in next: pass**, unless you hold an **off-suit Ace**, in which case it's about break-even and naming is fine. Without the Ace, naming loses about 0.3. **(F10)**
-  - **Likely why (untested):** two trumps are usually worth about two tricks, and you need three. An off-suit Ace is a likely third trick. Without it, you're hoping your partner supplies a trick, when passing would give your partner the chance to name with their own hand.
-- **The opposite colour needs 3 trumps including a top trump.** Never name it with 2 (−0.5 to −0.7).
-  - **Likely why (untested):** you lose the colour advantage above, so you need a stronger hand to make up for it.
-- **On the dealer's left, passing with 2 is fine.** **(F9)**
-  - **Why:** your partner and the dealer's right still get a turn after you.
-- **The Benny weakens the colour effect.** When the Benny is carrying your hand, colour matters about half as much. **(F2)**
-  - **Likely why (untested):** the Benny is the top trump in every suit, so a hand built on it is strong whichever colour you name.
+**Next** is the other suit of the same colour as the card turned down. If a heart is turned down, next is diamonds. For going alone here, see *Going alone in round two*.
 
-### Dealing team, dealer's partner: against colour (avoid next)
-- **Prefer the opposite colour.** Next is worse in every hand tested. That's "against colour" for the dealing team, and the data backs the league wisdom. **(F2, F12)**
-  - **Likely why (untested):** this is the mirror image of the non-dealing team. Your partner turned that colour down, which hints your team is short in it, and the opponents may be strong in it.
-- **2 trumps: pass,** with one exception. **Name the opposite colour with the Right Bower, one more trump and an off-suit Ace** (about +0.3). **(F12, F25)**
-  - **Likely why (untested):** the Right Bower and the Ace are two likely tricks, so your side needs only one more.
-- **3 trumps in the opposite colour: name it** (+0.29 with no top trump, +0.44 to +0.48 with one).
-- **3 trumps in next: only with a top trump** (+0.12 to +0.32). With no top trump, pass.
-- **4+ trumps: name it** in either colour.
+### Left or right of the dealer: make next
+**Name next with 3 trumps, or with 2 and an off-suit Ace. In the other colour, you need 3 with a top trump.** **(F2, F10)**
+
+Likely why: the dealer turned that colour down, which hints that their side is short in it.
+
+- **2 in the other colour:** never name it.
+- **On the dealer's left, don't stretch.** If you pass with 2, your partner still gets a turn. **(F9)**
+- **With the Benny, colour matters about half as much.** It's the highest trump whatever you name. **(F2)**
+
+<details><summary>Show the evidence</summary>
+
+- For the same cards, next is worth about 0.4 points more than the other colour.
+- **3 in next:** +0.39 to +0.71, even without a top trump.
+- **2 in next:** about break-even with an off-suit Ace. Without one, naming loses about 0.3. **Likely why:** two trumps are worth about two tricks, and the Ace is a likely third.
+- **2 in the other colour:** loses 0.5 to 0.7.
+
+</details>
+
+### Dealer's partner: avoid next
+**Name the other colour with 3 trumps. Name next only if your 3 include a top trump.** **(F2, F12)**
+
+Likely why: it's the same hint, seen from the other side. Your partner turned that colour down, so your side is probably short in it.
+
+- **4 or more trumps:** name it in either colour.
+- **2 trumps:** pass, with one exception. Name the other colour with the Right Bower, one more trump and an off-suit Ace. **(F25)**
+
+<details><summary>Show the evidence</summary>
+
+- Next was worse than the other colour in every hand tested. League players call it going *against colour* when the dealer's side names next, and the numbers back the usual warning.
+- **3 in the other colour:** +0.29 with no top trump, +0.44 to +0.48 with one.
+- **3 in next:** +0.12 to +0.32 with a top trump. With none, naming loses about 0.3.
+- **The Right Bower, one more and an Ace:** about +0.3. **Likely why:** the Right and the Ace are two likely tricks, so your side needs only one more.
+
+</details>
 
 ### The dealer, last to speak
-If it's come all the way round, passing means a **throw-in** (no score).
-- **2 trumps: usually pass** and let it be thrown in. Naming on 2 loses about 0.25–0.9 on average. **(F12)**
-  - **Why:** a throw-in scores 0 for both teams, while naming on 2 trumps loses on average. Zero is the better result.
-- **The exception is the Right Bower and one more:** name next (+0.3, or +0.7 with an off-suit Ace), or the opposite colour with an off-suit Ace (+0.1 with one Ace, +0.6 with two). **(F25)**
-  - With only one Ace and your outside cards in three different suits, pass in the opposite colour.
-- **3 trumps with a top trump: name it** (+0.32 in the opposite colour). **(F12)**
-- **3 weak trumps (like Q-10-9):** **(F15)**
-  - **Next:** name it if you hold an **off-suit Ace** (+0.23 to +0.61). Otherwise pass.
-  - **Opposite colour:** only with **one outside suit and its Ace** (+0.15). Otherwise pass.
-  - **Likely why (untested):** three low trumps win tricks only after the higher trumps have gone. The Ace supplies a trick of its own, which is often the difference between 2 tricks and 3.
-- **For the dealer, last to speak, next is better than the opposite colour**, the reverse of the dealer's partner's "against colour" rule. With Q-10-9, next beat the opposite colour by about 0.5 points in every shape tested. **(F15)**
-  - **Why this only applies to the same holding:** the test put the same three cards (Q-10-9) in next or in the opposite colour. If your hand is clearly stronger in the opposite colour, with more trumps or a top trump there, check that suit against its own rule above (for example, 3 trumps with a top trump: name it). The preference for next settles only the case where the two suits are about equal.
-  - **Why "avoid next" doesn't apply here:** that rule is a guess about the **dealer's** hand: turning the card down hints the dealer is short in that colour. The dealer's partner has to guess. The dealer doesn't: they can see they hold three trumps in next.
-  - **Likely why (untested) next is actually better:** by the time it reaches the dealer, **both opponents have passed in round two**. The non-dealing team names next readily (with 3 trumps, or 2 and an Ace), so their passing suggests neither of them holds much in next. They need a stronger hand to name the opposite colour, so their passes say less about it, and one of them may still be strong there. In short, the opponents' passes have told you next is the safer suit.
-- **Going alone:** only with the hands in *Going alone in round two*, below.
+**Name with 4 trumps, or with 3 if one is a top trump. With 2, usually pass** and let the hand be thrown in. **(F12)**
 
-### Going alone in round two
-Go alone with **4+ trumps including a top trump** (the Benny or a Bower), or **3 trumps including two top trumps plus an off-suit Ace**. Otherwise keep your partner. This holds for every seat. **(F2, F20)**
-- **4+ trumps with a top trump:** +0.16 to +1.53 over keeping your partner. With only one top trump and no Aces at all, it's a toss-up (−0.01).
-- **4+ trumps with no top trump: keep your partner** (−0.48).
-- **3 trumps, two top trumps and an off-suit Ace:** +0.45 to +0.56. Without the off-suit Ace, keep your partner (−0.26 to −0.32).
-- **3 trumps with one top trump:** keep your partner. With the trump Ace and an off-suit Ace as well, it's a toss-up (+0.09).
-- **Why:** the same march test as the dealer's loner. You have no upcard and no discard to improve the hand, so the march has to come from the cards you hold: enough top trumps to draw the opponents' trumps, and an off-suit Ace for a trick trumps can't give you.
+Why: a throw-in scores nothing for either side, while naming on 2 trumps loses points on average.
+
+- **3 low trumps, such as Q-10-9:** name next if you have an off-suit Ace. Name the other colour only if your outside cards are all one suit and include its Ace. **(F15)**
+- **2 trumps, one of them the Right Bower:** name next. Name the other colour if you also have an off-suit Ace, unless it's your only Ace and your outside cards are in three suits. **(F25)**
+- **If two suits are about equal, choose next.** This is the opposite of your partner's rule: you can see your own cards, and both opponents have just passed up the chance to name next. **(F15)**
+
+<details><summary>Show the evidence</summary>
+
+- **2 trumps:** naming loses about 0.25–0.9 on average.
+- **The Right Bower and one more:** next +0.3, or +0.7 with an off-suit Ace. The other colour +0.1 with one Ace, +0.6 with two.
+- **3 with a top trump:** +0.32 in the other colour.
+- **Q-10-9:** next with an off-suit Ace +0.23 to +0.61. The other colour with one outside suit and its Ace +0.15.
+- With Q-10-9, next beat the other colour by about 0.5 points in every shape tested. **Likely why:** the opponents name next readily, so when they pass, neither is likely to hold much in it. They need a stronger hand to name the other colour, so their passes say less about that one.
+- This compares the **same cards** in each colour. If your hand is clearly stronger in the other colour, judge that suit by its own rule.
+
+</details>
 
 ---
 
-## 3. After trump is made: defending alone, taking over, answering
+## The dealer's discard **(F11)**
 
-| Situation | Do it with… | Gain |
-|---|---|---|
-| **Defend alone against two makers** | **3 trumps including two top trumps**, or **one top trump and an outside Ace.** Clearly with 4 including a top trump. | Two top trumps, +0.65 to +1.72; one and an Ace, about +0.2; with 4, +1.05 to +1.85 |
-| **Defend alone against a loner** | **3 trumps including two top trumps**, or 4 including a top trump | With 3, about +0.95; with 4, about +0.85 |
-| **Take over your partner's loner** | **Don't** (lost in every hand tested) | −1.2 to −2.8 |
-| **Dealer takes over Up and Down** | Only with **4 trumps** after picking up | (with 2–3, −0.4 to −2.4) |
-| **Take over your partner's lone defence** | **Don't** (lost in every hand tested) | −2.55 |
-| **Answer a lone defender** | **Don't** (lost in every hand tested) | −2.4 to −2.8 |
+**Keep your trumps, then your off-suit Aces, then hold as few outside suits as you can.** In order:
 
-**(F3, F12, F23)**
-
-### Who drops first matters
-These situations sound alike at the table but are very different:
-
-| What happens | What it's called | Advice |
-|---|---|---|
-| A maker drops (goes alone), then a defender drops | **Defending alone against a loner** | ✔ With 3 trumps including two top trumps, or 4 including a top trump |
-| The makers call with partners, a defender drops, then the **maker's partner** drops in reply | **Answering a lone defender** | ✘ Don't |
-| Your partner goes alone, and you drop them to go alone yourself | **Taking over a partner's loner** | ✘ Don't |
-| Your partner defends alone, and you drop them to defend alone yourself | **Taking over a lone defence** | ✘ Don't |
-
-**How firm is "don't"?** These lost in every hand tested, usually by 1–3 points. The tests mostly covered hands with 2–3 trumps. With a very strong hand (say 4 trumps including the Benny) one of them might occasionally pay, but those hands are too rare to measure. The one known exception is the dealer taking over Up and Down with 4 trumps, below.
-
-- **Defending alone pays more often than you'd think.**
-  - **Why:** without your partner you euchre less often, but each euchre is worth **4 instead of 2**. With 3 trumps including two top trumps, you euchre them about 66% of the time alone and 85% with a partner, so the bigger prize wins.
-- **3 trumps with one top trump need an outside Ace.**
-  - **Why:** without an outside Ace, you euchre them only about 24% of the time alone, against 50% with a partner. That's too big a drop, and it costs about 0.3 points a hand. With an outside Ace it's 42% against 63%, which is just enough. The Benny is better than a Bower here: with a Bower and one Ace, strong players only broke even.
-- **Defending alone against a loner needs more.**
-  - **Why:** with 3 trumps and only one top trump, dropping your partner halved the euchres (about 20% instead of 40%). An outside Ace didn't clearly make up for it.
-  - **Likely why (untested):** a loner is usually strong, so one top trump rarely stops them by itself.
-- **Don't take over your partner's loner.**
-  - **Likely why (untested):** your partner only went alone on a very strong hand, and chose trump to suit it. Taking over throws that hand away and replaces it with yours, which wasn't strong enough for you to call.
-- **The dealer takes over Up and Down only with 4 trumps.**
-  - **Why:** if the dealer takes over, they pick up the upcard and discard, which the partner can't. With 4 trumps after picking up, that can make the dealer's hand the stronger one.
-- **Don't take over your partner's lone defence.**
-  - **Likely why (untested):** the same reason as a partner's loner. They chose to defend alone on a strong hand.
-- **Don't answer a lone defender.**
-  - **Why:** under league rules, the maker's partner who answers drops **their partner, the player who chose trump**. The hand built around that trump suit sits out, and a euchre still costs 4.
-  - **Likely why (untested):** a lone defender holds strong trumps. Taking on that player with only half your team's cards, and without the hand that picked trump, plays into their hands.
-- **Your partner called, nobody is alone, and you still have a turn: go alone only with a hand that can march.** Under league rules you may drop the partner who called and play alone. **(F18)**
-  - **Go alone with:** 5 trumps (+1.5 to +1.85); 4 trumps including a top trump **and** an off-suit Ace (+1.1 to +1.7); or 3 trumps including two top trumps **and** an off-suit Ace (+0.27).
-  - **Otherwise pass.** Without an off-suit Ace even 4 trumps with two top trumps only breaks even, and 3 trumps with one top trump loses about 1.1.
-  - **Why:** your partner called on a decent hand, so playing together your team already marches often and is almost never euchred (0–6% in the hands tested). Going alone only gains on a march, so you need a hand that marches on its own. The off-suit Ace is what turns it into one: with 4 trumps and two top trumps, a loner marched 85% of the time with the Ace and 24% without.
-  - **Benny, Right and Left alone isn't enough** without an off-suit Ace: break-even overall.
-
----
-
-## 4. The dealer's discard
-
-**The priority: keep your trumps, then the off-suit Ace, then have as few outside suits as possible.** **(F11)**
-
-1. **Never throw a trump.** It costs 0.4–0.7 points (up to 2.3 when alone).
-   - **Likely why (untested):** a trump can win a trick in any suit. A low off-suit card almost never wins one.
-2. **Don't throw a lone off-suit Ace** to make a void (−0.44; −1.75 when alone). **The exception: 5 trumps** (counting the upcard). Then the Ace is your only off-suit card, so it's the Ace or a trump; see the end of this section.
-   - **Likely why (untested):** an Ace usually wins the first time its suit is led, unless someone is void and trumps it. That's a likely trick, worth more than the chance to trump in that a void would give.
-3. **Make a void with any other lone card, even a King** (+0.13 to +0.39; +0.6 to +1.3 when alone).
-   - **Likely why (untested):** a lone King wins only if the Ace is in the kitty or already played. A void lets you trump the suit the first time it's led, which is a trick you can count on as long as you have trumps.
+1. **Never throw a trump.**
+2. **Don't throw an off-suit Ace.** The one exception is 5 trumps and an Ace, when you go alone: throw the Ace.
+3. **Throw a card that leaves you void in a suit, even a King.** Then you can trump that suit the first time it's led.
 4. **Otherwise throw your lowest card.**
 
-**One outside suit, or more suits including an Ace?** Keep the Ace. It's worth about 0.2–0.35, more than the 0.2 gained from one fewer suit. With the Ace settled, fewer suits is better. **The best shape is trumps plus one outside suit holding its Ace**, which is exactly the league's dealer-loner shape. **But two Aces beat one suit Ace high:** with 3 trumps, two outside Aces in different suits scored about 0.2 more than an Ace and another card of the same suit (0.6 more when alone). So if you're choosing between keeping a second Ace and making a void, keep the Ace. **(F17)**
+Likely why: a trump can win any trick, and an Ace usually wins the first time its suit is led. A lone King wins only if the Ace is out of the way.
 
-**5 trumps and an off-suit Ace** (your six cards after picking up): you must throw the Ace or a trump. It's a toss-up with a partner. When alone, keep the fifth trump and throw the Ace (slightly better).
-- **Likely why (untested):** with all five cards trumps, you can draw and win every trick yourself. With an Ace instead, a defender who is void in that suit can trump it.
+- **Best shape:** trumps, and one outside suit with its Ace.
+- **Two Aces in different suits?** Keep both, rather than making a void. **(F17)**
+
+<details><summary>Show the evidence</summary>
+
+- **Throwing a trump** costs 0.4–0.7 points, and up to 2.3 when alone.
+- **Throwing a lone off-suit Ace** costs 0.44, or 1.75 when alone.
+- **Making a void with any other lone card** gains 0.13 to 0.39, or 0.6 to 1.3 when alone.
+- **Keep the Ace, or have fewer suits?** The Ace is worth about 0.2–0.35. One fewer suit is worth about 0.2.
+- **Two outside Aces in different suits** scored about 0.2 more than an Ace and another card of the same suit, and 0.6 more when alone.
+- **5 trumps and an off-suit Ace:** you must throw one or the other. With your partner playing, it's a toss-up. Alone, throwing the Ace is slightly better. **Likely why:** with five trumps you can draw and win every trick yourself, while the Ace can be trumped.
+
+</details>
 
 ---
 
-## 5. Card play
+## Leading
 
 ### The makers' opening lead **(F8)**
-- **Holding the top trump: draw with it.** It's the best lead every time, by about 0.1–0.3 points.
-  - **Likely why (untested):** the top trump can't be beaten, so leading it wins a trick for certain and forces each opponent to play a trump if they have one. Every trump they lose is one that can't be used to trump your winners later.
-- **Without the top trump:** drawing and **gone fishing** (a low trump) are about equally good.
-  - **Likely why (untested):** either way you're pulling trumps; a low trump lets an opponent spend their top trump on a cheap card, leaving your high trumps stronger.
-- **Don't open with your off-suit Ace.** It was never the best lead on average, though the gap is small: about 0.05–0.3 points, and smallest when you don't hold the top trump. Draw first and cash the Ace later.
-  - **Likely why (untested):** early on, an opponent who is void in that suit can trump your Ace. Once the trumps are drawn, the Ace is safe.
-- **The maker's partner, on lead, should lead trump.**
-  - **Likely why (untested):** the maker usually holds the most trumps. Leading trump helps them draw.
+**If you hold the highest trump, lead it.** Players call this drawing, or dragging, trumps.
+
+Likely why: it's a certain trick, and every trump the opponents lose is one they can't use on your winners later.
+
+- **Without the highest trump,** lead another high trump or go fishing (lead a low one). They're about equally good.
+- **Don't open with an off-suit Ace.** Draw first, so there's less chance of someone trumping it.
+- **If your partner called and you're on lead,** lead a trump to help them draw.
+
+<details><summary>Show the evidence</summary>
+
+- Drawing with the highest trump was the best lead every time, by about 0.1–0.3 points.
+- An off-suit Ace was never the best opening lead on average. The gap was about 0.05–0.3, and smallest when you don't hold the highest trump.
+- A low trump may let an opponent spend their best trump on a cheap card, which leaves your high trumps stronger. That's reasoning, not a test result.
+- **Fishing only pays if the rest of the hand is played well.** Computer players that fished, but played simply after that, lost games.
+
+</details>
 
 ### The defenders' opening lead **(F8, F21)**
-- **Lead an off-suit Ace if you have one.**
-  - **Likely why (untested):** it's most likely to win early, before the makers can run out of the suit and trump it.
-- **Otherwise lead a low off-suit card.**
-- **Don't lead trump** (0.1–0.3 behind).
-  - **Likely why (untested):** the makers hold more trumps. Leading trump does their drawing for them.
-  - **Least of all the Benny or the Right Bower** (0.15 behind): keep it to win a trick later. **(F21)**
-  - **Not even a lone low trump when the maker plays straight after you** (0.09 behind): it isn't awkward enough for the maker to be worth it. **(F21)**
-- **As a defender, the back hand beats the lead** when you hold trumps: you can over-trump or let it go. **(F9)**
-  - **Likely why (untested):** playing last, you see every other card before you decide, so you never waste a trump.
+**Lead an off-suit Ace if you have one. Otherwise lead a low off-suit card. Don't lead trumps.**
+
+Likely why: the Ace is most likely to win early, before the makers run out of the suit. The makers hold more trumps than you, so leading trumps does their work for them.
+
+- **Least of all the Benny or the Right.** Keep them to win a trick later.
+
+<details><summary>Show the evidence</summary>
+
+- Leading a trump was 0.1–0.3 behind.
+- Leading the Benny or the Right was 0.15 behind.
+- Even a lone low trump, when the maker plays straight after you, was 0.09 behind.
+- As a defender with trumps, you do better playing last than leading: you see every other card before you decide. **(F9)**
+
+</details>
 
 ### Later leads **(F14)**
-- **Makers holding the top trump: keep drawing with it.**
-  - **Likely why (untested):** the same as the opening lead: it's a sure trick that strips the defenders' trumps.
-- **Makers, once nobody else has a trump: lead your own remaining trumps before your outside cards,** as long as they bring your side to three tricks. **(F26)**
-  - **How to tell:** there are 8 trumps, counting the Benny. If you've seen all 8, including your own, nobody else has one.
-  - **How much it matters:** a lot for a loner (see *Loner hands*). With your partner playing, it makes almost no difference.
-  - **Likely why (untested):** each trump you lead makes the others throw a card away, and they may throw the one that would have beaten your outside card.
-  - **If your trumps won't get you to three tricks,** think twice: a trump kept back can win you the lead again.
-- **Makers without the top trump: cash an off-suit winner** (an Ace, or a King once the Ace has gone). Don't lead a trump that can be beaten.
-  - **Likely why (untested):** a trump that can be beaten may hand the lead to an opponent holding the higher one.
-- **No off-suit winner either: lead a low off-suit card**, even with trumps left. With one trump that can be beaten, it's 0.09 better than leading that trump; with two or more, it's a toss-up.
-  - **Likely why (untested):** a defender who wants the trick has to spend their higher trump on your low card. Then your trump is the best one left, or your partner wins the trick.
-- **Defenders: cash an off-suit winner; otherwise lead low off-suit. Don't lead trump, even holding the top trump** (+1.40 cashing a winner against +0.95 drawing).
-  - **Likely why (untested):** a defender's trumps are worth more for trumping in on the makers' winners than for drawing.
-- **Don't go out of your way to lead back your partner's suit.** "Return your partner's lead" (leading the suit your partner led earlier) is a common habit, but it never beat the normal choices above. It was often only a little behind, so it isn't a mistake, just not a special play.
-  - **Likely why (untested):** with only 5 cards each, your partner's lead tells you little. They may have led their Ace, which has already won its trick, or a lone card to make a void. Leading that suit back can mean leading into a suit the opponents can now trump, or one your partner has run out of.
+**Makers: if you hold the highest trump still out, keep drawing with it. If you don't, lead an off-suit winner,** such as an Ace, or a King once the Ace has gone. With no winner, lead a low off-suit card.
 
-### Trumping in **(F8)**
-**Trump in when you can't follow and an opponent is winning.** It beat throwing off in every situation tested: by +0.4 to +1.0 when you're last or one opponent is still to play, and by +0.1 to +0.2 when two players are still to play.
-- **Likely why (untested):** a trick you can win now is worth taking. The gain is smaller with two players still to play, because one of them may over-trump you.
+**Defenders: lead an off-suit winner, or a low off-suit card.** Don't lead trumps, even the highest one.
+
+Likely why: a trump that can be beaten may hand the lead to an opponent. A defender's trumps are worth more for trumping the makers' winners.
+
+- **Makers, once nobody else has a trump:** lead your own trumps before your outside cards, if they'll bring your side to three tricks. There are 8 trumps, so if you've seen all 8, including your own, nobody else has one. **(F26)**
+- **Don't go out of your way to lead back your partner's suit.** It isn't a mistake, just not a special play.
+
+<details><summary>Show the evidence</summary>
+
+- **Makers with one trump that can be beaten:** a low off-suit card is 0.09 better than leading that trump. With two or more, it's a toss-up. **Likely why:** a defender who wants the trick has to spend their higher trump on your low card.
+- **Defenders holding the highest trump:** leading an off-suit winner scored +1.40, against +0.95 for drawing.
+- **Leading your last trumps first** matters a lot for a loner. With your partner playing, it makes almost no difference. Each trump makes the others throw a card away, and it may be the one that would have beaten yours. If your trumps won't bring you to three tricks, think twice: a trump kept back can win you the lead again.
+- **Leading back your partner's suit** never beat the normal choices, and was often only a little behind. **Likely why:** with five cards each, their lead tells you little, and the suit may now be trumped.
+
+</details>
+
+---
+
+## Following and trumping
+
+### Trumping in **(F8, F28)**
+**If you can't follow suit and an opponent is winning, trump it.** Use the lowest trump that wins, even if someone still to play might beat it.
+
+Likely why: a trick you can win now is worth taking, and your better trumps can win later ones.
+
+<details><summary>Show the evidence</summary>
+
+- Trumping in beat throwing a card away in every situation tested: by 0.4 to 1.0 points when you're last or have one opponent still to play, and by 0.1 to 0.2 when two players are still to play.
+- Trumping in with the lowest trump was about 0.3 points better on average than with the highest. See the next section.
+
+</details>
 
 ### Which trump to win with **(F27, F28)**
-**If a smaller trump is enough to win the trick as it stands, don't use one that nobody can beat.** Using the smaller one is worth about 0.6 points each time, or 0.3 if you hold two trumps nobody can beat. A trump nobody can beat is the highest one still out: the Benny, or the Right Bower once the Benny has been played, and so on.
-- **Why:** that trump wins whichever trick you play it on. Use the smaller one now, and you have a chance of winning both tricks. An opponent still to play might beat the smaller one, but you still have your best trump.
-- **Nobody left to play can beat the smaller one** (you're last, for example): always use the smaller one. A bigger trump is wasted.
-- **An opponent still to play could beat either of them:** the smaller one is still better on average, by about 0.1 points when you're trumping in. The bigger one wins this trick more often, but you miss it on the next. It's about level if your partner is winning with a card below the Ace, if the maker is still to play, or if an opponent still to play has already shown they're out of the suit. **(F28)**
-- **The exception: three trumps nobody can beat.** Then use one now: it was about 0.3 points better, in hands where the player was going alone.
-  - **Likely why (untested):** three tricks are already safe, so you're playing for all five, and losing this trick would end that.
+**Win with your smaller trump, and keep a trump nobody can beat for later.**
+
+Why: a trump nobody can beat wins whichever trick you play it on. Use the smaller one now, and you may win both tricks. The highest trump still out is the Benny, then the Right once the Benny has gone, and so on.
+
+- **Nobody left to play can beat the smaller one:** always use the smaller one.
+- **An opponent could beat either of them:** the smaller one is still better on average. It's about level if your partner is winning with a card below the Ace, if the maker is still to play, or if an opponent still to play has already shown they're out of the suit.
+- **The exception is three trumps nobody can beat.** Then use one now.
+
+<details><summary>Show the evidence</summary>
+
+- **Keeping an unbeatable trump** is worth about 0.6 points each time, or 0.3 if you hold two of them. Computer players with this rule won 56% of games against the same players without it. **(F27)**
+- **When either trump could be beaten,** the smaller one is about 0.1 points better when you're trumping in. The bigger one wins this trick more often, but you miss it on the next. **(F28)**
+- **With three unbeatable trumps,** using one now was about 0.3 points better, in hands where the player was going alone. **Likely why:** three tricks are already safe, so you're playing for all five.
+
+</details>
 
 ### Throwing off **(F24)**
-**When you can't follow suit and aren't trumping in, throw your lowest outside card. Don't throw an outside Ace if you have a lower card to throw instead.** Keeping the Ace is worth about 0.14 points: 0.22 on the first trick, falling to almost nothing by the fourth.
-- **Why:** a card you throw off can't win the trick, so throwing an Ace gives up a likely winner for nothing. A 9 or 10 would rarely have won a trick anyway.
-- **Likely why (untested) it matters most early:** the more tricks there are to come, the more chances your Ace has to win one.
-- **If an opponent has already shown they're out of your Ace's suit,** the Ace is worth less, because they can trump it. With four players, it then makes almost no difference which you throw.
+**If you can't follow suit and aren't trumping, throw your lowest outside card. Keep your Aces.**
 
-### Let it go
-**When your partner is already winning the trick:** **(F8)**
-- **If their card is the highest still out in that suit** (you're last, or every higher card of that suit, and every higher trump, is in your hand or already played): **let it go.**
-  - **This includes your partner's off-suit Ace.** The standard table rule is right: let it go, even though an opponent still to play might be out of the suit and trump it. That's how the test counted it ("can't be beaten" only looked for higher cards in the suit, not for trumping), and letting it go scored better (+1.13 against +0.91 for makers; +0.22 against −0.14 for defenders).
-  - **Why:** the trick is probably already your team's, so a winning card from you would be wasted. Save it for a later trick.
-  - **Likely why (untested) not to trump partner's Ace:** an opponent may not be void at all, and if they are, they may over-trump you anyway. Trumping costs you a trump for certain, to guard against a risk that often isn't there.
-- **If an opponent still to play could hold a higher card, take the trick.** "Could hold" means a higher card you haven't seen: it's not in your hand and hasn't been played. This is the single most useful card-play rule for ordinary play. Two common cases:
-  - Your partner's King is winning, the Ace hasn't appeared, and you're out of the suit: **trump it.**
-  - Your partner's low trump is winning and a higher trump is still out: **over-trump with a higher one of yours.**
-  - **Why:** if you don't take it, an opponent may win it with the higher card. Taking it makes the trick much more likely to be yours.
-- **If you hold the higher card yourself, let it go.** Your partner's King with the Ace in your hand is as good as the Ace: no opponent can beat it in that suit. Playing your Ace on it doesn't make the trick any safer. It only changes which of you leads next, and it uses up a winner you could take a later trick with. (The test counted this case as "let it go".)
+Why: a card you throw off can't win the trick, so an Ace would be wasted. Your 9 would rarely have won anything.
 
-**When you play before your partner** and could win the trick now: **(F8)**
-- **With 2+ trumps, win it now.**
-  - **Likely why (untested):** with a strong hand you'll still have winners later, so there's nothing to save.
-- **Only with a weak hand**, especially a defender with 1 trump, is going low as good or slightly better.
-  - **Likely why (untested):** your one good card is precious. Leaving the trick to your partner keeps it for a trick only you can win.
+- **If an opponent has shown they're out of your Ace's suit,** they can trump it, so with four players it makes almost no difference which you throw.
 
-**A word of warning:** gone fishing and going low only pay if the rest of the hand is played well. **(F8)**
-- **Why:** bots using those two tactics with simpler play for the rest of the hand **lost** games. The plain rules (draw with the top trump, take a trick your partner could lose) worked even for the simple bots.
+<details><summary>Show the evidence</summary>
+
+- Keeping the Ace is worth about 0.14 points: 0.22 on the first trick, falling to almost nothing by the fourth. **Likely why:** the more tricks there are to come, the more chances your Ace has.
+
+</details>
+
+### Let it go **(F8)**
+**If you're last and your partner is winning, let it go. If they're winning with the highest card still out in the suit, let it go too.** That includes an off-suit Ace, even though an opponent might trump it.
+
+**If an opponent still to play could hold a higher card, take the trick.** This is the most useful rule in everyday play.
+
+Why: if the trick is probably yours already, your own winner would be wasted on it. If it isn't safe, taking it makes it safer.
+
+- **Your partner's King is winning, and you haven't seen the Ace:** if you're out of the suit, trump it.
+- **You hold the Ace yourself:** let your partner's King win. No opponent can beat it in that suit.
+- **Your partner's low trump is winning, and a higher one is still out:** beat it with a higher trump of yours.
+
+**If your partner hasn't played yet, and you could win the trick now:** win it if you have 2 or more trumps. With a weak hand, such as a defender with 1 trump, going low and leaving it to your partner is as good or slightly better.
+
+<details><summary>Show the evidence</summary>
+
+- **Letting your partner's safe card win** scored +1.13 against +0.91 for makers, and +0.22 against −0.14 for defenders. "Safe" means no higher card of the suit is still out. The test didn't count the risk of someone trumping it, and letting it go was still better.
+- **Likely why not to trump your partner's Ace:** the opponent may not be out of the suit, and if they are, they may beat your trump anyway. You'd spend a trump for certain to guard against something that often isn't there.
+- **If you hold the higher card yourself,** the test counted your partner's card as safe. Playing yours only changes who leads next.
+- **Going low only pays if the rest of the hand is played well.** Computer players that went low, but played simply after that, lost games.
+
+</details>
 
 ---
 
-## 6. Loner hands
+## Going alone
 
-### When you're the loner **(F13)**
-- **Draw with your highest trump on every lead until the defenders' trumps are gone**, even when you don't hold the top trump. It was best in all 17 situations tested, usually by 0.3–0.7.
-  - **Likely why (untested):** you need every trick, and any defender who runs out of a suit will trump your side cards. Drawing removes those trumps first.
-- **Then lead any trumps you have left, before your outside cards.** If none of your outside cards is sure to win, this is worth about 0.25–0.3, and you take all five tricks about 33% of the time instead of 25%. **(F26)**
-  - **Likely why (untested):** the defenders have to throw a card on each one, and may throw the card that would have beaten yours.
-- **Then cash your off-suit Ace.** Leading it early costs 0.3–0.6.
-  - **Likely why (untested):** with your partner out, one of only two defenders just has to be void in that suit to trump your Ace and end the march.
-- **Don't go fishing.**
-  - **Why:** gone fishing relies on your partner winning the trick, and you have no partner.
+Played with your partner, 3 or 4 tricks scores 1 and all five scores 2. Alone, 3 or 4 tricks still scores 1, but all five scores 4. **So going alone only pays if you have a real chance of all five tricks,** and only if you're not much more likely to be euchred without your partner.
+
+For the seats beside the dealer in round one, and for the Benny turned up, see *Round one*.
+
+### The dealer's loner **(F4, F5)**
+The league rule is **3 big trumps and one outside suit, preferably with its Ace.** Big trumps are the Benny, the Right, the Left and the Ace of trumps. It's a sound, safe rule, and you can go a little further:
+
+| Your hand after the discard | Do |
+|---|---|
+| 5 trumps | **Alone** |
+| 4 trumps with a top trump | **Alone** |
+| 3 big trumps, one outside suit with its Ace | **Alone** |
+| 3 trumps, 2 of them big, and an outside Ace | **Alone** |
+| 3 trumps with a top trump, and two outside Aces **(F17)** | **Alone** |
+| 3 big trumps, no outside Ace | Toss-up |
+| 4 trumps, no top trump | Keep your partner |
+| Any other 3 trumps | Keep your partner |
+
+Why: the outside Ace is the biggest single factor. It's a fourth trick that doesn't need a trump.
+
+<details><summary>Show the evidence</summary>
+
+- **The outside Ace** adds about 0.8–1.2 points to a loner. With 3 big trumps and an outside Ace, a loner takes all five tricks 45% of the time, against 48% with a partner. Without the Ace, the chance of a march halves when you go alone, and the euchre risk doubles.
+- **Your partner adds very little to a strong hand,** as the 45% and 48% show.
+- **One outside suit is better than two.** **Likely why:** there's only one place the defenders can win a trick.
+- **The extra loners beyond the league rule** gain 0.36 points a hand, and held up when the opponents defended well. About 1 in 4 becomes a march, while euchres rise only from 5% to 8%.
+
+</details>
+
+### Going alone in round two **(F2, F20)**
+**Go alone with 4 trumps including a top trump, or 3 trumps including two top trumps and an off-suit Ace.** Otherwise keep your partner. This holds for every seat.
+
+Why: you get no extra trump and no discard, so all five tricks have to come from the cards you were dealt.
+
+<details><summary>Show the evidence</summary>
+
+- **4 or more trumps with a top trump:** +0.16 to +1.53 over keeping your partner. With only one top trump and no Aces at all, it's a toss-up (−0.01).
+- **4 or more trumps with no top trump:** −0.48, so keep your partner.
+- **3 trumps, two top trumps and an off-suit Ace:** +0.45 to +0.56. Without the Ace, −0.26 to −0.32.
+- **3 trumps with one top trump:** keep your partner. With the Ace of trumps and an off-suit Ace as well, it's a toss-up (+0.09).
+
+</details>
+
+### When your partner has called **(F18)**
+Under our rules, if you still have a turn, you may drop the partner who called and play alone. **Do it with 5 trumps, with 4 including a top trump and an off-suit Ace, or with 3 including two top trumps and an off-suit Ace.** Otherwise play together.
+
+Why: your partner called on a decent hand, so together you already do well.
+
+<details><summary>Show the evidence</summary>
+
+- **5 trumps:** +1.5 to +1.85. **4 with a top trump and an off-suit Ace:** +1.1 to +1.7. **3 with two top trumps and an off-suit Ace:** +0.27.
+- **Without an off-suit Ace,** 4 trumps with two top trumps only breaks even, and so does the Benny, Right and Left. 3 trumps with one top trump loses about 1.1.
+- With 4 trumps and two top trumps, a loner marched 85% of the time with the Ace and 24% without.
+- Playing together, your side was euchred in only 0–6% of the hands tested.
+
+</details>
+
+### When you're the loner **(F13, F26)**
+1. **Lead your highest trump, and keep going until the defenders have none left,** even if yours isn't the highest one out.
+2. **Then lead any trumps you have left.**
+3. **Then your off-suit Ace, and your other cards last.**
+
+Likely why: you need every trick, and anyone who runs out of a suit can trump your outside cards. Your last trumps make the defenders throw cards away, perhaps the one that would have beaten yours.
+
+- **Don't go fishing.** It relies on your partner winning the trick, and you haven't got one.
+
+<details><summary>Show the evidence</summary>
+
+- Drawing was best in all 17 situations tested, usually by 0.3–0.7 points.
+- Leading your last trumps before outside cards that might lose is worth about 0.25–0.3. You take all five tricks about 33% of the time instead of 25%.
+- Leading the off-suit Ace early costs 0.3–0.6.
+
+</details>
 
 ### Defending against a loner **(F13, F14)**
-- **Lead off-suit, never trump** (trump costs 0.3–1.0). Which off-suit card hardly matters; lead the Ace if you have one.
-  - **Likely why (untested):** a trump lead does the loner's drawing for them. An off-suit lead makes them use a trump, or risk losing the trick.
-- **Always trump in** if you can't follow and the loner is winning. On the first trick, last to play, it's worth **+1.5**.
-  - **Why:** one trick for your team stops the march, so the loner scores 1 point instead of 4.
-- **Partner winning:** let it go if their card is safe; take it if the loner, still to play, could beat it.
-  - **Why:** the same reasoning as in ordinary play.
-- **When you can't follow suit and aren't trumping in, keep your Aces and throw your lowest outside card.** Throwing an Ace instead costs about 0.2 points. Among your lower cards, it hardly matters which you throw: every choice scored within about 0.03 points of the others. **(F14, F24)**
-  - **The exception:** if the loner has already shown they're out of your Ace's suit, they can trump it, so throw the Ace.
-- **One small exception, near the end of the hand (the 3rd or 4th trick):** if your partner led a suit earlier in the hand, **throw away a card of that suit**, and keep your cards in the other suits. It's worth about 0.1 points when it applies.
-  - **Likely why (untested):** you only need to win **one** trick to stop the loner's march. To win it, one of you needs a card that can beat the loner's card in whatever suit they lead. Your partner leading a suit suggests they're strong in it, so your cards in that suit are spare. Keep your cards in the other suits. Then, whichever suit the loner leads, one of you is more likely to have a card that can win it.
+**One trick is all you need.** It stops the march, and the loner scores 1 instead of 4.
 
-### Makers against a lone defender: don't draw **(F13)**
-This is **the opposite of normal play**.
-- **Lead off-suit**, the Ace or a low card (about equally good). **Drawing was the worst or second-worst first lead every time**, 0.3–1.0 behind.
-  - **Likely why (untested):** a lone defender usually holds 3+ good trumps. Drawing trump feeds them tricks with those trumps. Leading off-suit makes them spend their trumps on your side suits, where your partner may be able to over-trump.
-- **Exception:** down to **one trump and it's the top trump**? Cash it.
-  - **Likely why (untested):** it can't be beaten, so it's a sure trick, and it pulls one of the lone defender's trumps without giving them a chance to win.
+- **Lead off-suit, never trumps.** Lead an Ace if you have one.
+- **Always trump in** if you can't follow and the loner is winning.
+- **Your partner is winning:** let it go if their card is safe. Take it if the loner, still to play, could beat it.
+- **Throwing off:** keep your Aces and throw your lowest outside card. But if the loner has shown they're out of your Ace's suit, throw the Ace. **(F24)**
+- **On the 3rd or 4th trick,** if your partner led a suit earlier, throw a card of that suit and keep your others. They're probably covering that one, so you cover the rest.
 
-### The lone defender's own leads **(F13)**
-- **Lead an off-suit Ace if you have one.**
-- **Otherwise a low off-suit card.** A low trump is the worst lead.
-  - **Likely why (untested):** your trumps are your weapons for trumping the makers' winners. Leading them wastes them, and the makers hold more trumps than you.
+<details><summary>Show the evidence</summary>
+
+- Leading a trump costs 0.3–1.0 points. Which off-suit card you lead hardly matters.
+- Trumping in on the first trick, last to play, is worth +1.5.
+- Throwing an Ace costs about 0.2. Among your lower cards, every choice scored within about 0.03 of the others.
+- Throwing from the suit your partner led is worth about 0.1 when it applies. The reason given is our best explanation, not tested.
+
+</details>
 
 ---
 
-## 7. Playing to the score **(F6)**
+## Defending alone, and dropping your partner
 
-Near the end of a game, what matters is **winning the game**, not points. These rules work for any game total (10, 15, 20 or 21): what counts is how many points each team still **needs**. "9–9 in a game to 10" is the same as "14–14 in a game to 15".
+### Should you drop your partner? **(F3, F12, F23)**
+
+| What you could do | Do it with |
+|---|---|
+| **Defend alone against two makers** | 3 trumps with two top trumps, or with one and an outside Ace. Or 4 with a top trump. |
+| **Defend alone against a loner** | 3 trumps with two top trumps, or 4 with a top trump |
+| **Take over your partner's loner** | Don't |
+| **Take over your partner's lone defence** | Don't |
+| **Answer a lone defender** (they've gone alone, and you'd drop the partner who called to take them on) | Don't |
+| **Dealer: take over Up and Down** | Only with 4 trumps after picking up |
+
+Why defending alone pays: you euchre them less often without your partner, but each euchre is worth **4 instead of 2**.
+
+Likely why not to take over: your partner went alone on a very strong hand, and yours wasn't strong enough for you to call.
+
+<details><summary>Show the evidence</summary>
+
+**Defending alone against two makers**
+- Two top trumps: +0.65 to +1.72. You euchre them about 66% of the time alone, and 85% with a partner.
+- One top trump and an outside Ace: about +0.2. You euchre them 42% alone, against 63%. The Benny is better than a Bower here: with a Bower and one Ace, strong players only broke even.
+- One top trump and no Ace: loses about 0.3. You euchre them 24% alone, against 50%.
+- 4 trumps with a top trump: +1.05 to +1.85.
+
+**Defending alone against a loner**
+- 3 trumps with two top trumps: about +0.95. 4 with a top trump: about +0.85.
+- With 3 trumps and only one top trump, dropping your partner halved the euchres, to about 20% from 40%. An outside Ace didn't clearly make up for it.
+
+**Dropping a partner**
+- Taking over your partner's loner: −1.2 to −2.8. Taking over their lone defence: −2.55. Answering a lone defender: −2.4 to −2.8.
+- Answering drops the player who chose trumps, so the hand built around them sits out. A euchre still costs 4.
+- The dealer taking over Up and Down with 2 or 3 trumps: −0.4 to −2.4. With 4, the pick-up and discard can make the dealer's hand the stronger one.
+- **How firm is "don't"?** These lost in every hand tested, but the tests mostly covered hands with 2 or 3 trumps. With a very strong hand, say 4 trumps including the Benny, one might occasionally pay. Those hands are too rare to measure.
+
+</details>
+
+### Makers against a lone defender: don't draw **(F13)**
+**Lead off-suit, the Ace or a low card.** This is the opposite of normal play.
+
+Likely why: a lone defender usually has 3 or more good trumps, and drawing gives them tricks. Make them spend those trumps on your outside suits instead.
+
+- **One exception:** if you're down to one trump and it's the highest left, lead it.
+
+<details><summary>Show the evidence</summary>
+
+- Drawing was the worst or second-worst first lead every time, 0.3–1.0 behind.
+- An off-suit Ace and a low off-suit card were about equally good.
+
+</details>
+
+### The lone defender's own leads **(F13)**
+**Lead an off-suit Ace if you have one, otherwise a low off-suit card.** A low trump is the worst lead.
+
+Likely why: you need your trumps to beat the makers' winners, and they hold more trumps than you.
+
+---
+
+## Playing to the score **(F6)**
+
+Near the end, what matters is **winning the game**, not points. These rules work for a game to any total: what counts is how many points each side still **needs**.
 
 | Position | Calling | Going alone |
 |---|---|---|
-| **Neither close** | As this guide | As this guide |
-| **We need 2** | About the same, slightly stricter | **Don't.** A march with your partner already wins. |
-| **We need 1** ("in the hole") | **Dealer picks up with 2 trumps.** Left and right of dealer still need 4 to order up. | **Never.** |
-| **They need 1** | Dealer picks up with **3+** (2 is close). **Name more freely in round two** (even with 1–2 trumps from the dealer's left). If it comes back round, **the dealer always calls.** | **More readily.** |
-| **Both need 1** (9–9) | **Call with almost anything**, especially as dealer and in round two. | **Never.** |
+| **Neither side is close** | As this guide | As this guide |
+| **You need 2** | About the same, slightly stricter | **Don't** |
+| **You need 1** | Dealer picks up with **2 trumps**. Left and right of dealer still need 4. | **Never** |
+| **They need 1** | Dealer picks up with 3, and 2 is close. **Name more freely in round two,** even with 1 or 2 trumps from the dealer's left. | **More readily** |
+| **You both need 1** (9–9) | **Almost anything,** especially as dealer and in round two | **Never** |
 
-- **Why going alone is pointless when you need 1 or 2:** 1 point (or a 2-point march with your partner) already wins the game. Going alone can't win it any more surely, and only adds euchre risk.
-- **Why call with almost anything at 9–9:** whoever makes trump wins the game with any 3 tricks. If you pass, you give the opponents that chance.
-- **Why the dealer is looser in the hole:** when one point wins, making the hand ends the game, so a borderline pick-up is worth more than usual.
-  - **Likely why (untested) the left and right still need 4:** ordering up still hands the dealer a trump, and a euchre would put the opponents back in the game.
-- **Why go alone more when they need 1:** you need big points to catch up before they get their one.
-- **"If the opposition is in the hole, the dealer should always call":** half right.
-  - **In round one: pick up with 3+ trumps; pass with 1; 2 trumps is close.** The table below shows how the hand ends each way, and the notes under it explain why the table alone isn't the whole story.
-  - **In round two, if it comes back to you, always call.** **Why:** a throw-in keeps the score the same **and gives them the next deal**. At 9–9, the team dealing next wins about 61% of the time.
+Why not to go alone when you need 1 or 2: one point, or a march with your partner, already wins the game. Going alone only adds risk.
 
-**They need 1, you're dealing, everyone has passed to you in round one: how this hand ends**
+Why to call at 9–9: whoever makes trumps wins the game with any three tricks. If you pass, you give the other side that chance.
 
-| Dealer's trumps (with the upcard) | Pick up: you make it | Pick up: euchred (they win) | Pass: they win this hand | Pass: your team scores |
+- **They need 1 and it comes back round to you as dealer:** always call. A throw-in gives them the next deal.
+- **Never defend alone** when an ordinary euchre already wins you the game.
+
+<details><summary>Show the evidence</summary>
+
+**"If the other side needs 1, the dealer should always call."** That's half right. In round two it holds: at 9–9, the team dealing next wins about 61% of the time. In round one, pick up with 3 or more trumps and pass with 1. This is how the hand ends when they need 1, you're dealing, and everyone has passed to you in round one:
+
+| Dealer's trumps (with the upcard) | Pick up: you make it | Pick up: euchred | Pass: they win the hand | Pass: your team scores |
 |---:|---:|---:|---:|---:|
-| 1 | 37% | **63%** | 67% | 33% |
+| 1 | 37% | 63% | 67% | 33% |
 | 2 | 59% | 41% | 65% | 35% |
-| 3 | **81%** | 19% | 62% | 38% |
-| 4+ | **96%** | 4% | 59% | 41% |
+| 3 | 81% | 19% | 62% | 38% |
+| 4+ | 96% | 4% | 59% | 41% |
 
-After a pass, "your team scores" means you euchred them or your partner named trump in round two and made it; the test didn't split the two. Whichever way this hand goes, **the next deal is the opponents'**.
+- On this hand alone, picking up always looks better, even with 1 trump. But surviving the hand isn't enough: they still need only 1, and they deal next, so it matters how many points you score.
+- When whole games were played out, picking up lost about 3% of your chance of winning with 1 trump, and about 1% with 2. It gained about 2% with 3.
+- **Likely why:** after a pass, your side's score can be a 2-point euchre or a march by your partner. The test didn't record how many points were scored.
+- **If you need 1 as well,** any score wins, so the table is the whole story. Pick up even with 1 trump.
+- **Likely why the left and right still need 4 when you need 1:** ordering up still hands the dealer a trump, and a euchre would put the other side back in the game.
 
-- **What the table says:** on this hand alone, picking up always looks better, even with 1 trump. If you pick up, they win the hand 63% of the time; if you pass, 67%.
-- **Why the game test still says pass with 1 trump:** getting through this hand isn't enough. They still need only 1, and they deal next, so what matters is **how many points you score**. A 1-trump pick-up that's made almost always scores just 1 point. When whole games were played out, picking up lost about **3%** of your game-winning chance with 1 trump and about **1%** with 2, but gained about **2%** with 3. **(F6)**
-- **Likely why (untested) a pass can score more:** after a pass, your team's score can be a 2-point euchre or a march by your partner, so it may be bigger on average. The test didn't record how many points were scored, so this is a likely reason, not a measured one.
-- **Why the table is the whole story when you need 1 yourself:** any score wins you the game, so the size of the score doesn't matter. Pick up even with 1 trump. At 9–9 this is the "call with almost anything" rule above.
-
-- **Never defend alone** when an ordinary euchre already wins the game.
-  - **Why:** the extra 2 points of a lone-defence euchre are worth nothing, and euchres happen less often without your partner.
+</details>
 
 ---
 
-## 8. Worked examples
+## Worked examples
 
-### Dealer with Q-10-9 of trumps (counting the upcard) **(F15)**
-Everyone has passed to you in round one. Two outside cards.
+### Dealer with Q-10-9 of trumps **(F15)**
+You count the card turned up. Everyone has passed to you, and you'll have two outside cards. The numbers are points gained over passing.
 
-| Outside cards | Round one: pick up | Round two, last to speak: next | Round two: opposite colour |
+| Outside cards | Round one: pick up | Round two: next | Round two: other colour |
 |---|---:|---:|---:|
-| **One suit, with its Ace** | **+0.82 ✔** | **+0.61 ✔** | **+0.15 ✔** |
-| One suit, no Ace | **+0.63 ✔** | +0.06 (break-even) | −0.69 ✘ |
+| One suit, with its Ace | **+0.82 ✔** | **+0.61 ✔** | **+0.15 ✔** |
+| One suit, no Ace | **+0.63 ✔** | +0.06 (even) | −0.69 ✘ |
 | Two suits, one an Ace | **+0.58 ✔** | **+0.23 ✔** | −0.34 ✘ |
 | Two suits, no Ace | **+0.30 ✔** | −0.42 ✘ | −1.04 ✘ |
 
-**Round one: always pick up, never alone.** Even two suits and no Ace, euchred half the time, beats passing.
-- **Why:** if you pass, the opponents name trump about 4 times in 5 and usually make it, and your three trumps can't be trump in round two.
+**Always pick up in round one, and never alone.** Even the weakest of these, euchred half the time, beats passing. In round two, low trumps need an Ace to help them.
 
-**Round two: name next with an off-suit Ace; the opposite colour only with one outside suit and its Ace.**
-- **Likely why (untested):** low trumps need help to reach 3 tricks, and an Ace is the most reliable help. Next is better than the opposite colour here because both opponents passed in round two, when the non-dealing team would usually make next on a decent hand. So they're probably weak in next.
+### Dealer with the Right Bower and one more **(F16)**
+Everyone has passed to you in round one, and you'll have three outside cards. The numbers are points gained by picking up instead of passing.
 
-### Dealer with the Right Bower plus one trump **(F16)**
-Everyone has passed to you in round one. Three outside cards.
-
-| Outside cards | Right Bower turned up | You hold the Right, other trump turned up |
+| Outside cards | The Right is turned up | You hold the Right |
 |---|---:|---:|
-| One suit, with its Ace | **+0.55** | **+0.36** |
-| One suit, no Ace | **+0.45** | **+0.42** |
-| Two suits, one an Ace | **+0.43** | **+0.28** |
-| Two suits, no Ace | **+0.31** | **+0.08** |
-| Three suits | *not tested: expect break-even or worse* | |
+| One suit, with its Ace | +0.55 | +0.36 |
+| One suit, no Ace | +0.45 | +0.42 |
+| Two suits, one an Ace | +0.43 | +0.28 |
+| Two suits, no Ace | +0.31 | +0.08 |
+| Three suits | not tested | not tested |
 
-**Pick it up, never alone**, unless your outside cards are in three different suits. You'll be euchred about a third of the time, but passing is worse. The second trump's rank hardly matters.
-- **Why:** after a pass, the opponents often name a suit where your Right Bower is no longer a top trump.
-- **Likely why (untested) fewer suits is better:** fewer places for the opponents to win tricks, and you can trump in sooner.
-- **Likely why (untested) the turned-up Right is better:** your partner knows you hold it and can play around it, and the opponents passed knowing you'd have it, so their hands are probably weaker. The one-suit, no-Ace hand scoring slightly above the one-suit-with-Ace hand in the second column (+0.42 against +0.36) is within the random noise of the test; the Ace helped everywhere else.
+**Pick it up, but never alone,** unless your outside cards are in three suits. You'll be euchred about a third of the time, but passing is worse. How high the second trump is hardly matters. (The +0.42 and +0.36 in the last column are too close to separate. The Ace helped everywhere else.)
 
-### Dealer with 3 trumps: two Aces, or one suit Ace high? **(F17)**
-Everyone has passed to you in round one. After the discard you hold 3 trumps and two outside cards.
+### Dealer with 3 trumps: two Aces, or two cards of one suit? **(F17)**
+Everyone has passed to you in round one. After the discard you have 3 trumps and two outside cards. The numbers are average points a hand.
 
-| Outside cards | Pick up | Alone | If you pick up: euchred | Marched |
+| Outside cards | Pick up | Alone | Picked up: euchred | Picked up: marched |
 |---|---:|---:|---:|---:|
-| **Two Aces, different suits** | **+0.88** | **+0.96** | 11% | 22% |
-| One suit, Ace high (the Ace + another of that suit) | +0.69 | +0.36 | 16% | 18% |
-| For reference: an Ace + a non-Ace of another suit | +0.51 | −0.11 | 20% | 12% |
+| Two Aces, different suits | **+0.88** | **+0.96** | 11% | 22% |
+| An Ace and another of its suit | +0.69 | +0.36 | 16% | 18% |
+| An Ace and a lower card of another suit | +0.51 | −0.11 | 20% | 12% |
 
-Average net points per hand. Picking up beats passing in all three.
+**Two Aces are better.** A second Ace usually wins a trick, and that beats the extra chance to trump in. Go alone with two Aces if one of your trumps is a Bower: +1.19 alone, against +0.98 picking up.
 
-**Two Aces are better**: about 0.2 points more when you pick up, and about 0.6 more when you go alone.
-- **Why:** the second Ace is a second likely trick. With two Aces you're euchred less often (11% against 16%) and march more often (22% against 18%).
-- **Likely why (untested) the void doesn't make up for it:** with one suit Ace high you're void in two suits, so you can trump in more often. But the second card of that suit rarely wins a trick, while a second Ace usually does. A trick in hand beats a chance to trump in.
-- **Go alone with two Aces if one of your 3 trumps is a top trump** (Right or Left): +1.19 alone against +0.98 picking up. With no top trump, pick up. With one suit Ace high, pick up either way.
-
-### Benny + Right + Left, by seat **(F7)**
+### Benny, Right and Left, by seat **(F7)**
+These are average points a hand too.
 
 | Seat | Pass | Order up | Alone | Do |
 |---|---:|---:|---:|---|
-| **Left of dealer** | **+2.19** | +1.42 | +2.09 | **Pass**, then name next in round two |
-| **Right of dealer** | +1.08 | +1.27 | **+1.59** | **Go alone** |
+| Left of dealer | **+2.19** | +1.42 | +2.09 | **Pass,** then name next in round two |
+| Right of dealer | +1.08 | +1.27 | **+1.59** | **Go alone** |
 
-- **Why:** from the left, after you pass, 77% of the time you name trump in round two and 23% of the time the dealer picks up and you euchre them. Both are excellent. From the right, you get to name only about 9% of the time; half the time someone else names first, often in the other colour, where your Bowers are just Jacks.
-
----
-
-## 9. Surprises: what the tests overturned or sharpened
-
-- **Winning with your best trump is a common way to lose the next trick.** Computer players that kept it, and won with a smaller trump instead, took 56% of games against the same players without that rule. **(F27)**
-- **"Always trump in high if someone could beat your low trump" loses points.** The high trump wins more of the tricks you play it on, but costs you more on the tricks after. Trumping in with the lowest was about 0.3 points better on average. **(F28)**
-- **Playing it safe loses games.** A team that waits for a stronger hand before calling is euchred less, but the other side calls the hands it passes, and wins 54% of games. **(F22)**
-- **Ordering up with 3 trumps is a mistake from the left or right of the dealer.** It feels strong, but it hands the dealer a trump and a discard.
-- **The opening lead is barely an advantage.** About 0.03 points per hand. The dealer's left gains from first say in round two, not from leading.
-- **"Make next" still needs 3 trumps** (or 2 and an off-suit Ace). Next is clearly better than the opposite colour, but 2 bare trumps rarely make 3 tricks.
-- **The dealer, last to speak in round two, should make next**, the reverse of the dealing team's usual "against colour". "Avoid next" is a guess about the dealer's hand, and the dealer can see their own. Both opponents passing on next also suggests they're weak in it. With Q-10-9, next beat the opposite colour by about 0.5 points in every shape tested.
-- **Don't open with your off-suit Ace as a maker.** Draw first, so nobody can trump it.
-- **Make a void with a lone King.** Most players keep it; a void that lets you trump in is worth more.
-- **Q-10-9 is a pick-up for the dealer**, in every shape. Passing is worse, because the opponents usually take over in round two.
-- **Against a lone defender, don't draw trump.** It's the opposite of every other hand: their trumps are strong, so make them spend those trumps on your side suits.
-- **The league's dealer-loner rule is a sound, safe version** of the data. It could go alone a little more with an outside Ace.
-- **Defending alone pays with 3 good trumps,** because each euchre is worth 4. But one top trump isn't enough by itself: you need a second, or an outside Ace. Against a loner, only a second will do. **(F23)**
-- **Up and Down with 3 trumps and an off-suit Ace pays**, as league players suspected. With 3 trumps and no Ace, still pass. **(F20)**
-- **Answering a lone defender, or taking over a partner's loner, lost in every hand tested.** Answering drops the very player who chose trump. (Defending alone *against* a loner is a different situation, and often right.)
+From the left, you nearly always get to name trumps or euchre the dealer. From the right, you get to name them only about 9% of the time.
 
 ---
 
-## 10. How we know, and the limits
+## Surprises: what the tests overturned
 
-**How it was tested.** A rules engine plays the league's game exactly: the 25-card deck with the Benny, Up and Down, blind calls on a turned-up Benny, defending alone for 4, and no stick-the-dealer. Computer players were tuned so the game *looks* like league play (round two in about a third of hands, loners about 1 in 10, defending alone about 1 in 20, ordering up from the left or right rare). Then, at every decision, the same position was played out every possible way, with a strong card-playing method (it imagines many possible deals of the unseen cards, consistent with everything seen so far, and picks the best card). The difference in score is what each choice is worth.
+- **Playing it safe loses games.** The other side calls the hands you pass.
+- **Winning with your best trump often costs you the next trick.** Keep it, and win with a smaller one.
+- **"Always trump in high if someone could beat your low trump" loses points.**
+- **Leading first is barely an advantage.** The dealer's left gains from first say in round two instead.
+- **A lone King is a good discard.** Most players keep it.
+- **Q-10-9 is a pick-up for the dealer,** with any outside cards.
+- **Next is right for the dealer in round two,** but wrong for the dealer's partner.
+- **Against a lone defender, don't draw trumps.**
+- **Up and Down with 3 trumps and an off-suit Ace pays,** as league players suspected.
+- **Defending alone pays more often than you'd think,** with 3 good trumps.
 
-**How sure are the numbers?** Most rules rest on tens of thousands of hands, and the guide only gives advice where the difference is outside statistical noise. Where a choice is close, it says so ("toss-up", "about equal"). Bots that follow these rules beat bots that don't over hundreds of thousands of games.
+---
 
-**How sure are the explanations?** The ones marked **Why** were measured or follow from the scoring. The ones marked **Likely why (untested)** are reasoning: they fit the results and the table experience, but another explanation could be the real one. Any of them can be tested if it matters.
+## Terms and numbers
 
-**The limits.**
-- **Bots, not people.** The computer players are strong but not perfect, and real opponents bid and read the table in ways bots don't.
-- **Table reading isn't modelled.** Signals, habits and knowing your opponents can change the right call.
-- **Small gains need consistency.** Many rules are worth 0.1–0.4 points per hand. That's a lot over an evening, but it won't show in a single hand.
-- **Subtle tactics need good follow-up.** Gone fishing and going low only pay if the rest of the hand is played well.
+### More terms
+- **Drawing** (or dragging): leading trumps to make the other players use theirs up.
+- **Gone fishing:** leading a low trump, hoping your partner wins the trick.
+- **Cashing:** leading your highest card in a suit, such as an Ace, to win a trick with it.
+- **Throwing off:** playing a card of another suit when you can't follow and don't trump.
+- **Against colour:** naming the colour your side "shouldn't" in round two. That's next for the dealer's side, and the other colour for the non-dealing side.
+- **Big trumps** (used for the dealer's loner): the Benny, the Right, the Left and the Ace of trumps.
 
-**Got a theory from the league?** It can be tested the same way: fix the hand, deal the rest at random many times, and play it out each way. See "Testing a new strategy idea" in [the simulation findings](https://github.com/alexbrown44/euchre/blob/main/STRATEGY_FINDINGS.md).
+### What the numbers mean
+- **+0.3 means about a third of a point more per hand,** on average, than the other choice with the same cards. That sounds small, but choices worth 0.2 or more add up over an evening.
+- **The score is assumed to be level and not near the end,** except in *Playing to the score*.
+- **Labels like F7** point to the full test in [the simulation findings](https://github.com/alexbrown44/euchre/blob/main/STRATEGY_FINDINGS.md).
+- **"Why" and "Likely why" are different.** "Why" was measured, or follows from the rules and the scoring. "Likely why" is our best explanation. The rule was tested, but the reason wasn't.
+
+### Your hand comes first
+Every number is an average over many hands of the same kind. Yours is one particular hand.
+
+- **Count your cards first, then use the rule.** "Next beats the other colour" compares the same cards in each. It doesn't mean naming next with 2 when you hold 4 of the other colour. A whole extra trump, or a top trump, usually matters more than colour.
+- **Look for extras the rule doesn't mention.** A second off-suit Ace or a void makes your hand better than the average.
+- **"Made 59% of the time" is about the long run.** It can't tell you about this hand.
+
+---
+
+## How we know, and the limits
+
+**How it was tested.** A computer plays our league's game exactly: 25 cards with the Benny, Up and Down, blind calls on a turned-up Benny, defending alone for 4, and no stick-the-dealer. The computer players were tuned so their games look like league games. Then the **same hand** was played out each way, call or pass, alone or with a partner, this card or that, to see which scored more.
+
+**How sure are the numbers?** Most rules rest on tens of thousands of hands. Where a choice is close, the guide says so. Computer players that follow these rules beat ones that don't.
+
+<details><summary>More about the method</summary>
+
+- The players were tuned to match the league: round two in about a third of hands, loners about 1 in 10, defending alone about 1 in 20, and ordering up from the left or right rare.
+- The strong card player imagines many possible deals of the unseen cards, consistent with everything seen so far, and picks the best card.
+- Advice is given only where the difference is bigger than chance would explain, or is marked as close, as reasoning or as untested.
+
+</details>
+
+**The limits**
+- **They're computer players, not people.** They're strong but not perfect, and real opponents call and read the table in ways they don't.
+- **Reading the table isn't included.** Habits, and knowing your opponents, can change the right call.
+- **Small gains need patience.** They add up over an evening, but you won't see them in one hand.
+
+**Got a theory from the league?** It can be tested the same way. See "Testing a new strategy idea" in [the simulation findings](https://github.com/alexbrown44/euchre/blob/main/STRATEGY_FINDINGS.md).

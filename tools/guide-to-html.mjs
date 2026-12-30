@@ -2,7 +2,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const [src, out] = process.argv.slice(2);
-const md = readFileSync(src, 'utf8').replace(/\r\n/g, '\n');
+const md = readFileSync(src, 'utf8').replace(/\r\n/g, '\n')
+  .replace('the numbers are under **Show the evidence** if you want them', 'the numbers are in the shaded boxes if you want them');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = (s) =>
@@ -28,11 +29,15 @@ while (i < lines.length) {
   if (/^# /.test(line)) { title = line.slice(2); i++; continue; }
   if (/^\*For the/.test(line) && !subtitle) { subtitle = inline(line); i++; continue; }
   if (/^---\s*$/.test(line)) { i++; continue; }
+  // "Show the evidence" is always open on paper.
+  const fold = /^<details><summary>(.*)<\/summary>$/.exec(line);
+  if (fold) { html += `<div class="evidence"><p class="evidence-label">${inline(fold[1].replace(/^Show the evidence$/, 'The evidence'))}</p>`; i++; continue; }
+  if (line === '</details>') { html += '</div>'; i++; continue; }
   if (/^## /.test(line)) {
     h2count++;
     const text = line.slice(3);
     const cls = [];
-    if (/^(1|2|5|8|9)\. /.test(text)) cls.push('newpage');
+    if (/^Don't be afraid/.test(text)) cls.push('newpage'); // the one-page card gets a page to itself
     if (/one-page card/i.test(text)) cls.push('card-title');
     if (h2count > 1) html += '</section>';
     html += `<section class="${/one-page card/i.test(text) ? 'card' : ''}"><h2 class="${cls.join(' ')}">${inline(text)}</h2>`;
@@ -71,16 +76,13 @@ while (i < lines.length) {
   if (line.trim() === '') { i++; continue; }
   // paragraph
   const para = [];
-  while (i < lines.length && lines[i].trim() !== '' && !/^(#|\||\s*- |\d+\. |---)/.test(lines[i])) { para.push(lines[i]); i++; }
+  while (i < lines.length && lines[i].trim() !== '' && !/^(#|\||\s*- |\d+\. |---|<\/?details>)/.test(lines[i])) { para.push(lines[i]); i++; }
   html += `<p>${inline(para.join(' '))}</p>`;
 }
 html += '</section>';
 
-// Explanation notes: "Why:" (measured, or follows from the rules) and "Likely why (untested):" (reasoning).
-html = html
-  // Labels may carry a topic, e.g. "Likely why (untested) next is better:".
-  .replace(/<li><strong>(Why\b[^<]*:)<\/strong>/g, '<li class="why"><strong>$1</strong>')
-  .replace(/<li><strong>(Likely why \(untested\)[^<]*:)<\/strong>/g, '<li class="likely"><strong>$1</strong>');
+// The reason for a rule: "Why" (measured, or follows from the rules) and "Likely why" (reasoning).
+html = html.replace(/<p>((?:Why|Likely why)\b[^:<]*:)/g, '<p class="why"><b>$1</b>');
 
 const page = `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}</title>
@@ -119,11 +121,10 @@ const page = `<!doctype html>
   section.card table { background: #fff; }
   section.card ul { margin-bottom: 1.5mm; }
   section.card li { margin-bottom: .6mm; }
-  li.why, li.likely { list-style: none; margin: 1mm 0 1.4mm -4mm; padding: 1mm 2.5mm; border-left: 2pt solid; border-radius: 0 1.5mm 1.5mm 0; font-size: 9pt; break-inside: avoid; }
-  li.why { background: var(--green-soft); border-color: var(--green); }
-  li.why strong:first-child { color: var(--green); }
-  li.likely { background: var(--gold-soft); border-color: var(--gold); }
-  li.likely strong:first-child { color: #8a6418; font-style: italic; }
+  p.why { padding-left: 2.5mm; border-left: 1.5pt solid var(--gold); }
+  .evidence { background: #f5f8f7; border-radius: 1.5mm; padding: 1.5mm 3mm .5mm; margin: 1.5mm 0 3mm; font-size: 8.4pt; color: #3d4c47; }
+  .evidence-label { font-weight: 700; color: var(--green); margin-bottom: 1mm; break-after: avoid; }
+  .evidence table { font-size: 8.2pt; }
   .footer-note { margin-top: 6mm; font-size: 8pt; color: var(--muted); border-top: .5pt solid var(--line); padding-top: 2mm; }
 </style></head><body>
 <div class="cover">

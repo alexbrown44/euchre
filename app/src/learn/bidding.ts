@@ -227,8 +227,8 @@ export function guideHeading(q: BankQuestion): string {
   }
   if (alone) return 'Going alone in round two';
   if (role === 'dealer') return 'The dealer, last to speak';
-  if (role === 'dealersPartner') return 'Dealing team, dealer\'s partner: against colour (avoid next)';
-  return 'Non-dealing team (left and right of dealer): make next, but with 3';
+  if (role === 'dealersPartner') return 'Dealer\'s partner: avoid next';
+  return 'Left or right of the dealer: make next';
 }
 
 /** Points per hand, signed: "+0.42", "−0.10". */
@@ -254,7 +254,7 @@ const RULE_ROUND2: Record<Role, string> = {
 /** The guide's rule of thumb for this seat and round, in a sentence or two. */
 export const BENNY_RULE = 'After a blind call, go alone with 4 or 5 trumps, or 3 trumps with an off-suit Ace (the Benny and both Bowers are also enough). Otherwise keep your partner.';
 
-export const AFTER_CALL_HEADING = '3. After trump is made: defending alone, taking over, answering';
+export const AFTER_CALL_HEADING = 'Should you drop your partner?';
 
 const RULE_AFTER_CALL: Record<AfterCallSituation, string> = {
   defend: 'Defend alone with 3 trumps if two are top trumps (the Benny or a Bower), or if one is and you have an off-suit Ace. With 4 trumps, one top trump is enough. Otherwise keep your partner.',
@@ -301,7 +301,7 @@ function count(hand: readonly Card[], trump: Suit) {
 }
 
 /**
- * The choice the strategy guide's written rules give (the one-page card and sections 1 and 2),
+ * The choice the strategy guide's written rules give (its sections on calling and going alone),
  * so "the guide's view" in the quiz is exactly what the guide says.
  */
 export function guideChoice(q: BankQuestion): BidAction {
