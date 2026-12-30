@@ -390,7 +390,8 @@ Why: if the trick is probably yours already, your own winner would be wasted on 
 
 - **Your partner's King is winning, and you haven't seen the Ace:** if you're out of the suit, trump it.
 - **You hold the Ace yourself:** let your partner's King win. No opponent can beat it in that suit.
-- **Your partner's low trump is winning, and a higher one is still out:** beat it with a higher trump of yours.
+- **Your partner has trumped in, and is winning:** don't use a trump of your own. Throw your lowest outside card. If your partner played second, you're fourth, so nobody is left to beat them.
+- **Your partner led a low trump, and a higher one is still out:** play a higher trump if you have one.
 
 **If your partner hasn't played yet, and you could win the trick now:** win it if you have 2 or more trumps. With a weak hand, such as a defender with 1 trump, going low and leaving it to your partner is as good or slightly better.
 
