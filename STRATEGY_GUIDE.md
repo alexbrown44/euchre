@@ -376,11 +376,11 @@ These situations sound alike at the table but are very different:
 **Trump in when you can't follow and an opponent is winning.** It beat throwing off in every situation tested: by +0.4 to +1.0 when you're last or one opponent is still to play, and by +0.1 to +0.2 when two players are still to play.
 - **Likely why (untested):** a trick you can win now is worth taking. The gain is smaller with two players still to play, because one of them may over-trump you.
 
-### Which trump to win with **(F27)**
+### Which trump to win with **(F27, F28)**
 **If a smaller trump is enough to win the trick as it stands, don't use one that nobody can beat.** Using the smaller one is worth about 0.6 points each time, or 0.3 if you hold two trumps nobody can beat. A trump nobody can beat is the highest one still out: the Benny, or the Right Bower once the Benny has been played, and so on.
 - **Why:** that trump wins whichever trick you play it on. Use the smaller one now, and you have a chance of winning both tricks. An opponent still to play might beat the smaller one, but you still have your best trump.
 - **Nobody left to play can beat the smaller one** (you're last, for example): always use the smaller one. A bigger trump is wasted.
-- **An opponent still to play could beat either of them:** the bigger one is often better, because it's harder to beat. This matters most when you're protecting a trick your partner is winning.
+- **An opponent still to play could beat either of them:** the smaller one is still better on average, by about 0.1 points when you're trumping in. The bigger one wins this trick more often, but you miss it on the next. It's about level if your partner is winning with a card below the Ace, if the maker is still to play, or if an opponent still to play has already shown they're out of the suit. **(F28)**
 - **The exception: three trumps nobody can beat.** Then use one now: it was about 0.3 points better, in hands where the player was going alone.
   - **Likely why (untested):** three tricks are already safe, so you're playing for all five, and losing this trick would end that.
 
@@ -557,6 +557,7 @@ Average net points per hand. Picking up beats passing in all three.
 ## 9. Surprises: what the tests overturned or sharpened
 
 - **Winning with your best trump is a common way to lose the next trick.** Computer players that kept it, and won with a smaller trump instead, took 56% of games against the same players without that rule. **(F27)**
+- **"Always trump in high if someone could beat your low trump" loses points.** The high trump wins more of the tricks you play it on, but costs you more on the tricks after. Trumping in with the lowest was about 0.3 points better on average. **(F28)**
 - **Playing it safe loses games.** A team that waits for a stronger hand before calling is euchred less, but the other side calls the hands it passes, and wins 54% of games. **(F22)**
 - **Ordering up with 3 trumps is a mistake from the left or right of the dealer.** It feels strong, but it hands the dealer a trump and a discard.
 - **The opening lead is barely an advantage.** About 0.03 points per hand. The dealer's left gains from first say in round two, not from leading.

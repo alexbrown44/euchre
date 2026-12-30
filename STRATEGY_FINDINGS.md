@@ -1373,7 +1373,7 @@ Script: `engine/experiments/last-trumps-first.ts`.
 
 - **Alex's observation holds.** When League used the unbeatable trump, it won the next trick 52% of the time, against 92% with the lowest. But the lowest won the current trick only 60% of the time, and League picked its moments, so it came out level.
 - **Why keep it:** a trump nobody can beat wins whichever trick it's played on, so using the smaller one gives a chance at both.
-- **When either could be beaten, the bigger one is right more often than not,** above all to protect a trick partner is winning (+0.22 for the bigger one).
+- **When either could be beaten, League's choice of the bigger one was usually right,** above all to protect a trick partner is winning (+0.22 for the bigger one). *Corrected 30 Dec 2026: an earlier version said the bigger one is right more often than not. That holds only for the turns League picked; over all turns when trumping in, the smaller one is better (Finding 28).*
 
 **The rule (`cheapTrump: 'best'`).** Win with the lowest trump that's winning if nobody still to play can beat it, or if the trump you'd otherwise use can't be beaten and you hold fewer than three such trumps.
 
@@ -1385,6 +1385,44 @@ Script: `engine/experiments/last-trumps-first.ts`.
 - **League against Regular, both with the rule:** League won 59.2% (±2.1) of 2,240 games. It was 62% before (3 Dec).
 
 Scripts: `engine/experiments/over-trump.ts`, `cheap-trump-games.ts` and `cheap-trump-hands.ts`.
+
+---
+
+## Finding 28: Trump in low, even if it could be beaten
+
+**The question (Alex, 30 Dec 2026).** A league rule, "don't piss on it": when you're out of the suit led, hold two or more trumps and there are players still to go, trump in with a higher one if the lowest could be beaten. Does it pay?
+
+**The test.** Every turn that fits: out of the suit led (not trumps), at least two trumps that would win the trick as it stands, an opponent still to play who might hold a trump that beats the lowest, and a highest trump that's stronger, not just equal. That came up 14,588 times in 19,417 hands, over all players. Hands were dealt, called and played to that point by Regular bots, and each was then finished both ways on the same cards by League bots. No turn was picked because of what a bot would have chosen. Figures are points for the highest trump over the lowest, with 95% margins.
+
+| The highest trump | Turns | Highest over lowest |
+|---|---:|---:|
+| Can't be beaten, one such trump held | 5,246 | **−0.58** (±0.04) |
+| Can't be beaten, two held | 793 | **−0.42** (±0.10) |
+| Can't be beaten, three held | 75 | +0.16 (±0.15) |
+| Could be beaten too | 8,474 | **−0.12** (±0.02) |
+| **All** | 14,588 | **−0.30** (±0.02) |
+
+**Why the rule feels right.** The high trump does win more of the tricks it's played on, but costs more on the next.
+
+| The highest trump | This trick won, lowest | This trick won, highest | Next trick won, lowest | Next trick won, highest |
+|---|---:|---:|---:|---:|
+| Can't be beaten (one held) | 71% | 100% | 83% | 39% |
+| Could be beaten too | 67% | 78% | 48% | 41% |
+
+**Where it's about level.** All with a highest trump that could be beaten too:
+- **Partner winning with a card below the Ace:** +0.04 (±0.07) over 770 turns. Finished by Regular bots, +0.08 (±0.04) over 1,768.
+- **An opponent winning, the maker still to play:** +0.03 (±0.05) over 1,036.
+- **An opponent winning, one still to play known to be out of the suit:** −0.04 (±0.10) over 401.
+- **On partner's Ace** the highest was worse than the lowest (−0.10 ±0.05), but the usual advice there is not to trump at all.
+
+- **A trump in between** was no better than the lowest: +0.02 (±0.06) when the highest could be beaten, −0.15 (±0.06) when it couldn't.
+- **Finished by Regular bots instead,** the answer was the same: −0.14 (±0.02) and −0.03 (±0.03) when the highest could be beaten (opponent winning, partner winning), −0.64 and −0.46 when it couldn't (one held).
+
+**What the bots do.** Regular used its lowest winning trump whenever it trumped in on an opponent. With both trumps beatable and an opponent winning, League went highest in 1,062 of 6,170 turns, and in those it was level (+0.04 ±0.06), so it picks them well. Neither was changed.
+
+**This corrects Finding 27,** which said the bigger trump is "right more often than not" when either could be beaten. That came only from turns where League had chosen the bigger one.
+
+Script: `engine/experiments/trump-in-high.ts`.
 
 ---
 
