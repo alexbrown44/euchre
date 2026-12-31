@@ -46,6 +46,7 @@ export const SOURCES = {
   deacon: { url: 'https://bernarddeacon.com/demography/the-great-emigration/', name: 'Bernard Deacon, "The Great Emigration"' },
   culture: { url: 'https://en.wikipedia.org/wiki/Culture_of_Cornwall', name: 'Wikipedia, "Culture of Cornwall"' },
   navy: { url: 'https://en.wikipedia.org/wiki/Customs_and_traditions_of_the_Royal_Navy', name: 'Wikipedia, "Customs and traditions of the Royal Navy"' },
+  neill: { url: 'https://web.archive.org/web/20250814110254/https://hobbylark.com/The-History-of-the-Joker-Card', name: 'Phil R. Neill, "The History of the Joker Card", HobbyLark (updated 2022; archived copy)' },
   gambiter: { url: 'https://gambiter.com/cards/Euchre_game_variations.html', name: 'Gambiter, "Euchre game variations"' },
   grose: { url: 'https://www.gutenberg.org/ebooks/5402', name: '1811 Dictionary of the Vulgar Tongue, based on Francis Grose', read: true },
   greens: { url: 'https://greensdictofslang.com/search/basic?q=benny', name: 'Green\'s Dictionary of Slang, "benny"' },
@@ -376,15 +377,26 @@ function HistoryPage() {
           <p>
             The two words sound alike, and <S k="parlett">Parlett suggests</S> that the name came first, then the picture of a jester. It&apos;s
             a neat theory, but nobody has found a document that shows it happening. Cards actually printed with the word Joker{' '}
-            <S k="jokers">seem to date from about 1871</S>.
+            <S k="jokers">seem to date from about 1871</S>. <S k="neill">Phil Neill</S>, who has researched the history of the card, rejects
+            the idea. He says no American or British writer of the time linked the word Jucker with Euchre or the Joker.
           </p>
         </Claim>
         <Claim is="speculation" title="Why “the Benny”?">
           <p>
             Nobody seems to know. The name is used in <S k="pagat">Cornish Euchre</S>, and in the <S k="navy">Royal Navy</S>, where
             it&apos;s the 2 of spades standing in for the Joker. One list of Euchre variations also has{' '}
-            <S k="gambiter">“Bennys” in Ontario, Canada</S>. None of them says why, and we found no early use of the name with a date on it.
-            These are the ideas we looked at. Each one is a guess.
+            <S k="gambiter">“Bennys” in Ontario, Canada</S>. None of them says why.
+          </p>
+          <p>
+            <strong>Who may have named it.</strong> <S k="neill">Phil Neill</S>, who has researched the history of the Joker, says it was
+            Cornish miners. In his account, they learned Euchre in American mining districts, such as Michigan&apos;s copper country, in the
+            late 1860s and early 1870s. The extra card didn&apos;t have a settled name yet, so they called it the Benny, and brought the game
+            home. He also lists “Benny” among the names the card went by before the early 1890s. It fits the dates, and it would explain why
+            we kept the card when most Americans dropped it. But he doesn&apos;t point to a letter, newspaper or rule book that shows it, and
+            we found no early use of the name with a date on it.
+          </p>
+          <p>
+            <strong>Why that word?</strong> He doesn&apos;t say. These are the ideas we looked at. Each one is a guess.
           </p>
           <ul className="why-list">
             <li>
@@ -412,11 +424,11 @@ function HistoryPage() {
           </ul>
           <p>
             “Benny” has plenty of other meanings, from an overcoat to a pill, but{' '}
-            <S k="greens">Green&apos;s Dictionary of Slang</S> doesn&apos;t list the card at all. You may also read that the name is Cornish and
-            that <S k="gambiter">our miners took it abroad</S>. That could be true, but the page that says so gives no evidence.
+            <S k="greens">Green&apos;s Dictionary of Slang</S> doesn&apos;t list the card at all.
           </p>
           <p>
-            <strong>Our view.</strong> “Best” is the likeliest, because it&apos;s the only one that starts from a name the card really had. An
+            <strong>Our view.</strong> “Best” is the likeliest, because it&apos;s the only one that starts from a name the card really had. It would work
+            with Neill&apos;s account too: the miners would have known the card as the Best Bower. An
             old rule sheet or league card that uses the word would help settle it.
           </p>
         </Claim>
@@ -490,9 +502,10 @@ function HistoryPage() {
           <p>
             <strong>For it:</strong> they lived where Euchre was popular, and by the 1900s miners were regularly{' '}
             <S k="deacon">moving between countries and returning to Cornwall</S>. They could have brought the Joker with them.
+            <S k="neill">Phil Neill</S> says they did, and that they were the ones who named it <a href="#h-joker">the Benny</a>.
           </p>
           <p>
-            <strong>Against it:</strong> we found no record of it. It also doesn&apos;t explain why Euchre took hold in Guernsey, or in{' '}
+            <strong>Against it:</strong> we found no record from the time. It also doesn&apos;t explain why Euchre took hold in Guernsey, or in{' '}
             <S k="yarmouth">Great Yarmouth</S>.
           </p>
         </Claim>
