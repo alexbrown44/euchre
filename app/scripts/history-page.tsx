@@ -354,7 +354,7 @@ function HistoryPage() {
       </section>
 
       <section id="h-joker" className="rules-section">
-        <h2>The Joker, and how it became the Benny</h2>
+        <h2>The Joker, and why we call it the Benny</h2>
         <p>If there&apos;s a pack of cards in your house, it probably has a bit of Euchre in it.</p>
         <Claim is="likely" title="The Joker was invented for Euchre">
           <p>
