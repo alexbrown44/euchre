@@ -48,6 +48,8 @@ export const SOURCES = {
   navy: { url: 'https://en.wikipedia.org/wiki/Customs_and_traditions_of_the_Royal_Navy', name: 'Wikipedia, "Customs and traditions of the Royal Navy"' },
   cassell: { url: 'https://archive.org/details/cassellsbookofin00cassrich', name: 'Cassell\'s Book of In-Door Amusements, Card Games, and Fireside Fun (London, about 1881), page 120', read: true },
   frere: { url: 'https://archive.org/details/hoylesgamesconta00frer', name: 'Thomas Frere, Hoyle\'s Games (Boston, 1875 edition), pages 167 and 168', read: true },
+  shellgame: { url: 'https://listserv.linguistlist.org/pipermail/ads-l/2003-September/033896.html', name: 'George Thompson, notes on “joker”, American Dialect Society mailing list (2003), quoting the New York Herald, 8 February 1846' },
+  doesticks: { url: 'https://archive.org/details/doestickswhathes00doesrich', name: 'Doesticks: What He Says (New York, 1855), page 271', read: true },
   neill: { url: 'https://web.archive.org/web/20250814110254/https://hobbylark.com/The-History-of-the-Joker-Card', name: 'Phil R. Neill, "The History of the Joker Card", HobbyLark (updated 2022; archived copy)' },
   gambiter: { url: 'https://gambiter.com/cards/Euchre_game_variations.html', name: 'Gambiter, "Euchre game variations"' },
   grose: { url: 'https://www.gutenberg.org/ebooks/5402', name: '1811 Dictionary of the Vulgar Tongue, based on Francis Grose', read: true },
@@ -394,6 +396,11 @@ function HistoryPage() {
             There&apos;s another possibility. An American game called Black Joke, which <S k="neill">Neill dates to 1856</S>, was played with
             its own comic cards, and its picture cards were called jokers. We&apos;ve seen the rules in <S k="frere">an 1875 book</S>. Euchre
             players may have borrowed the word from there, but nothing we found proves it.
+          </p>
+          <p>
+            Or it may be gamblers&apos; slang. In the shell game, you guess which cup hides the pea. Americans were calling the game{' '}
+            <S k="shellgame">“the little joker” by 1846</S>, and <S k="doesticks">an 1855 book</S> uses the same name for the pea. A card
+            that turns up and beats everything could easily have picked up the name. That&apos;s our own guess.
           </p>
         </Claim>
         <Claim is="speculation" title="Why “the Benny”?">
