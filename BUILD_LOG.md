@@ -13,9 +13,9 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 242, on 31 different days (to 29 Dec) |
-| **Code** | About 21,700 lines: game engine 2,390, experiments and scripts 7,440, app 9,810, tests 2,030 |
-| **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
+| **Commits** | 255, on 33 different days (to 31 Dec) |
+| **Code** | About 22,200 lines: game engine 2,420, experiments and scripts 7,550, app 10,120, tests 2,140 |
+| **Writing** | House rules (200 lines), strategy findings (1,470 lines), strategy guide (720 lines, plus a PDF) |
 | **Tests** | 104 engine tests and 59 app tests, all passing |
 | **Experiments** | 29 strategy findings; 66 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, the history of Euchre, About & feedback |
@@ -491,20 +491,21 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - League bots keep their outside Aces: when they can't follow suit, they throw a lower outside card (Alex's rule, step 165). They judge for themselves only when somebody is alone and an opponent is known to be out of the Ace's suit.
 - Regular and League bots call round two on 2 trumps as the guide says: they name with the Right Bower (step 168), and the dealer otherwise passes unless the other side needs 1 point (step 169).
 - Regular and League bots no longer win with an unbeatable trump when a smaller one is winning (Alex's question, step 175). Regular is noticeably stronger for it.
+- League bots don't waste trumps on tricks they can't or needn't win: they leave a trick their partner has trumped (step 184), and never throw a trump that's too low to win while they hold an outside card (step 185). Both came from plays Alex questioned.
 - Regular and League bots lead their last trumps before going outside, once nobody else has one, if that brings the makers to three tricks (Alex's question, step 170). It helps loners most.
 - All 263 other calling questions measured again with today's League bots (step 164).
 - Your record warns that deleting the Home Screen icon deletes the record, and that the app always opens the latest version (Alex lost an iPhone record this way).
 - Four new coached hands in one day (27 Dec, steps 157 to 162), each found and tested on its exact cards, with Alex approving the wording first: two loners, Defending alone, and Defending with your partner (never trump their winning outside Ace). All share one screen and one replay engine, so a new hand needs little more than a script. /going-alone/ shows three of them written out, /learn/ the other new one, and both pages' search descriptions now mention their hands.
 - A testing mistake, caught the same day: a helper bug meant one piece of advice in Defending alone hadn't really been tested, and it was second best. Corrected live, and the test now checks that its script is followed (step 161).
-- The history of Euchre (/history/): each claim labelled fact, likely, speculation or unlikely, with 36 linked sources. Still unknown: how Euchre reached Cornwall, why the Benny is called that, and when the leagues began (step 176).
+- The history of Euchre (/history/): each claim labelled fact, likely, speculation or unlikely, with 44 linked sources (step 176). It now covers the Benny's name: who may have chosen it, and five ideas for why, none proven. It also has a London book from about 1881 with a home-made Joker (steps 186 to 188). Still unknown: how Euchre reached Cornwall, why the Benny is called that, and when the leagues began.
 - Search impressions have more than doubled: 281 by 28 Dec, from 132 on 22 Dec. /learn/ (81) and the guide (73) lead; going alone (about position 13) and the rules (about 19) are closest to page 1 (step 173).
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
-**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, the rebuilt /learn/ page, steps 172 and 174, the trump rule, step 175, the history page, step 176, and the menu, step 177).
+**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, the rebuilt /learn/ page, steps 172 and 174, the trump rule, step 175, the history page, steps 176 and 186 to 188, the menu, step 177, the reorganized guide, step 182, and the League trump rules, steps 184 and 185). Alex has asked Google to re-index /learn/ (28 Dec), /guide/ (30 Dec) and /history/ (31 Dec).
 
 **Waiting on Alex**
 - What they notice while playing, especially any bot play that looks wrong.
-- A look at the guide PDF's page breaks (rebuilt 27 Dec).
+- A look at the guide PDF's page breaks (rebuilt 31 Dec).
 - Anything older league players know: when their league began, where "Benny" comes from, a dated trophy or league card. Also whether the history page describes Euchre drives correctly, and whether its Library of Congress link opens.
 - A review of BIDDING_QUIZ_REVIEW.md, the quiz questions where the guide and the simulator disagree. Possible re-tests flagged there: Up and Down with 3 trumps; round-two loners with 3 strong trumps.
 
