@@ -1426,6 +1426,33 @@ Script: `engine/experiments/trump-in-high.ts`.
 
 ---
 
+## Finding 29: Don't throw a trump that's too low to win
+
+**The question (Alex, 31 Dec 2026).** Alex led an outside card, West trumped it, and Alex's partner (a bot) threw a lower trump while holding other cards. Is that ever right?
+
+**The test.** Every turn where an opponent is winning an outside lead with a trump, and the player holds an outside card they may throw and a trump too low to win: 20,768 turns in 96,884 hands. One turn in four, chosen at random (5,181), was finished both ways on the same cards by League bots. Figures are points for throwing the lowest outside card over throwing the lowest trump, with 95% margins.
+
+| Turns | Number | Outside card over low trump |
+|---|---:|---:|
+| **All** | 5,181 | **+0.33** (±0.03) |
+| Couldn't beat the opponent's trump | 3,177 | +0.27 (±0.03) |
+| Also held a trump that would win | 2,004 | +0.44 (±0.05) |
+| 1 trump held | 2,059 | +0.19 (±0.03) |
+| 2 trumps held | 2,109 | +0.42 (±0.05) |
+| 3 trumps held | 905 | +0.48 (±0.08) |
+| Only Aces outside | 562 | +0.15 (±0.06) |
+| A lower outside card held | 4,619 | +0.36 (±0.03) |
+| Makers / defenders | 2,511 / 2,670 | +0.39 (±0.04) / +0.28 (±0.03) |
+| Somebody alone | 561 | +0.42 (±0.09) |
+
+**What the bots did.** Beginner threw the low trump in 1,692 of the 20,768 turns (its random slips), Regular never, League 218. On League's 218 the difference was too small to measure (+0.05 ±0.08): its imagined deals had the two cards nearly level.
+
+**What changed.** League bots now never do it while they hold an outside card. They can still go over the opponent. Beginner keeps its slips.
+
+Script: `engine/experiments/under-trump.ts`.
+
+---
+
 ## Testing a new strategy idea
 
 New ideas from league play can be tested at any time, the same way as Findings 4–7:

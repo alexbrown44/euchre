@@ -16,7 +16,7 @@ import { playView, type Agent, type PlayView } from '../game.ts';
 import { applyPlay, makerTricks, type PlayState } from '../play.ts';
 import { scoreHand } from '../scoring.ts';
 import { createRng, shuffle, type Rng } from '../rng.ts';
-import { highestUnseenTrump, isBoss, knowledgeOf, partnerIsWinning, unseenTrumpCount } from './knowledge.ts';
+import { highestUnseenTrump, isBoss, knowledgeOf, partnerIsWinning, unseenTrumpCount, wouldWinNow } from './knowledge.ts';
 import { cheaperTrump, DEFAULT_PARAMS, lastTrumpToLead, ruleBot, type CheapTrump, type RuleBotParams } from './ruleBot.ts';
 import { callsFitter } from './callFit.ts';
 
@@ -65,6 +65,12 @@ export interface MonteCarloOptions {
    * Off by default.
    */
   leavePartnersTrump?: boolean;
+  /**
+   * A fixed rule (Alex's, 31 Dec 2026): on an outside lead that an opponent has trumped, don't throw a trump
+   * that's too low to win while holding an outside card. The imagined deals still decide between going over
+   * them and throwing off. Off by default.
+   */
+  noUnderTrump?: boolean;
   /**
    * A fixed rule (Alex's, 27 Dec 2026): out of the suit led, never throw an outside Ace while holding
    * a lower outside card. The one exception is a hand with somebody alone, when an opponent is known to
@@ -298,6 +304,14 @@ export function leaveTrumpChoices(v: PlayView): Card[] | null {
   return others.length === 0 || others.length === v.legal.length ? null : others;
 }
 
+/** The cards left once trumps too low to win an opponent's trumped trick are taken out, or null if noUnderTrump doesn't apply. */
+export function underTrumpChoices(v: PlayView): Card[] | null {
+  const lead = v.current.plays[0]?.card;
+  if (!lead || isTrump(lead, v.trump) || partnerIsWinning(v) || !v.legal.some((c) => !isTrump(c, v.trump))) return null;
+  const others = v.legal.filter((c) => !isTrump(c, v.trump) || wouldWinNow(v, c));
+  return others.length === v.legal.length ? null : others;
+}
+
 /** The lower outside cards to throw instead of `card`, lowest first, or null if keepOutsideAce doesn't apply. */
 export function throwInstead(v: PlayView, card: Card): Card[] | null {
   const lead = v.current.plays[0];
@@ -325,7 +339,7 @@ function chooseCard(v: PlayView, o: MonteCarloOptions, rng: Rng, policy: Agent):
     const boss = bossTrumpToLead(v);
     if (boss) return boss;
   }
-  const candidates = (o.leavePartnersAce ? leaveAceChoices(v) : null) ?? (o.leavePartnersTrump ? leaveTrumpChoices(v) : null) ?? (o.defenderNoTrumpLead ? defenderLeadChoices(v) : v.legal);
+  const candidates = (o.leavePartnersAce ? leaveAceChoices(v) : null) ?? (o.leavePartnersTrump ? leaveTrumpChoices(v) : null) ?? (o.noUnderTrump ? underTrumpChoices(v) : null) ?? (o.defenderNoTrumpLead ? defenderLeadChoices(v) : v.legal);
   if (candidates.length === 1) return candidates[0]!;
   const totals = new Map<string, number>(candidates.map((c) => [cardId(c), 0]));
   let worlds = 0;

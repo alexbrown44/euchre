@@ -16,8 +16,8 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 | **Commits** | 242, on 31 different days (to 29 Dec) |
 | **Code** | About 21,700 lines: game engine 2,390, experiments and scripts 7,440, app 9,810, tests 2,030 |
 | **Writing** | House rules (200 lines), strategy findings (1,370 lines), strategy guide (580 lines, plus a PDF) |
-| **Tests** | 103 engine tests and 59 app tests, all passing |
-| **Experiments** | 28 strategy findings; 65 experiment scripts; over 25 million simulated hands |
+| **Tests** | 104 engine tests and 59 app tests, all passing |
+| **Experiments** | 29 strategy findings; 66 experiment scripts; over 25 million simulated hands |
 | **The app** | Play against bots (3 strengths), learn the game (five coached hands, practice game with a coach, calling quizzes, card-play puzzles), strategy guide, rules, the history of Euchre, About & feedback |
 
 ## The tools
@@ -441,6 +441,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 182. **The strategy guide reorganized** (30 Dec). Alex asked whether the guide was easy to read. It wasn't: nearly 11,000 words, about 56 phone screens, and almost six screens before the first advice. The new one opens with "If you only remember ten things", then a one-page card that prints on one page, then follows a hand in order: calling by seat, the discard, leading, following and trumping, going alone, defending alone, and the score. Each rule says what to do, why, and the exceptions, with the numbers folded under "Show the evidence". On a phone it's now about 30 screens with the evidence folded away. No test result was dropped. Two mistakes were fixed on the way: "against colour" was used backwards for the dealer's partner, and one explanation sat under the wrong rule. Every old link to a section still works, and tests check that.
 183. **Don't beat your partner's trump** (30 Dec). Alex spotted a wrong line in the guide's "Let it go": it said to beat your partner's low trump with a higher one if a higher trump was still out. That's only right when your partner led the trump. If they've trumped in on another suit and you're still to play, you're always last, so nobody can beat them: throw an outside card. A count over 160,000 hands agreed: nobody was left to play in any of 105,728 such turns. The guide now has a line for each case.
 184. **League bots leave their partner's trump alone** (30 Dec). Checking step 183 showed League bots beating their partner's trump about 1 time in 20 when they could have thrown an outside card. They now have a fixed rule: if their partner has trumped in and is winning, they throw an outside card unless they hold only trumps. Finishing the same hands both ways, the rule was worth 0.15 points each time it changed the card (±0.06, 1,159 turns), most of it on the first trick. It changes about 1 hand in 140, so nobody will notice it in the scores, but it stops a play that looks wrong. Regular bots already never did it. Easy bots still do sometimes, on purpose.
+185. **Don't throw a trump that's too low to win (Finding 29)** (31 Dec). Alex led, West trumped it, and Alex's partner (a League bot) threw a lower trump while holding other cards. Step 184's rule only covered a trick their partner had trumped. League did this in 218 of 20,768 such turns, Regular never, Beginner in 1,692 (its random slips). Over 5,181 of those turns, picked at random and played out both ways, throwing the lowest outside card was worth 0.33 points more (±0.03). League bots now have a fixed rule against it, and the guide has the advice under "Throwing off".
 
 ---
 
@@ -464,12 +465,12 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 
 ---
 
-## Where we are now (29 Dec 2026)
+## Where we are now (31 Dec 2026)
 
 **Done and live at https://propereuchre.com** (propereuchre.co.uk forwards to it)
 - Solo play against Beginner, Regular and League bots, games of 5 to 21 points, resumable.
 - Learn & improve: Why Euchre?, rules, five coached hands (Your first hand, Defending with your partner, and going alone three ways: as the dealer, not the dealer, and defending alone), Going alone, rules quiz, guided practice game, "Would you call?" (starter and seasoned, with Benny questions and questions on going alone after the call), "What would you play?" card-play puzzles (starter and seasoned), hand review after every hand ("Play and review" against the Hard bots), your weak spots by topic, the strategy guide and its one-page card.
-- The strategy guide with 28 findings, as a document and a PDF. The newest, Finding 28, says to trump in with your lowest trump even if it could be beaten. Finding 27 says not to win with a trump nobody can beat when a smaller one will do. Finding 26 says to lead your last trumps before going outside. Finding 25 lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
+- The strategy guide with 29 findings, as a document and a PDF. The newest, Finding 29, says not to throw a trump that's too low to win while you hold an outside card. Finding 28 says to trump in with your lowest trump even if it could be beaten. Finding 27 says not to win with a trump nobody can beat when a smaller one will do. Finding 26 says to lead your last trumps before going outside. Finding 25 lets the dealing team name on 2 trumps in round two with the Right Bower. Finding 24 says to keep your outside Aces when throwing off. Finding 23 tightened the rule for defending alone. Finding 22 came from Alex's own experience: calling cautiously for fear of being euchred loses games, because the other side calls the hands you pass.
 
 - Learn & improve shows what kind of thing each option is, with an icon and a label (step 171).
 - The /learn/ page starts with the game itself: a two-minute summary, two coached hands, five beginners' mistakes, then what to do next (step 172).

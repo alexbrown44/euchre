@@ -368,16 +368,23 @@ Why: a trump nobody can beat wins whichever trick you play it on. Use the smalle
 
 </details>
 
-### Throwing off **(F24)**
+### Throwing off **(F24, F29)**
 **If you can't follow suit and aren't trumping, throw your lowest outside card. Keep your Aces.**
 
 Why: a card you throw off can't win the trick, so an Ace would be wasted. Your 9 would rarely have won anything.
 
 - **If an opponent has shown they're out of your Ace's suit,** they can trump it, so with four players it makes almost no difference which you throw.
 
+**An opponent has trumped in, and you can't beat their trump:** don't throw a lower trump. Throw your lowest outside card.
+
+Why: a trump that can't win this trick may still win a later one. Keeping it was worth about a third of a point a time.
+
+- **If you hold only trumps,** play your lowest.
+
 <details><summary>Show the evidence</summary>
 
-- Keeping the Ace is worth about 0.14 points: 0.22 on the first trick, falling to almost nothing by the fourth. **Likely why:** the more tricks there are to come, the more chances your Ace has.
+- **Keeping the low trump** was worth 0.33 points on average over about 5,200 turns: 0.36 with a lower outside card to throw, and 0.15 when your only outside cards were Aces. **(F29)**
+- **Keeping the Ace** is worth about 0.14 points: 0.22 on the first trick, falling to almost nothing by the fourth. **Likely why:** the more tricks there are to come, the more chances your Ace has.
 
 </details>
 

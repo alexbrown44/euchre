@@ -7,7 +7,7 @@ import { applyBidAction, contractOf, startBidding } from '../src/bidding.ts';
 import { applyPlay, startPlay } from '../src/play.ts';
 import { DEFAULT_PARAMS, ruleBot, lastTrumpToLead } from '../src/bots/ruleBot.ts';
 import { callsFitter } from '../src/bots/callFit.ts';
-import { bossTrumpToLead, defenderLeadChoices, fitStats, leaveAceChoices, leaveTrumpChoices, throwInstead, monteCarloBot, outsideLeadChoices } from '../src/bots/monteCarlo.ts';
+import { bossTrumpToLead, defenderLeadChoices, fitStats, leaveAceChoices, leaveTrumpChoices, throwInstead, underTrumpChoices, monteCarloBot, outsideLeadChoices } from '../src/bots/monteCarlo.ts';
 import { cardId, isTrump, trumpRank, type Card } from '../src/cards.ts';
 import { highestUnseenTrump, knowledgeOf, wouldWinNow } from '../src/bots/knowledge.ts';
 import { playGame } from '../src/game.ts';
@@ -177,6 +177,35 @@ test("with leavePartnersTrump, a bot throws an outside card on a trick its partn
     }
   }
   assert.ok(applied > 50, `only ${applied} chances`);
+});
+
+test("with noUnderTrump, a bot never throws a trump too low to win an opponent's trumped trick while it holds an outside card", () => {
+  const make = (rule: boolean) => monteCarloBot({ worlds: 4, params: DEFAULT_PARAMS, seed: 8, fitCalls: true, leavePartnersTrump: true, noUnderTrump: rule });
+  const without = make(false), rule = make(true);
+  const rng = createRng(53);
+  let applied = 0, threwBefore = 0, wentOver = 0;
+  for (let h = 0; h < 600; h++) {
+    const deal = dealHand((h % 4) as Seat, rng);
+    let b = startBidding(deal);
+    while (b.turn !== null) b = applyBidAction(b, rule.bid(bidView(b, b.turn, [0, 0], 10)));
+    if (b.phase !== 'done') continue;
+    let p = startPlay(contractOf(b), deal.dealer);
+    while (p.turn !== null) {
+      const v = playView(p, p.turn, [0, 0], 10, deal.upcard, b.history);
+      const card = rule.play(v);
+      if (underTrumpChoices(v)) {
+        applied++;
+        const under = (c: Card) => isTrump(c, v.trump) && !wouldWinNow(v, c);
+        assert.ok(!under(card), 'threw a trump too low to win');
+        if (isTrump(card, v.trump)) wentOver++;
+        if (under(without.play(v))) threwBefore++;
+      }
+      p = applyPlay(p, card);
+    }
+  }
+  assert.ok(applied > 50, `only ${applied} chances`);
+  assert.ok(threwBefore > 0, 'the bot without the rule never did it, so this shows nothing');
+  assert.ok(wentOver > 0, 'never went over the opponent when it could');
 });
 
 test('with keepOutsideAce, a bot never throws an outside Ace while it holds a lower outside card', () => {
