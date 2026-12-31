@@ -46,6 +46,11 @@ export const SOURCES = {
   deacon: { url: 'https://bernarddeacon.com/demography/the-great-emigration/', name: 'Bernard Deacon, "The Great Emigration"' },
   culture: { url: 'https://en.wikipedia.org/wiki/Culture_of_Cornwall', name: 'Wikipedia, "Culture of Cornwall"' },
   navy: { url: 'https://en.wikipedia.org/wiki/Customs_and_traditions_of_the_Royal_Navy', name: 'Wikipedia, "Customs and traditions of the Royal Navy"' },
+  gambiter: { url: 'https://gambiter.com/cards/Euchre_game_variations.html', name: 'Gambiter, "Euchre game variations"' },
+  grose: { url: 'https://www.gutenberg.org/ebooks/5402', name: '1811 Dictionary of the Vulgar Tongue, based on Francis Grose', read: true },
+  greens: { url: 'https://greensdictofslang.com/search/basic?q=benny', name: 'Green\'s Dictionary of Slang, "benny"' },
+  penn: { url: 'https://en.wiktionary.org/wiki/penn', name: 'Wiktionary, "penn" (Cornish)' },
+  kernewek: { url: 'https://en.wikipedia.org/wiki/Cornish_language', name: 'Wikipedia, "Cornish language"' },
   guernsey: { url: 'https://guernseydonkey.com/euchre-guernseys-card-game', name: 'Guernsey Donkey, "Euchre: Guernsey\'s Card Game" (2019)' },
   beachboys: { url: 'https://guernseypress.com/news/2021/10/22/euchre-team-plays-final-hand-after-50-years', name: 'Guernsey Press, "Euchre team plays final hand after 50 years" (2021)' },
   yarmouth: { url: 'https://www.itv.com/news/anglia/2016-02-29/the-traditional-great-yarmouth-card-game-that-could-die-out', name: 'ITV News Anglia, on Euchre in Great Yarmouth (2016)' },
@@ -376,9 +381,43 @@ function HistoryPage() {
         </Claim>
         <Claim is="speculation" title="Why “the Benny”?">
           <p>
-            We don&apos;t know, and we couldn&apos;t find anyone who does. The name is used in <S k="pagat">Cornish Euchre</S>, and in the{' '}
-            <S k="navy">Royal Navy</S>, where it&apos;s the 2 of spades standing in for the Joker. “Benny” does sound a bit like “best” or
-            “Ben”, but that&apos;s only us guessing.
+            Nobody seems to know. The name is used in <S k="pagat">Cornish Euchre</S>, and in the <S k="navy">Royal Navy</S>, where
+            it&apos;s the 2 of spades standing in for the Joker. One list of Euchre variations also has{' '}
+            <S k="gambiter">“Bennys” in Ontario, Canada</S>. None of them says why, and we found no early use of the name with a date on it.
+            These are the ideas we looked at. Each one is a guess.
+          </p>
+          <ul className="why-list">
+            <li>
+              <strong>It&apos;s short for “best”.</strong> Before it was the Joker, the card was called the Best Bower, and{' '}
+              <S k="pagat">Pagat</S> still gives “Benny, or Best Bower” as its two names. “Best” could have turned into “Benny”, the way a
+              nickname does. This is the simplest idea, but we found nothing that shows it happening.
+            </li>
+            <li>
+              <strong>It&apos;s an old word for a fool.</strong> A slang dictionary from <S k="grose">1811</S> gives “ben” as thieves&apos;
+              slang for a fool, and the Joker is usually drawn as a jester, or fool. It&apos;s a neat match. But the dictionary is about 50
+              years older than the Joker, and we found nobody using “ben” for the card.
+            </li>
+            <li>
+              <strong>It&apos;s an old word for good.</strong> The same dictionary has “bene”, meaning good. The gap in time is the same
+              problem.
+            </li>
+            <li>
+              <strong>It&apos;s Cornish.</strong> The Cornish word for head or top is <S k="penn">“penn”</S>, which becomes “benn” after
+              certain words. That would suit the top card. But <S k="kernewek">Cornish had died out</S> as an everyday language before the
+              Joker was invented, and the Navy uses the name too.
+            </li>
+            <li>
+              <strong>It&apos;s somebody&apos;s name.</strong> There may have been a real Ben or Benny. We found no story about one.
+            </li>
+          </ul>
+          <p>
+            “Benny” has plenty of other meanings, from an overcoat to a pill, but{' '}
+            <S k="greens">Green&apos;s Dictionary of Slang</S> doesn&apos;t list the card at all. You may also read that the name is Cornish and
+            that <S k="gambiter">our miners took it abroad</S>. That could be true, but the page that says so gives no evidence.
+          </p>
+          <p>
+            <strong>Our view.</strong> “Best” is the likeliest, because it&apos;s the only one that starts from a name the card really had. An
+            old rule sheet or league card that uses the word would help settle it.
           </p>
         </Claim>
       </section>
@@ -506,7 +545,7 @@ function HistoryPage() {
         <h2>What we don&apos;t know</h2>
         <ul className="why-list">
           <li>When Euchre was first played in Cornwall. The earliest local newspaper report would tell us a lot.</li>
-          <li>Where the name “Benny” comes from.</li>
+          <li>Where the name “Benny” comes from, and when it was first used.</li>
           <li>Whether anyone wrote down a full set of rules for Jucker.</li>
           <li>When Cornwall&apos;s pub leagues began, and who started them.</li>
         </ul>
