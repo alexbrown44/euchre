@@ -46,6 +46,7 @@ export const SOURCES = {
   deacon: { url: 'https://bernarddeacon.com/demography/the-great-emigration/', name: 'Bernard Deacon, "The Great Emigration"' },
   culture: { url: 'https://en.wikipedia.org/wiki/Culture_of_Cornwall', name: 'Wikipedia, "Culture of Cornwall"' },
   navy: { url: 'https://en.wikipedia.org/wiki/Customs_and_traditions_of_the_Royal_Navy', name: 'Wikipedia, "Customs and traditions of the Royal Navy"' },
+  cassell: { url: 'https://archive.org/details/cassellsbookofin00cassrich', name: 'Cassell\'s Book of In-Door Amusements, Card Games, and Fireside Fun (London, about 1881), page 120', read: true },
   neill: { url: 'https://web.archive.org/web/20250814110254/https://hobbylark.com/The-History-of-the-Joker-Card', name: 'Phil R. Neill, "The History of the Joker Card", HobbyLark (updated 2022; archived copy)' },
   gambiter: { url: 'https://gambiter.com/cards/Euchre_game_variations.html', name: 'Gambiter, "Euchre game variations"' },
   grose: { url: 'https://www.gutenberg.org/ebooks/5402', name: '1811 Dictionary of the Vulgar Tongue, based on Francis Grose', read: true },
@@ -108,6 +109,7 @@ const TIMELINE: [string, Label, ReactNode][] = [
   ['1850s', 'likely', <>American players add an extra top trump (<S k="parlett">Parlett</S>).</>],
   ['1865', 'fact', <>A traveller in England hears Euchre called <S k="sharper">a new game</S>.</>],
   ['1868', 'fact', <>A New York rule book prints <S k="hoyle68">“Euchre with the Joker”</S>.</>],
+  ['1881', 'fact', <>A London book explains <S k="cassell">Euchre with a home-made Joker</S>.</>],
   ['1904', 'fact', <>Five Hundred, a game based on Euchre, <S k="fivehundred">goes on sale in America</S>.</>],
   ['1943', 'fact', <>Hundreds play in the open air in <S k="guernsey">occupied Guernsey</S>.</>],
 ];
@@ -373,6 +375,13 @@ function HistoryPage() {
             before looking at their cards.
           </p>
         </Claim>
+        <Claim is="fact" title="About 1881: the Joker is in Britain">
+          <p>
+            <S k="cassell">Cassell&apos;s Book of In-Door Amusements</S>, published in London, tells its readers to take a blank card and write
+            “Joker” on it. It&apos;s the highest trump, and if it&apos;s turned up, the dealer names the suit. So British families could learn
+            something close to our game from a book, by the 1880s at the latest.
+          </p>
+        </Claim>
         <Claim is="speculation" title="“Joker” comes from “Jucker”">
           <p>
             The two words sound alike, and <S k="parlett">Parlett suggests</S> that the name came first, then the picture of a jester. It&apos;s
@@ -392,8 +401,8 @@ function HistoryPage() {
             Cornish miners. In his account, they learned Euchre in American mining districts, such as Michigan&apos;s copper country, in the
             late 1860s and early 1870s. The extra card didn&apos;t have a settled name yet, so they called it the Benny, and brought the game
             home. He also lists “Benny” among the names the card went by before the early 1890s. It fits the dates, and it would explain why
-            we kept the card when most Americans dropped it. But he doesn&apos;t point to a letter, newspaper or rule book that shows it, and
-            we found no early use of the name with a date on it.
+            we kept the card when most Americans dropped it. But he doesn&apos;t point to a letter, newspaper or rule book that shows it. We
+            searched about 40 old card books, nearly all American, and none of them calls the card the Benny.
           </p>
           <p>
             <strong>Why that word?</strong> He doesn&apos;t say. These are the ideas we looked at. Each one is a guess.
@@ -525,8 +534,8 @@ function HistoryPage() {
             <strong>Our view.</strong> The version we play probably came from America after the Joker did, so from the 1860s onwards. The Benny
             is the biggest clue, and so is the rule for when it&apos;s turned up. A traveller&apos;s letter fits too. In January 1865, a Welsh paper
             reprinted it from <em>The Times</em>. It describes a card sharper on the London train, who boasted of having just learned{' '}
-            <S k="sharper">“new games, such as Euchre”</S>. Sailors and returning miners could both have carried it, and it may have arrived
-            more than once. That&apos;s our reading of the evidence, not a proven fact.
+            <S k="sharper">“new games, such as Euchre”</S>. Sailors and returning miners could both have carried it, <S k="cassell">books</S>{' '}
+            could have helped it along, and it may have arrived more than once. That&apos;s our reading of the evidence, not a proven fact.
           </p>
         </div>
       </section>
