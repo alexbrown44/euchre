@@ -47,6 +47,7 @@ export const SOURCES = {
   culture: { url: 'https://en.wikipedia.org/wiki/Culture_of_Cornwall', name: 'Wikipedia, "Culture of Cornwall"' },
   navy: { url: 'https://en.wikipedia.org/wiki/Customs_and_traditions_of_the_Royal_Navy', name: 'Wikipedia, "Customs and traditions of the Royal Navy"' },
   cassell: { url: 'https://archive.org/details/cassellsbookofin00cassrich', name: 'Cassell\'s Book of In-Door Amusements, Card Games, and Fireside Fun (London, about 1881), page 120', read: true },
+  frere: { url: 'https://archive.org/details/hoylesgamesconta00frer', name: 'Thomas Frere, Hoyle\'s Games (Boston, 1875 edition), pages 167 and 168', read: true },
   neill: { url: 'https://web.archive.org/web/20250814110254/https://hobbylark.com/The-History-of-the-Joker-Card', name: 'Phil R. Neill, "The History of the Joker Card", HobbyLark (updated 2022; archived copy)' },
   gambiter: { url: 'https://gambiter.com/cards/Euchre_game_variations.html', name: 'Gambiter, "Euchre game variations"' },
   grose: { url: 'https://www.gutenberg.org/ebooks/5402', name: '1811 Dictionary of the Vulgar Tongue, based on Francis Grose', read: true },
@@ -382,12 +383,17 @@ function HistoryPage() {
             something close to our game from a book, by the 1880s at the latest.
           </p>
         </Claim>
-        <Claim is="speculation" title="“Joker” comes from “Jucker”">
+        <Claim is="speculation" title="Where the word “Joker” comes from">
           <p>
-            The two words sound alike, and <S k="parlett">Parlett suggests</S> that the name came first, then the picture of a jester. It&apos;s
+            It may come from Jucker. The two words sound alike, and <S k="parlett">Parlett suggests</S> that the name came first, then the picture of a jester. It&apos;s
             a neat theory, but nobody has found a document that shows it happening. Cards actually printed with the word Joker{' '}
             <S k="jokers">seem to date from about 1871</S>. <S k="neill">Phil Neill</S>, who has researched the history of the card, rejects
             the idea. He says no American or British writer of the time linked the word Jucker with Euchre or the Joker.
+          </p>
+          <p>
+            There&apos;s another possibility. An American game called Black Joke, which <S k="neill">Neill dates to 1856</S>, was played with
+            its own comic cards, and its picture cards were called jokers. We&apos;ve seen the rules in <S k="frere">an 1875 book</S>. Euchre
+            players may have borrowed the word from there, but nothing we found proves it.
           </p>
         </Claim>
         <Claim is="speculation" title="Why “the Benny”?">
