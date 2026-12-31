@@ -13,7 +13,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 |---|---|
 | **Who** | Alex (the league player and product owner) working with Claude (in the Claude Code desktop app), which wrote the code, ran the experiments and drafted the documents |
 | **When** | Planning from 12 Nov; first code commit 16 Nov; app live 26 Nov; its own address 30 Nov; indexed by Google by 13 Dec 2026 |
-| **Commits** | 255, on 33 different days (to 31 Dec) |
+| **Commits** | 258, on 33 different days (to 31 Dec) |
 | **Code** | About 22,200 lines: game engine 2,420, experiments and scripts 7,550, app 10,120, tests 2,140 |
 | **Writing** | House rules (200 lines), strategy findings (1,470 lines), strategy guide (720 lines, plus a PDF) |
 | **Tests** | 104 engine tests and 59 app tests, all passing |
@@ -503,7 +503,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - Search impressions have more than doubled: 281 by 28 Dec, from 132 on 22 Dec. /learn/ (81) and the guide (73) lead; going alone (about position 13) and the rules (about 19) are closest to page 1 (step 173).
 - Search positions (22 Dec): 132 impressions and the first click, on the guide. Most general searches find the site on page 5 or lower; "cornish card game" (9) and "benny euchre" (31) do best, so /rules/ is now headed "How to play Cornish Euchre".
 
-**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, the rebuilt /learn/ page, steps 172 and 174, the trump rule, step 175, the history page, steps 176 and 186 to 188, the menu, step 177, the reorganized guide, step 182, and the League trump rules, steps 184 and 185). Alex has asked Google to re-index /learn/ (28 Dec), /guide/ (30 Dec) and /history/ (31 Dec).
+**Testing from 27 Dec:** Alex is playing the live app for a few days to see where things stand, with only small changes meanwhile (the Learn icons, step 171, the rebuilt /learn/ page, steps 172 and 174, the trump rule, step 175, the history page, steps 176 and 186 to 190, the menu, step 177, the reorganized guide, step 182, and the League trump rules, steps 184 and 185). Alex has asked Google to re-index /learn/ (28 Dec), /guide/ (30 Dec) and /history/ (31 Dec).
 
 **Waiting on Alex**
 - What they notice while playing, especially any bot play that looks wrong.
