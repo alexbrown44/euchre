@@ -447,6 +447,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 188. **Looking for the Benny in old rule books** (31 Dec). Alex asked for the 1887 Standard Hoyle to be searched. That edition isn't online, but the 1904, 1909 and 1912 ones are, with about 40 other old card books. None of them calls the card the Benny. The search did find a London book from about 1881 that explains Euchre with a home-made Joker and our rule for when it's turned up, so the page now says the Joker game was in print in Britain by the 1880s. The section's heading is now "The Joker, and why we call it the Benny", since the card isn't the Benny everywhere (Alex).
 189. **Where the word "Joker" comes from** (31 Dec). Alex spotted a game called Black Joke in Phil Neill's article and asked if it belonged in the timeline. An 1875 rule book confirms that its picture cards were called jokers. It's a different game, and nobody has shown a link, so it went into the Joker section as a second possible source of the word, beside Jucker, and not into the timeline.
 190. **"Little joker", gamblers' slang** (31 Dec). Alex asked if the rest of Neill's article had anything to add. Mostly not, but checking it turned up a third idea: by 1846 Americans called the shell game, and soon its hidden pea, "the little joker". It's on the page, marked as our own guess.
+191. **A proper card back** (1 Jan 2027). Alex found the plain red stripes boring. Of four designs (the chough, St Piran's cross, a Cornish tartan, Atlantic waves), Alex chose the chough: the logo's bird in an oval, on deep red with a gold lattice. It's on every face-down card, the deal included. The tiny cards in the other players' hands have just the lattice, since they're too small for the bird and overlap (a plain oval was tried first and looked wrong, cut into slices).
 
 ---
 
@@ -481,7 +482,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 - The /learn/ page starts with the game itself: a two-minute summary, two coached hands, five beginners' mistakes, then what to do next (step 172).
 - A menu at the top of every page except the front page, games, coached hands and quizzes, and one title a page, in the green banner (steps 177–179).
 - Your record: every game against the bots kept in the browser, each call checked against the League bot, and your rates beside League bots' benchmarks.
-- Logo, icons, the Benny card, About & feedback.
+- Logo, icons, the Benny card, the chough card back (step 191), About & feedback.
 - Visitor counts with GoatCounter (no cookies), and the site verified and indexed in Google Search Console.
 - Pages of their own for search: the strategy guide (/guide/), the rules (/rules/), a beginner's walkthrough (/learn/) and going alone (/going-alone/), made from the same text as the app on every build, plus the history of Euchre (/history/, step 176), each with its own search title and description, linked from the front page's footer, and all in the sitemap.
 - First results from Search Console: all pages indexed with their own titles and the logo; the guide gets the most impressions. Searches so far are mostly about going alone, the Benny, scoring and "go under". "Go under" is now answered on /rules/ in a new last section, "Played differently elsewhere".

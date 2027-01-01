@@ -237,11 +237,9 @@ h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
 .card-hand { width: var(--card-w); height: calc(var(--card-w) * 1.4); }
 .card-table { width: var(--table-card-w); height: calc(var(--table-card-w) * 1.4); }
 .card-small { width: 18px; height: 26px; border-radius: 3px; box-shadow: none; }
-.card-back {
-  background: repeating-linear-gradient(45deg, #8c2f2a 0 4px, #a5403a 4px 8px);
-  border: 2px solid #fff;
-}
-.card-small.card-back { border-width: 1px; }
+/* The chough on a red and gold back; the tiny cards, too small for the bird, get just the lattice. */
+.card-back { background: var(--paper) url('./ui/card-back.svg') center / 100% 100% no-repeat border-box; }
+.card-small.card-back { background-image: url('./ui/card-back-small.svg'); }
 .card-corner { position: absolute; top: 4px; left: 5px; font-size: calc(var(--card-w) * .22); font-weight: 800; line-height: 1; text-align: center; }
 .card-table .card-corner { font-size: calc(var(--table-card-w) * .22); }
 .card-pip { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--card-w) * .5); padding-top: 12%; }
