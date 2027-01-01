@@ -449,6 +449,7 @@ From a pub-league card game to a live web app, in 12 working days (12 to 28 Nove
 190. **"Little joker", gamblers' slang** (31 Dec). Alex asked if the rest of Neill's article had anything to add. Mostly not, but checking it turned up a third idea: by 1846 Americans called the shell game, and soon its hidden pea, "the little joker". It's on the page, marked as our own guess.
 191. **A proper card back** (1 Jan 2027). Alex found the plain red stripes boring. Of four designs (the chough, St Piran's cross, a Cornish tartan, Atlantic waves), Alex chose the chough: the logo's bird in an oval, on deep red with a gold lattice. It's on every face-down card, the deal included. The tiny cards in the other players' hands have just the lattice, since they're too small for the bird and overlap (a plain oval was tried first and looked wrong, cut into slices).
 192. **The chough on the tiny cards too** (1 Jan 2027). Alex asked for the small cards to match the big ones. Overlapping cards cut the birds into slices, so the other players' cards now sit side by side: your partner's in a row, West's and East's in a three and a two. They're slightly bigger, and the lattice-only version is gone.
+193. **Small cards back in one line** (1 Jan 2027). Alex didn't like the two-row layout, so each player's cards are in one overlapping line again. They keep the chough back and the slightly bigger size; Alex doesn't mind the birds being partly covered.
 
 ---
 

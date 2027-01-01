@@ -159,9 +159,9 @@ h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
 @keyframes pulse { 50% { opacity: .3; } }
 .seat-out .seat-cards { opacity: .4; }
 .seat-out .seat-name { color: #cfe4dd; }
-/* The other players' cards never overlap, so each back shows its whole chough. At the sides: three, then two. */
-.seat-cards { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 2px; }
-.seat-left .seat-cards, .seat-right .seat-cards { width: calc(var(--small-card-w) * 3 + 4px); min-height: calc(var(--small-card-w) * 2.8 + 2px); }
+/* The other players' cards: one overlapping line, narrow enough for the sides of a phone. */
+.seat-cards, .deal-own { display: flex; }
+.seat-cards .card + .card, .deal-own .card + .card { margin-left: calc(var(--small-card-w) * -.45); }
 .bubble {
   background: #fff; color: #1d2a26; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0,0,0,.25); max-width: 140px; text-align: center; line-height: 1.25;
@@ -191,7 +191,6 @@ h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
 .deal-stack { opacity: 0; }
 .deal-stack > .card { position: absolute; left: 0; top: 0; box-shadow: none; }
 .deal-stack > .card:first-child { box-shadow: 0 2px 5px rgba(0,0,0,.35); }
-.deal-own { display: flex; gap: 2px; }
 .deal-tag { color: var(--gold); font-weight: 700; font-size: 15px; white-space: nowrap; opacity: 0; }
 .deal-button {
   width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--felt-dark); font-weight: 800; font-size: 14px;
